@@ -39,7 +39,7 @@ def test_themealdb_to_planner_recipe():
     assert r["protein"] == "chicken" and r["cuisine"] == "chinese" and "rice" in r["tags"]
     assert r["meal_types"] == ["lunch", "dinner"]
     cats = {i["item"]: i["category"] for i in r["ingredients"]}
-    assert cats["chicken thighs"] == "poultry_raw" and cats["soy sauce"] == "pantry" and cats["rice"] == "pantry"
+    assert cats["chicken thigh"] == "poultry_raw" and cats["soy sauce"] == "pantry" and cats["rice"] == "pantry"
     assert "black pepper" not in cats  # seasoning to taste: nothing to buy
     n = r["nutrition_per_serving"]
     assert 400 < n["kcal"] < 900 and n["protein_g"] > 20

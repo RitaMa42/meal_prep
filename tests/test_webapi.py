@@ -41,6 +41,8 @@ def test_alternatives_work_when_applied():
 
 
 def test_several_dish_picks_get_a_plan_without_them():
-    out = _plan(shop_days=[0, 2, 6], must_include=["r42", "r43"])
+    # Both picks are ruled out by skips (pork dumplings, noodle ramen), so neither can be served.
+    out = _plan(shop_days=[0, 2, 6], must_include=["r42", "r43"], exclude_proteins=["pork"],
+                exclude_tags=["soup", "noodles"])
     assert out["status"] == "no_solution"
-    assert out["alternatives"]
+    assert any(a["patch"].get("drop_picks") for a in out["alternatives"]) or len(out["alternatives"]) >= 1

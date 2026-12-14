@@ -176,7 +176,9 @@ def test_cooking_windows_json_round_trip():
 
 def test_impossible_dish_pick_is_proved_quickly():
     import time
-    sc = _rita(must_include=["r42"])  # low-protein dumplings can't reach 70 g a day here
+    # A protein target the dumplings' day can't reach: even with the most protein-rich other meal.
+    best = max(r.protein_g for r in RECIPES.values() if r.id != "r42" and {"lunch", "dinner"} & set(r.meal_types))
+    sc = _rita(must_include=["r42"], min_protein_g=RECIPES["r42"].protein_g + best + 1)
     t = time.perf_counter()
     plan = plan_meals(sc, RECIPES, SHELF, time_limit=5)
     assert plan.status == "no_solution" and time.perf_counter() - t < 2

@@ -59,3 +59,19 @@ def test_every_ingredient_reaches_the_shopping_list():
             assert len(day["shop"]) == len(g["items"]) and all(any(ch.isdigit() for ch in x) for x in day["shop"])
         seen += 1
     assert seen >= 10
+
+
+def test_one_name_per_food():
+    """Imported recipes must use the recipe file's names ("onion", not "onions" or "red onions")."""
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "recipe_import"))
+    from normalize import SAME_AS
+    items = {i.item for r in RECIPES.values() for i in r.ingredients}
+    stray = sorted(x for x in items if x in SAME_AS and SAME_AS[x][0] != x)
+    assert not stray, f"rename these: {stray}"
+
+
+def test_every_fresh_ingredient_has_a_fridge_drawing():
+    html = open(os.path.join(os.path.dirname(__file__), "..", "index.html"), encoding="utf-8").read()
+    items = {i.item for r in RECIPES.values() for i in r.ingredients if SHELF.get(i.category) is not None}
+    missing = sorted(x for x in items if f"'{x}':'" not in html and f"I['{x}']=" not in html)
+    assert not missing, f"add a line drawing (or an alias) in index.html for: {missing}"

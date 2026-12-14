@@ -27,6 +27,7 @@ from itertools import zip_longest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from normalize import normalize  # noqa: E402
 from nutrition import Nutrition, is_negligible, match_food, to_grams  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -275,12 +276,16 @@ def to_recipe(c: dict, nut: Nutrition) -> dict:
         left = 3
     big = bool(tags & {"soup", "stew", "curry", "oven"})
     mn, mx = (2, 6) if big else (1, 4)
-    ings = []
+    merged = {}
     for name, g in items:
         if g == 0:
             continue
-        ings.append({"item": name.lower(), "qty_per_serving": round(g / servings, 1), "unit": "g",
-                     "category": fridge_category(name)})
+        n, q, u, cat_ = normalize(name, g / servings, "g", fridge_category(name))
+        if (n, u) in merged:
+            merged[(n, u)]["qty_per_serving"] = round(merged[(n, u)]["qty_per_serving"] + q, 1)
+        else:
+            merged[(n, u)] = {"item": n, "qty_per_serving": q, "unit": u, "category": cat_}
+    ings = list(merged.values())
     if cat.split(",")[0].strip() in SKIP_CATEGORIES:
         flags.append(f"category '{c.get('category')}' is not a main meal")
     if per_serving.get("kcal", 0) < 250:
