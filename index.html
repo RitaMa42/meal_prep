@@ -635,7 +635,7 @@ async function boot(){
   py=await loadPyodide();
   const FS=py.FS;FS.mkdirTree('/app/mealprep/data');
   const get=async p=>{const r=await fetch(p);if(!r.ok)throw new Error('missing '+p);return r.text()};
-  const all=[...FILES.map(f=>[SRC.pkg+f+'.py',`/app/mealprep/${f}.py`]),[SRC.pkg+'data/recipes.json','/app/mealprep/data/recipes.json'],[SRC.pkg+'data/shelf_life.json','/app/mealprep/data/shelf_life.json'],[SRC.api,'/app/webapi.py']];
+  const all=[...FILES.map(f=>[SRC.pkg+f+'.py',`/app/mealprep/${f}.py`]),[SRC.pkg+'data/recipes.json','/app/mealprep/data/recipes.json'],[SRC.pkg+'data/shelf_life.json','/app/mealprep/data/shelf_life.json'],[SRC.api,'/app/webapi.py'],['web/diagnose.py','/app/diagnose.py']];
   const txt=await Promise.all(all.map(([s])=>get(s)));
   all.forEach(([,d],i)=>FS.writeFile(d,txt[i]));
   py.runPython("import sys; sys.path.insert(0,'/app'); from webapi import make_plan");

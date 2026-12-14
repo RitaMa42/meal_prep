@@ -43,7 +43,9 @@ mealprep_project/
 ├── mealprep/        the code (one module per part of the system, listed below)
 │   └── data/        recipes.json and shelf_life.json
 ├── scenarios/       the 14 hand-written test scenarios
-├── tests/           31 unit tests (python -m pytest -q)
+├── web/             the website's bridge to the planner (webapi.py) and plain-English
+│                    reasons plus suggested fixes when no week fits (diagnose.py)
+├── tests/           unit tests, incl. 21 common no-plan weeks (python -m pytest -q)
 ├── nl_tests/        plain-language test: request, correct answer, Claude's answers
 └── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/)
 ```

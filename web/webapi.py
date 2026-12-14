@@ -8,7 +8,10 @@ from dataclasses import replace
 from mealprep.models import MEAL_ORDER, Scenario, batch_window, load_recipes, load_shelf_life
 from mealprep.planner import plan_meals
 from mealprep.report import nutrition_by_day, shopping_list
+from mealprep.stage1_meals import MealSelectionCSP
 from mealprep.validator import plan_metrics, validate
+
+from diagnose import allowed, explain
 
 RECIPES = load_recipes()
 SHELF = load_shelf_life()
@@ -25,6 +28,25 @@ def recipe_catalog() -> str:
         for r in RECIPES.values()])
 
 
+def why_not(sc: Scenario, plan) -> tuple[list, list]:
+    """Readable reasons for a failed plan, plus suggested changes worked out from them."""
+    csp = MealSelectionCSP(replace(sc, must_include=[]), RECIPES, SHELF)
+    empty = [s for s in csp.empty_reasons if isinstance(s, tuple)]
+    reasons, fixes = explain(sc, RECIPES, SHELF, empty)
+    raw = plan.stats.get("reason")
+    if isinstance(raw, dict):  # keep the planner's own words about picked dishes; slots are covered above
+        for k, v in raw.items():
+            if " " in k and not any(k in r for r in reasons):
+                reasons.append(f"{k}: {v}.")
+    if plan.status == "limit":
+        picks = len(set(sc.must_include)) + len(sc.pinned)
+        reasons.append("The search ran out of time before finding a plan or proving there is none"
+                       + (f". Your {picks} picked dishes make this week slow to check." if picks >= 3 else "."))
+    elif not reasons:
+        reasons.append("Each of your rules can be met on its own, but not all of them in the same week.")
+    return reasons, fixes
+
+
 def make_plan(scenario_json: str) -> str:
     raw = json.loads(scenario_json)
     sc = Scenario(**{k: v for k, v in raw.items() if k in FIELDS})
@@ -33,19 +55,8 @@ def make_plan(scenario_json: str) -> str:
     except ValueError as e:
         return json.dumps({"status": "error", "reason": str(e)})
     if plan.status != "ok":
-        reason = plan.stats.get("reason")
-        if isinstance(reason, dict):
-            reason = [f"{k if ' ' in k else k.replace('-', ' ')}: {v}" for k, v in reason.items()]
-        elif reason:
-            reason = [reason]
-        first_shop = min(sc.shop_days) if sc.shop_days else None
-        if isinstance(reason, list) and first_shop and any(
-                r.startswith(f"{sc.day_name(d)} ") for r in reason for d in range(first_shop)):
-            reason.append(f"Your first store day is {sc.day_name(first_shop)}, so before then you can only "
-                          f"cook dishes made entirely from pantry and fridge food.")
-        if plan.status == "limit":
-            reason = ["The search ran out of time before finding a plan or proving there is none."]
-        return json.dumps({"status": plan.status, "reason": reason or [], "alternatives": alternatives(sc)})
+        reasons, fixes = why_not(sc, plan)
+        return json.dumps({"status": plan.status, "reason": reasons, "alternatives": alternatives(sc, fixes)})
 
     days = []
     for d in range(sc.days):
@@ -113,7 +124,36 @@ def _relaxations(sc: Scenario):
         out.append(("Allow one more grocery trip", {"max_trips": sc.max_trips + 1}, {"max_trips": sc.max_trips + 1}))
     for d in days:
         if d not in sc.shop_days:
-            out.append((f"Add {name(d)} as a store day", {"shop_days": sorted(sc.shop_days + [d])}, {"shop_day": d}))
+            ch, pt = {"shop_days": sorted(sc.shop_days + [d])}, {"shop_day": d}
+            if sc.max_trips == 0:
+                ch["max_trips"] = pt["max_trips"] = 1
+            out.append((f"Add {name(d)} as a store day", ch, pt))
+    if sc.max_trips == 0 and sc.shop_days:
+        out.append(("Allow one grocery trip", {"max_trips": 1}, {"max_trips": 1}))
+    # No time at all for some meals: a floor of cooking time before the main meal every day.
+    meals = sorted(sc.meals, key=MEAL_ORDER.get)
+    usable = [r.active_minutes for r in allowed(sc, RECIPES) if set(r.meal_types) & set(meals)]
+    if usable:
+        main = "dinner" if "dinner" in meals else meals[-1]
+        for which in ([main], meals) if len(meals) > 1 and sc.cook_windows else ([main],):
+            for floor in sorted({min(usable), 30, 45}):
+                if sc.cook_windows:
+                    wins = [dict(w) for w in sc.cook_windows]
+                    for w in wins:
+                        for m in which:
+                            w[m] = max(int(w.get(m, 0) or 0), floor)
+                    if wins == sc.cook_windows:
+                        continue
+                    mins = [sum(int(x or 0) for x in w.values()) for w in wins]
+                    where = f"before {main}" if which == [main] else "before each meal"
+                    out.append((f"Have at least {floor} min to cook {where} every day",
+                                {"cook_windows": wins, "cook_minutes": mins}, {"cook_windows": wins}))
+                else:
+                    mins = [max(m, floor) for m in sc.cook_minutes]
+                    if mins == list(sc.cook_minutes):
+                        continue
+                    out.append((f"Have at least {floor} min to cook every day",
+                                {"cook_minutes": mins}, {"cook_minutes": mins}))
     # Cooking time: try the bigger step first; alternatives() swaps in the smaller one when that is enough.
     for d in sorted(days, key=lambda d: sc.cook_minutes[d]):
         if sc.cook_windows:
@@ -147,6 +187,10 @@ def _relaxations(sc: Scenario):
         else:
             mins = [m + 30 if m > 0 else m for m in sc.cook_minutes]
             out.append(("Cook 30 more minutes on each cooking day", {"cook_minutes": mins}, {"cook_minutes": mins}))
+    if sc.max_leftover_days < 3:  # your own leftover rule; each dish's safe limit still applies
+        v = sc.max_leftover_days + 1
+        out.append((f"Eat leftovers up to {v} day{'s' if v != 1 else ''} after cooking",
+                    {"max_leftover_days": v}, {"max_leftover_days": v}))
     out.append(("Allow one more wasted serving", {"max_wasted_servings": sc.max_wasted_servings + 1},
                 {"max_wasted_servings": sc.max_wasted_servings + 1}))
     if sc.max_servings_per_recipe:
@@ -184,7 +228,7 @@ def _summary(label, patch, plan):
 ONE_PER_KIND = ("shop_day", "cook_minutes", "cook_windows", "min_protein_g")
 
 
-def alternatives(sc: Scenario, want: int = 3, budget: float = 20.0, nodes: int = 6_000, soft: float = 3.0) -> list:
+def alternatives(sc: Scenario, fixes=(), want: int = 3, budget: float = 20.0, nodes: int = 6_000, soft: float = 3.0) -> list:
     """The first few rule changes that make the week solvable (food-safety limits are never relaxed).
 
     First single changes. If none works, pairs: a change that got the search further (its failure
@@ -194,7 +238,7 @@ def alternatives(sc: Scenario, want: int = 3, budget: float = 20.0, nodes: int =
     """
     found, seen, start = [], set(), time.perf_counter()
     base_reason = _run(sc, {}, nodes)[1]
-    items = [item if isinstance(item, list) else [item] for item in _relaxations(sc)]
+    items = [f if isinstance(f, list) else [f] for f in fixes] + [item if isinstance(item, list) else [item] for item in _relaxations(sc)]
     progress = []  # single changes that did not work alone but changed why the week fails
 
     def out_of_time():

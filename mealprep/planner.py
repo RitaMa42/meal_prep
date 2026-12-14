@@ -46,6 +46,9 @@ def plan_meals(scenario: Scenario, recipes: dict, shelf: dict, mrv: bool = False
     return Plan(name, meals=meals, shopping=shopping, stats=stats)
 
 
+BRANCH_COST = 200  # setting up a branch's CSP costs about as much as this many search nodes
+
+
 def _plan_with_dishes(scenario: Scenario, recipes: dict, shelf: dict, t0: float, name: str, **kw) -> Plan:
     """C7 by branching: pin the first must-include dish to each slot that could serve it, in day order,
     and solve the rest. A pin tightens the nutrition and time bounds at once, so a dish that cannot fit
@@ -60,16 +63,16 @@ def _plan_with_dishes(scenario: Scenario, recipes: dict, shelf: dict, t0: float,
     taken = {(p["day"], p["meal"]) for p in scenario.pinned}
     slots = sorted((s for s in scenario.slots if s not in taken and any(v[0] == rid for v in csp.domains[s])),
                    key=lambda s: (s[0], MEAL_ORDER[s[1]]))
-    time_limit, nodes, hit_limit = kw.pop("time_limit"), 0, False
-    for slot in slots:
+    time_limit, node_limit, nodes, hit_limit = kw.pop("time_limit"), kw.pop("node_limit"), 0, False
+    for slot in slots:  # the branches share one time and node budget
         left = None if time_limit is None else time_limit - (time.perf_counter() - t0)
-        if left is not None and left <= 0:
+        if (left is not None and left <= 0) or nodes >= node_limit:
             hit_limit = True
             break
         pins = scenario.pinned + [{"day": slot[0], "meal": slot[1], "recipe_id": rid}]
         plan = plan_meals(replace(scenario, pinned=pins, must_include=rest), recipes, shelf,
-                          time_limit=left, name=name, **kw)
-        nodes += plan.stats.get("nodes", 0) or 0
+                          time_limit=left, node_limit=node_limit - nodes, name=name, **kw)
+        nodes += (plan.stats.get("nodes", 0) or 0) + BRANCH_COST
         if plan.status == "ok":
             plan.stats.update(nodes=nodes, seconds=time.perf_counter() - t0)
             return plan
