@@ -13,7 +13,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;overflow-anchor:none}
 .serif{font-family:'Bodoni Moda',Didot,'Times New Roman',serif}
 .hand{font-family:Caveat,'Segoe Print',cursive;font-size:22px;line-height:1.2;color:var(--mute)}
 .lbl{font:500 11px/1.4 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
@@ -41,7 +41,7 @@ footer button:disabled{visibility:hidden}
 
 /* pages */
 main{min-height:100%;padding:76px clamp(16px,4vw,48px) 96px}
-.page{display:none;max-width:1180px;margin:0 auto;min-height:calc(100vh - 172px);align-content:center}
+.page{display:none;max-width:1180px;margin:0 auto;min-height:calc(100vh - 172px);align-content:safe center}
 .page.on{display:grid;animation:in .32s ease both}
 @keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .page.back{animation-name:inb}
@@ -49,6 +49,7 @@ main{min-height:100%;padding:76px clamp(16px,4vw,48px) 96px}
 @media(prefers-reduced-motion:reduce){.page.on{animation:none}#bar i{transition:none}}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,96px);align-items:start}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:821px){.step .grid>div:first-child{position:sticky;top:76px;min-height:calc(100vh - 172px);display:flex;flex-direction:column;justify-content:center}}
 .ttl{font-size:clamp(40px,6vw,76px);letter-spacing:-.01em}
 .ttl em{font-style:italic}
 .intro{max-width:30em;margin:18px 0 0;color:var(--mute)}
@@ -185,7 +186,7 @@ select{text-align:right;padding-right:4px;cursor:pointer}
 </section>
 
 <!-- 01 week -->
-<section class="page" id="p1" data-name="week">
+<section class="page step" id="p1" data-name="week">
   <div class="grid">
     <div>
       <span class="num">01 — Your week</span>
@@ -195,18 +196,18 @@ select{text-align:right;padding-right:4px;cursor:pointer}
     </div>
     <div>
       <div class="f">
-        <div class="fr"><span class="lbl">Week starts</span><select id="start" aria-label="Week starts"></select></div>
+        <div class="fr"><span class="lbl">Week starts</span><select id="startday" aria-label="Week starts"></select></div>
         <div class="fr"><span class="lbl">Number of days</span><select id="ndays" aria-label="Number of days"></select></div>
         <div class="fr"><span class="lbl">Meals to plan</span><span id="meals" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:end"></span></div>
         <div class="fr"><span class="lbl">Max grocery trips</span><span><input id="trips" type="number" min="1" max="7" aria-label="Max grocery trips"></span></div>
       </div>
-      <div class="days" id="week" style="margin-top:14px"></div>
+      <div class="days" id="weekdays" style="margin-top:14px"></div>
     </div>
   </div>
 </section>
 
 <!-- 02 targets -->
-<section class="page" id="p2" data-name="targets">
+<section class="page step" id="p2" data-name="targets">
   <div class="grid">
     <div>
       <span class="num">02 — Your targets</span>
@@ -233,7 +234,7 @@ select{text-align:right;padding-right:4px;cursor:pointer}
 </section>
 
 <!-- 03 taste -->
-<section class="page" id="p3" data-name="taste">
+<section class="page step" id="p3" data-name="taste">
   <div class="grid">
     <div>
       <span class="num">03 — Your taste</span>
@@ -252,7 +253,7 @@ select{text-align:right;padding-right:4px;cursor:pointer}
 </section>
 
 <!-- 04 review -->
-<section class="page" id="p4" data-name="review">
+<section class="page step" id="p4" data-name="review">
   <div class="grid">
     <div>
       <span class="num">04 — Review</span>
@@ -294,7 +295,7 @@ const two=n=>String(n).padStart(2,'0');
 let py=null,last=null,cur=-1;
 
 /* build controls */
-$('start').innerHTML=DAYS.map(d=>`<option value="${d}">${FULL[d]}</option>`).join('');
+$('startday').innerHTML=DAYS.map(d=>`<option value="${d}">${FULL[d]}</option>`).join('');
 $('ndays').innerHTML=[2,3,4,5,6,7].map(n=>`<option value="${n}">${n}</option>`).join('');
 $('meals').innerHTML=MEALS.map(m=>`<label class="sq"><input type="checkbox" value="${m}">${m}</label>`).join('');
 const tg=(el,list,key)=>{$(el).innerHTML=list.map(v=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')};
@@ -305,10 +306,10 @@ const dayName=i=>DAYS[(DAYS.indexOf(st.start_day)+i)%7];
 function renderWeek(){
   let h='<span class="lbl h">Day</span><span class="lbl h">Cooking</span><span class="lbl h">Store</span>';
   for(let i=0;i<st.days;i++)h+=`<b>${dayName(i)}</b><span><input type="number" min="0" step="5" data-cm="${i}" value="${st.cook_minutes[i]??0}" aria-label="${FULL[dayName(i)]} cooking minutes"><span class="unit">min</span></span><label class="sq"><input type="checkbox" data-sh="${i}" ${st.shop[i]?'checked':''}>shop</label>`;
-  $('week').innerHTML=h;
+  $('weekdays').innerHTML=h;
 }
 function fill(){
-  $('start').value=st.start_day;$('ndays').value=st.days;$('trips').value=st.max_trips;
+  $('startday').value=st.start_day;$('ndays').value=st.days;$('trips').value=st.max_trips;
   $('prot').value=st.min_protein_g;$('kmin').value=st.min_kcal;$('kmax').value=st.max_kcal??'';
   $('skipI').value=st.exclude_ingredients;$('lo').value=st.max_leftover_days;$('waste').value=st.max_wasted_servings;
   $('maxser').value=st.max_servings_per_recipe??'';$('perday').value=st.max_same_recipe_per_day;
@@ -320,7 +321,7 @@ let tmr;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}const s=$('saved');s.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>s.classList.remove('on'),1200)}
 const num=(v,d)=>v===''||isNaN(+v)?d:+v;
 function read(){
-  st.start_day=$('start').value;st.days=+$('ndays').value;st.max_trips=num($('trips').value,2);
+  st.start_day=$('startday').value;st.days=+$('ndays').value;st.max_trips=num($('trips').value,2);
   st.min_protein_g=num($('prot').value,0);st.min_kcal=num($('kmin').value,0);st.max_kcal=num($('kmax').value,null);
   st.exclude_ingredients=$('skipI').value;st.max_leftover_days=num($('lo').value,3);st.max_wasted_servings=num($('waste').value,2);
   st.max_servings_per_recipe=num($('maxser').value,null);st.max_same_recipe_per_day=num($('perday').value,1);
@@ -368,7 +369,7 @@ function show(i,push){
   $('next').disabled=i===0||i>=4;
     if(location.hash!=='#'+PAGES[i]){push?history.pushState(null,'','#'+PAGES[i]):history.replaceState(null,'','#'+PAGES[i])}
   try{localStorage.setItem(PKEY,PAGES[i])}catch(e){}
-  scrollTo(0,0);
+  scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));
 }
 const fromHash=()=>{const n=PAGES.indexOf(location.hash.slice(1));return n};
 addEventListener('hashchange',()=>{const n=fromHash();if(n>=0)show(n===5&&!last?4:n)});
@@ -386,7 +387,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'&&cur<4)show(cur+1,true);if(e.key==='ArrowLeft'&&cur>0)show(cur-1,true)});
 document.querySelector('main').addEventListener('input',e=>{if(e.target.matches('input[type=number],input[type=text]'))read()});
-document.querySelector('main').addEventListener('change',e=>{read();if(e.target.id==='ndays'||e.target.id==='start')renderWeek()});
+document.querySelector('main').addEventListener('change',e=>{read();if(e.target.id==='ndays'||e.target.id==='startday')renderWeek()});
 
 /* planning */
 function plan(){
@@ -431,6 +432,7 @@ function result(){
 }
 
 /* boot */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 fill();
 let startPage=fromHash();if(startPage<0){try{startPage=PAGES.indexOf(localStorage.getItem(PKEY))}catch(e){}}
 show(startPage>=0&&startPage<5?startPage:0);
