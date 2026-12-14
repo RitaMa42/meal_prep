@@ -1,4 +1,4 @@
-# Meal-Prep Planner (CSCI/ARTI 4550 final project)
+# Meal-Prep Planner
 
 A two-stage planner that turns one person's constraints into a safe meal-prep plan,
 compared against a greedy baseline and against Claude writing the plan on its own.
