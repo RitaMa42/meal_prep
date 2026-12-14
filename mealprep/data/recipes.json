@@ -2160,6 +2160,91 @@
      "category": "fruit"
     }
    ]
+  },
+  {
+   "id": "r42",
+   "name": "Pan-fried frozen dumplings",
+   "protein": "pork",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 10,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 480,
+    "protein_g": 20,
+    "carbs_g": 54,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "frozen pork dumplings",
+     "qty_per_serving": 250,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r43",
+   "name": "Ramen with soft egg and greens",
+   "protein": "eggs",
+   "cuisine": "japanese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "noodles",
+    "soup"
+   ],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 10,
+   "leftover_days": 0,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 20,
+    "carbs_g": 66,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "ramen noodles",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "eggs",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "spinach",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ]
   }
  ]
 }

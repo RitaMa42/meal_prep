@@ -43,7 +43,7 @@ mealprep_project/
 ├── mealprep/        the code (one module per part of the system, listed below)
 │   └── data/        recipes.json and shelf_life.json
 ├── scenarios/       the 14 hand-written test scenarios
-├── tests/           30 unit tests (python -m pytest -q)
+├── tests/           31 unit tests (python -m pytest -q)
 ├── nl_tests/        plain-language test: request, correct answer, Claude's answers
 └── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/)
 ```
@@ -87,7 +87,7 @@ cook day, and some shopping day keeps the ingredients fresh.
 | C4 | daily protein/kcal minimums and kcal maximum (optimistic bound on unfinished days) |
 | C5 | wasted servings ≤ limit (lower bound while partial) |
 | C6 | minimum grocery trips ≤ limit (exact, greedy interval stabbing) |
-| C7 | every must-include dish appears at least once (an open slot that can still serve it must remain) |
+| C7 | every must-include dish appears at least once (an open slot that can still serve it must remain; the planner branches on which slot gets each dish, so an impossible pick is proved in a few nodes) |
 
 **Fridge items** (`have_ingredients`) are treated like pantry staples: they need no trip and are left off the
 shopping list, and recipes that use them are tried first.

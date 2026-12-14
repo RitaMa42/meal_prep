@@ -172,3 +172,12 @@ def test_cooking_windows_json_round_trip():
     again = Plan.from_json(json.loads(json.dumps(plan.to_json())))
     assert again.meals == plan.meals and again.shopping == plan.shopping
     assert validate(again, sc, RECIPES, SHELF) == []
+
+
+def test_impossible_dish_pick_is_proved_quickly():
+    import time
+    sc = _rita(must_include=["r42"])  # low-protein dumplings can't reach 70 g a day here
+    t = time.perf_counter()
+    plan = plan_meals(sc, RECIPES, SHELF, time_limit=5)
+    assert plan.status == "no_solution" and time.perf_counter() - t < 2
+    assert plan_meals(_rita(must_include=["r42"], min_protein_g=50), RECIPES, SHELF).status == "ok"
