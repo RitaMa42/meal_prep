@@ -1,0 +1,5798 @@
+{
+ "notes": [
+  "Spoonacular skipped: no SPOONACULAR_KEY",
+  "Edamam skipped: no EDAMAM_APP_ID / EDAMAM_APP_KEY"
+ ],
+ "candidates": [
+  {
+   "recipe": {
+    "name": "15-minute chicken & halloumi burgers",
+    "protein": "chicken",
+    "cuisine": "united states",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 45,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 686,
+     "protein_g": 52,
+     "carbs_g": 10,
+     "fat_g": 49
+    },
+    "ingredients": [
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 133.3,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "oil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "hotsauce",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemon juice",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "cheese",
+      "qty_per_serving": 83.3,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "mayonnaise",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sour cream",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53085"
+   },
+   "source": "themealdb:53085",
+   "flags": [
+    "Buns: can't read the amount '2'",
+    "Cabbage: can't read the amount '¼'",
+    "Lettuce: can't read the amount '4 leaves'",
+    "Hotsauce: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "cuisine 'united states' kept as is",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c001"
+  },
+  {
+   "recipe": {
+    "name": "Ayam Percik",
+    "protein": "chicken",
+    "cuisine": "malaysian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 50,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 641,
+     "protein_g": 38,
+     "carbs_g": 35,
+     "fat_g": 43
+    },
+    "ingredients": [
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 165.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 300.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "turmeric",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tamarind paste",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53050"
+   },
+   "source": "themealdb:53050",
+   "flags": [
+    "Challots: can't read the amount '16'",
+    "Ginger: can't read the amount '1 1/2'",
+    "Fennel: can't read the amount '1 1/2'",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 50 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c002"
+  },
+  {
+   "recipe": {
+    "name": "Belgian Waterzooi Chicken",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "stew"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 60,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 623,
+     "protein_g": 22,
+     "carbs_g": 20,
+     "fat_g": 51
+    },
+    "ingredients": [
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 66.7,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 240.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 14.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "leek",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "celery",
+      "qty_per_serving": 13.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 33.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cream",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "unsalted butter",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg yolks",
+      "qty_per_serving": 16.7,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53466"
+   },
+   "source": "themealdb:53466",
+   "flags": [
+    "Chicken Legs: can't read the amount '1'",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c003"
+  },
+  {
+   "recipe": {
+    "name": "Bengali Chicken Curry with Potatoes",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 35,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 555,
+     "protein_g": 64,
+     "carbs_g": 32,
+     "fat_g": 17
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "ginger garlic paste",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "curry powder",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garam masala",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "ground turmeric",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "ground cumin",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 266.7,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "red potatoes",
+      "qty_per_serving": 173.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cilantro",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "herbs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53453"
+   },
+   "source": "themealdb:53453",
+   "flags": [
+    "Onion: can't read the amount '2 diced'",
+    "Tomato: can't read the amount '2 diced'",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c004"
+  },
+  {
+   "recipe": {
+    "name": "Brown Stew Chicken",
+    "protein": "vegetarian",
+    "cuisine": "caribbean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "stew"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 35,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 637,
+     "protein_g": 7,
+     "carbs_g": 18,
+     "fat_g": 65
+    },
+    "ingredients": [
+     {
+      "item": "lime",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "thyme",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "allspice",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cornstarch",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 240.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52940"
+   },
+   "source": "themealdb:52940",
+   "flags": [
+    "Chicken: can't read the amount '1 whole'",
+    "Tomato: can't read the amount '1 chopped'",
+    "Onions: can't read the amount '2 chopped'",
+    "Garlic Clove: can't read the amount '2 chopped'",
+    "Red Pepper: can't read the amount '1 chopped'",
+    "Carrots: can't read the amount '1 chopped'",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c005"
+  },
+  {
+   "recipe": {
+    "name": "Chick-Fil-A Sandwich",
+    "protein": "chicken",
+    "cuisine": "united states",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "spicy",
+     "wrap"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 45,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 696,
+     "protein_g": 15,
+     "carbs_g": 18,
+     "fat_g": 63
+    },
+    "ingredients": [
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "pickle juice",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "milk",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "flour",
+      "qty_per_serving": 15.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "icing sugar",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 0.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic powder",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "celery salt",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 0.6,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53016"
+   },
+   "source": "themealdb:53016",
+   "flags": [
+    "Sesame Seed Burger Buns: can't read the amount '1'",
+    "servings guessed as 4 from total calories",
+    "cuisine 'united states' kept as is",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c006"
+  },
+  {
+   "recipe": {
+    "name": "Chicken & chorizo rice pot",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 632,
+     "protein_g": 17,
+     "carbs_g": 90,
+     "fat_g": 19
+    },
+    "ingredients": [
+     {
+      "item": "oil",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 48.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chorizo",
+      "qty_per_serving": 56.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomato puree",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "thyme",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "white wine",
+      "qty_per_serving": 37.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "parsley",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "herbs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53161"
+   },
+   "source": "themealdb:53161",
+   "flags": [
+    "Chicken: can't read the amount '1 whole'",
+    "Red Pepper: can't read the amount '1 chopped'",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c007"
+  },
+  {
+   "recipe": {
+    "name": "Chicken & mushroom Hotpot",
+    "protein": "chicken",
+    "cuisine": "american",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 701,
+     "protein_g": 33,
+     "carbs_g": 61,
+     "fat_g": 36
+    },
+    "ingredients": [
+     {
+      "item": "butter",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "mushrooms",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "plain flour",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "nutmeg",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mustard powder",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken",
+      "qty_per_serving": 125.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 260.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52846"
+   },
+   "source": "themealdb:52846",
+   "flags": [
+    "Onion: can't read the amount '1 chopped'",
+    "Chicken Stock Cube: can't read the amount '1'",
+    "Sweetcorn: can't read the amount '2 Handfuls'",
+    "Butter: can't read the amount '1 knob'",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c008"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Alfredo Primavera",
+    "protein": "vegetarian",
+    "cuisine": "italian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "pasta"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 55,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 666,
+     "protein_g": 21,
+     "carbs_g": 72,
+     "fat_g": 30
+    },
+    "ingredients": [
+     {
+      "item": "butter",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 9.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red pepper flakes",
+      "qty_per_serving": 0.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "white wine",
+      "qty_per_serving": 24.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "milk",
+      "qty_per_serving": 24.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "heavy cream",
+      "qty_per_serving": 24.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "parmesan cheese",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "bowtie pasta",
+      "qty_per_serving": 90.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52796"
+   },
+   "source": "themealdb:52796",
+   "flags": [
+    "Chicken: can't read the amount '5 boneless'",
+    "Squash: can't read the amount '1 cut into 1/2-inch cubes'",
+    "Broccoli: can't read the amount '1 Head chopped'",
+    "mushrooms: can't read the amount '8-ounce sliced'",
+    "Pepper: can't read the amount '1 red'",
+    "onion: can't read the amount '1 chopped'",
+    "servings guessed as 5 from total calories",
+    "hands-on time estimated at 55 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c009"
+  },
+  {
+   "recipe": {
+    "name": "Chicken and Potato Roti",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 55,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 642,
+     "protein_g": 54,
+     "carbs_g": 71,
+     "fat_g": 14
+    },
+    "ingredients": [
+     {
+      "item": "flour",
+      "qty_per_serving": 75.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "shortening",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "parsley",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "thyme",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "jerk",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 65.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 37.8,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53459"
+   },
+   "source": "themealdb:53459",
+   "flags": [
+    "Scotch Bonnet: can't read the amount '1'",
+    "Jerk: no nutrition found",
+    "servings guessed as 6 from total calories",
+    "hands-on time estimated at 55 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c010"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Basquaise",
+    "protein": "chicken",
+    "cuisine": "france",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "rice"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 60,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 779,
+     "protein_g": 44,
+     "carbs_g": 46,
+     "fat_g": 43
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 187.5,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 3.1,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 73.1,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chorizo",
+      "qty_per_serving": 16.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sun-dried tomatoes",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "basmati rice",
+      "qty_per_serving": 37.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "thyme",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 43.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "dry white wine",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemons",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "black olives",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52934"
+   },
+   "source": "themealdb:52934",
+   "flags": [
+    "Red Onions: can't read the amount '2 sliced'",
+    "Tomato Puree: can't read the amount 'drizzle'",
+    "servings guessed as 8 from total calories",
+    "cuisine 'france' kept as is",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c011"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Congee",
+    "protein": "chicken",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 782,
+     "protein_g": 50,
+     "carbs_g": 77,
+     "fat_g": 28
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger cordial",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "spring onions",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "rice",
+      "qty_per_serving": 92.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 1920.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 56.7,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52956"
+   },
+   "source": "themealdb:52956",
+   "flags": [
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c012"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Couscous",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 508,
+     "protein_g": 35,
+     "carbs_g": 58,
+     "fat_g": 15
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "harissa spice",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chickpeas",
+      "qty_per_serving": 110.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "couscous",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52850"
+   },
+   "source": "themealdb:52850",
+   "flags": [
+    "Onion: can't read the amount '1 chopped'",
+    "Dried Apricots: can't read the amount '10'",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c013"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Enchilada Casserole",
+    "protein": "chicken",
+    "cuisine": "mexican",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 640,
+     "protein_g": 48,
+     "carbs_g": 36,
+     "fat_g": 34
+    },
+    "ingredients": [
+     {
+      "item": "enchilada sauce",
+      "qty_per_serving": 99.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "shredded monterey jack cheese",
+      "qty_per_serving": 82.5,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "corn tortillas",
+      "qty_per_serving": 67.5,
+      "unit": "g",
+      "category": "bread"
+     },
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52765"
+   },
+   "source": "themealdb:52765",
+   "flags": [
+    "Enchilada sauce: no nutrition found",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c014"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Fajita Mac and Cheese",
+    "protein": "chicken",
+    "cuisine": "united states",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 574,
+     "protein_g": 21,
+     "carbs_g": 9,
+     "fat_g": 51
+    },
+    "ingredients": [
+     {
+      "item": "macaroni",
+      "qty_per_serving": 166.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 160.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "heavy cream",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 35.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cheddar cheese",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "cheese"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52818"
+   },
+   "source": "themealdb:52818",
+   "flags": [
+    "fajita seasoning: can't read the amount '1 packet'",
+    "chicken breast: can't read the amount '3 diced'",
+    "red pepper: can't read the amount '2 finely diced'",
+    "macaroni: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "cuisine 'united states' kept as is",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c015"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Fried Rice",
+    "protein": "chicken",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 60,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 634,
+     "protein_g": 25,
+     "carbs_g": 91,
+     "fat_g": 18
+    },
+    "ingredients": [
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 64.8,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "canola oil",
+      "qty_per_serving": 6.4,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 27.9,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 22.9,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.4,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ground ginger",
+      "qty_per_serving": 1.4,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 11.1,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "peas",
+      "qty_per_serving": 13.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "jasmine rice",
+      "qty_per_serving": 105.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chinese five spice powder",
+      "qty_per_serving": 0.4,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 5.4,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sesame seed oil",
+      "qty_per_serving": 0.7,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53367"
+   },
+   "source": "themealdb:53367",
+   "flags": [
+    "Scallions: can't read the amount '2 sliced'",
+    "servings guessed as 7 from total calories",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": true,
+   "id": "c016"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Ham and Leek Pie",
+    "protein": "chicken",
+    "cuisine": "american",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 60,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 652,
+     "protein_g": 29,
+     "carbs_g": 41,
+     "fat_g": 40
+    },
+    "ingredients": [
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 56.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 9.4,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "plain flour",
+      "qty_per_serving": 6.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "milk",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "white wine",
+      "qty_per_serving": 5.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "double cream",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "ham",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "pork_raw"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "plain flour",
+      "qty_per_serving": 43.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "free-range egg, beaten",
+      "qty_per_serving": 6.2,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "free-range egg, beaten",
+      "qty_per_serving": 6.2,
+      "unit": "g",
+      "category": "eggs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52875"
+   },
+   "source": "themealdb:52875",
+   "flags": [
+    "Leek: can't read the amount '2 sliced'",
+    "servings guessed as 8 from total calories",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c017"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Handi",
+    "protein": "chicken",
+    "cuisine": "india",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 55,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 609,
+     "protein_g": 41,
+     "carbs_g": 6,
+     "fat_g": 46
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 6.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger paste",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cumin seeds",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coriander seeds",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "turmeric powder",
+      "qty_per_serving": 0.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chilli powder",
+      "qty_per_serving": 0.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "green chilli",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "yogurt",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "cream",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "fenugreek",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garam masala",
+      "qty_per_serving": 0.8,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52795"
+   },
+   "source": "themealdb:52795",
+   "flags": [
+    "Onion: can't read the amount '5 thinly sliced'",
+    "Tomatoes: can't read the amount '2 finely chopped'",
+    "fenugreek: no nutrition found",
+    "servings guessed as 6 from total calories",
+    "cuisine 'india' kept as is",
+    "hands-on time estimated at 55 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c018"
+  },
+  {
+   "recipe": {
+    "name": "Chicken in Orange Sauce Recipe (Pollo a la Naranja)",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 773,
+     "protein_g": 5,
+     "carbs_g": 70,
+     "fat_g": 55
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 240.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "orange juice",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "brown sugar",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cilantro",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "herbs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53531"
+   },
+   "source": "themealdb:53531",
+   "flags": [
+    "Chicken Legs: can't read the amount '4'",
+    "Orange Juice: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c019"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Karaage",
+    "protein": "chicken",
+    "cuisine": "japanese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 574,
+     "protein_g": 30,
+     "carbs_g": 12,
+     "fat_g": 45
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sake",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "granulated sugar",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "potato starch",
+      "qty_per_serving": 26.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 26.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 26.7,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52831"
+   },
+   "source": "themealdb:52831",
+   "flags": [
+    "Sake: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c020"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Liver Pate Recipe",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 631,
+     "protein_g": 39,
+     "carbs_g": 8,
+     "fat_g": 48
+    },
+    "ingredients": [
+     {
+      "item": "chicken liver",
+      "qty_per_serving": 151.2,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "bacon",
+      "qty_per_serving": 75.6,
+      "unit": "g",
+      "category": "pork_raw"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 65.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ground mustard",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "sherry",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53455"
+   },
+   "source": "themealdb:53455",
+   "flags": [
+    "Milk: can't read the amount 'Splash'",
+    "Ground Mustard: no nutrition found",
+    "Sherry: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c021"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Lollipop",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 602,
+     "protein_g": 54,
+     "carbs_g": 6,
+     "fat_g": 39
+    },
+    "ingredients": [
+     {
+      "item": "chicken wings",
+      "qty_per_serving": 302.4,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cornstarch",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53565"
+   },
+   "source": "themealdb:53565",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c022"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Mandi",
+    "protein": "vegetarian",
+    "cuisine": "india",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice",
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 60,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 623,
+     "protein_g": 10,
+     "carbs_g": 108,
+     "fat_g": 16
+    },
+    "ingredients": [
+     {
+      "item": "basmati rice",
+      "qty_per_serving": 123.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 320.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 65.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 6.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "green chilli",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "turmeric powder",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cardamom",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cloves",
+      "qty_per_serving": 0.4,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cinnamon",
+      "qty_per_serving": 0.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53358"
+   },
+   "source": "themealdb:53358",
+   "flags": [
+    "Chicken: can't read the amount '1'",
+    "servings guessed as 3 from total calories",
+    "cuisine 'india' kept as is",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c023"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Marengo",
+    "protein": "vegetarian",
+    "cuisine": "france",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "pasta",
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 434,
+     "protein_g": 21,
+     "carbs_g": 19,
+     "fat_g": 32
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mushrooms",
+      "qty_per_serving": 300.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "passata",
+      "qty_per_serving": 500.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black olives",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52920"
+   },
+   "source": "themealdb:52920",
+   "flags": [
+    "Chicken Legs: can't read the amount '4'",
+    "Chicken Stock Cube: can't read the amount '1'",
+    "Passata: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "cuisine 'france' kept as is",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c024"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Parmentier",
+    "protein": "chicken",
+    "cuisine": "france",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 45,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 690,
+     "protein_g": 35,
+     "carbs_g": 56,
+     "fat_g": 35
+    },
+    "ingredients": [
+     {
+      "item": "potatoes",
+      "qty_per_serving": 300.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "double cream",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "egg yolks",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "white wine",
+      "qty_per_serving": 12.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tinned tomatos",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 70.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "parsley",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "gruyere cheese",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "cheese"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52879"
+   },
+   "source": "themealdb:52879",
+   "flags": [
+    "Shallots: can't read the amount '7'",
+    "Carrots: can't read the amount '3 chopped'",
+    "Celery: can't read the amount '2 sticks'",
+    "Garlic Clove: can't read the amount '1 finely chopped'",
+    "Tomato Puree: can't read the amount '1 tbls'",
+    "Black Olives: can't read the amount '16'",
+    "servings guessed as 5 from total calories",
+    "cuisine 'france' kept as is",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c025"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Quinoa Greek Salad",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 35,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 701,
+     "protein_g": 47,
+     "carbs_g": 52,
+     "fat_g": 33
+    },
+    "ingredients": [
+     {
+      "item": "quinoa",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 8.3,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 133.3,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black olives",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "feta",
+      "qty_per_serving": 33.3,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53011"
+   },
+   "source": "themealdb:53011",
+   "flags": [
+    "Red Chilli: can't read the amount '1 chopped'",
+    "Red Onions: can't read the amount '1 chopped'",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c026"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Salad With Mushrooms and Bacon",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 40,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 570,
+     "protein_g": 44,
+     "carbs_g": 5,
+     "fat_g": 41
+    },
+    "ingredients": [
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "mayonnaise",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "creme fraiche",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "dijon mustard",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "apple cider vinegar",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "bacon",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pork_raw"
+     },
+     {
+      "item": "mushrooms",
+      "qty_per_serving": 125.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53549"
+   },
+   "source": "themealdb:53549",
+   "flags": [
+    "Shallots: can't read the amount '1'",
+    "Creme Fraiche: no nutrition found",
+    "Dijon Mustard: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c027"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Shawarma with homemade garlic herb yoghurt sauce",
+    "protein": "chicken",
+    "cuisine": "saudi arabian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 55,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 621,
+     "protein_g": 83,
+     "carbs_g": 6,
+     "fat_g": 28
+    },
+    "ingredients": [
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 333.3,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ground coriander",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "ground cumin",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "ground cardomom",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "smoked paprika",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemon juice",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "greek yogurt",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cumin",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53218"
+   },
+   "source": "themealdb:53218",
+   "flags": [
+    "Lemon Juice: can't read the amount 'Splash'",
+    "Ground Cardomom: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "cuisine 'saudi arabian' kept as is",
+    "hands-on time estimated at 55 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c028"
+  },
+  {
+   "recipe": {
+    "name": "Chicken wings with cumin, lemon & garlic",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 602,
+     "protein_g": 48,
+     "carbs_g": 5,
+     "fat_g": 42
+    },
+    "ingredients": [
+     {
+      "item": "chicken wings",
+      "qty_per_serving": 270.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "cumin seeds",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "honey",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53261"
+   },
+   "source": "themealdb:53261",
+   "flags": [
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c029"
+  },
+  {
+   "recipe": {
+    "name": "Chicken with saffron, raisins & pine nuts",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 668,
+     "protein_g": 60,
+     "carbs_g": 1,
+     "fat_g": 45
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 312.5,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "saffron",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "dry sherry",
+      "qty_per_serving": 31.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "thyme",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "raisins",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pine nuts",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "parsley",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "herbs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53186"
+   },
+   "source": "themealdb:53186",
+   "flags": [
+    "Saffron: no nutrition found",
+    "Dry sherry: no nutrition found",
+    "Raisins: no nutrition found",
+    "Pine Nuts: no nutrition found",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c030"
+  },
+  {
+   "recipe": {
+    "name": "Chinese Orange Chicken",
+    "protein": "chicken",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 60,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 813,
+     "protein_g": 20,
+     "carbs_g": 22,
+     "fat_g": 73
+    },
+    "ingredients": [
+     {
+      "item": "orange juice",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice vinegar",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cornstarch",
+      "qty_per_serving": 1.9,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "sesame seed oil",
+      "qty_per_serving": 1.9,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 81.2,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 16.2,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cornstarch",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "all purpose flour",
+      "qty_per_serving": 7.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53365"
+   },
+   "source": "themealdb:53365",
+   "flags": [
+    "Orange: can't read the amount 'Zest of 1'",
+    "Shallots: can't read the amount '1 chopped'",
+    "Scallions: can't read the amount 'Sliced'",
+    "Orange Juice: no nutrition found",
+    "servings guessed as 8 from total calories",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c031"
+  },
+  {
+   "recipe": {
+    "name": "Coq au vin",
+    "protein": "chicken",
+    "cuisine": "france",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 60,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 556,
+     "protein_g": 63,
+     "carbs_g": 11,
+     "fat_g": 29
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 146.7,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 133.3,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "brandy",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "red wine",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomato puree",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chestnut mushroom",
+      "qty_per_serving": 83.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "plain flour",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "dairy"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52832"
+   },
+   "source": "themealdb:52832",
+   "flags": [
+    "Bacon: can't read the amount '3 rashers (100g) chopped dry-cured'",
+    "Shallots: can't read the amount '12 small'",
+    "Chicken Legs: can't read the amount '2 (460g)'",
+    "Garlic: can't read the amount '3 finely chopped'",
+    "Brandy: no nutrition found",
+    "Red Wine: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "cuisine 'france' kept as is",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c032"
+  },
+  {
+   "recipe": {
+    "name": "Creamy Mustard Chicken",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 743,
+     "protein_g": 6,
+     "carbs_g": 18,
+     "fat_g": 74
+    },
+    "ingredients": [
+     {
+      "item": "paprika",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 240.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mustard",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "heavy cream",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "honey",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53530"
+   },
+   "source": "themealdb:53530",
+   "flags": [
+    "Chicken Legs: can't read the amount '8'",
+    "Mustard: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c033"
+  },
+  {
+   "recipe": {
+    "name": "Crock Pot Chicken Baked Tacos",
+    "protein": "chicken",
+    "cuisine": "mexican",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "salad"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 45,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 621,
+     "protein_g": 68,
+     "carbs_g": 26,
+     "fat_g": 27
+    },
+    "ingredients": [
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "cumin",
+      "qty_per_serving": 5.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "smoked paprika",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "refried beans",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "shredded mexican cheese",
+      "qty_per_serving": 55.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "green salsa",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sour cream",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "milk",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "dairy"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52830"
+   },
+   "source": "themealdb:52830",
+   "flags": [
+    "Vinaigrette Dressing: can't read the amount '1 bottle'",
+    "Hard Taco Shells: can't read the amount '12'",
+    "Grape Tomatoes: can't read the amount 'Halved'",
+    "Jalapeno: can't read the amount 'Sliced and Seeded'",
+    "Avocado: can't read the amount 'Peeled and Sliced'",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c034"
+  },
+  {
+   "recipe": {
+    "name": "Easy Spanish chicken",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 672,
+     "protein_g": 26,
+     "carbs_g": 8,
+     "fat_g": 61
+    },
+    "ingredients": [
+     {
+      "item": "extra virgin olive oil",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chorizo",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "yellow pepper",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "sweet smoked paprika",
+      "qty_per_serving": 0.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "tinned tomatos",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "green olives",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "butter beans",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 110.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53143"
+   },
+   "source": "themealdb:53143",
+   "flags": [
+    "Green Olives: no nutrition found",
+    "servings guessed as 8 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c035"
+  },
+  {
+   "recipe": {
+    "name": "Extra crispy chicken wings",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 578,
+     "protein_g": 53,
+     "carbs_g": 0,
+     "fat_g": 39
+    },
+    "ingredients": [
+     {
+      "item": "chicken wings",
+      "qty_per_serving": 302.4,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic powder",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "turmeric",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cassava",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53557"
+   },
+   "source": "themealdb:53557",
+   "flags": [
+    "Cassava: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c036"
+  },
+  {
+   "recipe": {
+    "name": "French Onion Chicken with Roasted Carrots & Mashed Potatoes",
+    "protein": "chicken",
+    "cuisine": "united states",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 45,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 640,
+     "protein_g": 54,
+     "carbs_g": 57,
+     "fat_g": 21
+    },
+    "ingredients": [
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 85.1,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 250.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 37.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "mozzarella",
+      "qty_per_serving": 90.0,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "sour cream",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "dairy"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52996"
+   },
+   "source": "themealdb:52996",
+   "flags": [
+    "Beef Stock: can't read the amount '1'",
+    "Butter: no amount given",
+    "Sugar: no amount given",
+    "Vegetable Oil: no amount given",
+    "Pepper: no amount given",
+    "servings guessed as 4 from total calories",
+    "cuisine 'united states' kept as is",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c037"
+  },
+  {
+   "recipe": {
+    "name": "General Tsos Chicken",
+    "protein": "chicken",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice",
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 55,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 587,
+     "protein_g": 44,
+     "carbs_g": 51,
+     "fat_g": 22
+    },
+    "ingredients": [
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "plain flour",
+      "qty_per_serving": 46.9,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "starch",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "baking powder",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion salt",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic powder",
+      "qty_per_serving": 0.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 90.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "duck sauce",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "honey",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice vinegar",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sesame seed oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "gochujang",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "starch",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52951"
+   },
+   "source": "themealdb:52951",
+   "flags": [
+    "Spring Onions: can't read the amount '2 chopped'",
+    "Starch: no nutrition found",
+    "Duck Sauce: no nutrition found",
+    "Gochujang: no nutrition found",
+    "Starch: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 55 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c038"
+  },
+  {
+   "recipe": {
+    "name": "Honey Balsamic Chicken with Crispy Broccoli & Potatoes",
+    "protein": "chicken",
+    "cuisine": "united states",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 50,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 546,
+     "protein_g": 37,
+     "carbs_g": 58,
+     "fat_g": 18
+    },
+    "ingredients": [
+     {
+      "item": "potatoes",
+      "qty_per_serving": 333.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 133.3,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52993"
+   },
+   "source": "themealdb:52993",
+   "flags": [
+    "Broccoli: can't read the amount '1'",
+    "Balsamic Vinegar: no amount given",
+    "Honey: no amount given",
+    "Chicken Stock: no amount given",
+    "servings guessed as 3 from total calories",
+    "cuisine 'united states' kept as is",
+    "hands-on time estimated at 50 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c039"
+  },
+  {
+   "recipe": {
+    "name": "Jamaican Curry Chicken Recipe",
+    "protein": "chicken",
+    "cuisine": "caribbean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 45,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 594,
+     "protein_g": 48,
+     "carbs_g": 19,
+     "fat_g": 37
+    },
+    "ingredients": [
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "curry powder",
+      "qty_per_serving": 9.4,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "all-purpose seasoning",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "green pepper",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "russet potato",
+      "qty_per_serving": 65.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53345"
+   },
+   "source": "themealdb:53345",
+   "flags": [
+    "Onion: can't read the amount '1 chopped'",
+    "Spring Onions: can't read the amount '3 chopped'",
+    "Scotch Bonnet: can't read the amount '1 chopped'",
+    "All-purpose Seasoning: no nutrition found",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c040"
+  },
+  {
+   "recipe": {
+    "name": "Jerk chicken with rice & peas",
+    "protein": "chicken",
+    "cuisine": "caribbean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "rice"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 60,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 699,
+     "protein_g": 45,
+     "carbs_g": 56,
+     "fat_g": 34
+    },
+    "ingredients": [
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 165.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 2.8,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "spring onions",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 1.9,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.9,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 9.4,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "thyme",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 5.6,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "brown sugar",
+      "qty_per_serving": 5.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "allspice",
+      "qty_per_serving": 1.9,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "basmati rice",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "spring onions",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "allspice",
+      "qty_per_serving": 1.9,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "kidney beans",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52937"
+   },
+   "source": "themealdb:52937",
+   "flags": [
+    "Red Chilli: can't read the amount '3 chopped'",
+    "servings guessed as 8 from total calories",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c041"
+  },
+  {
+   "recipe": {
+    "name": "kabse",
+    "protein": "chicken",
+    "cuisine": "saudi arabian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "rice"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 781,
+     "protein_g": 47,
+     "carbs_g": 89,
+     "fat_g": 25
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "rice",
+      "qty_per_serving": 92.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "green pepper",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "raisins",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "turmeric",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "kabse spice",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53220"
+   },
+   "source": "themealdb:53220",
+   "flags": [
+    "Mushrooms: can't read the amount '2'",
+    "Sweetcorn: can't read the amount '1'",
+    "Raisins: no nutrition found",
+    "Kabse Spice: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "cuisine 'saudi arabian' kept as is",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c042"
+  },
+  {
+   "recipe": {
+    "name": "Katsu Chicken curry",
+    "protein": "chicken",
+    "cuisine": "japanese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 45,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 610,
+     "protein_g": 5,
+     "carbs_g": 28,
+     "fat_g": 54
+    },
+    "ingredients": [
+     {
+      "item": "plain flour",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "breadcrumbs",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 46.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sunflower oil",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "plain flour",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "curry powder",
+      "qty_per_serving": 4.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "honey",
+      "qty_per_serving": 2.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 4.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garam masala",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52820"
+   },
+   "source": "themealdb:52820",
+   "flags": [
+    "chicken breast: can't read the amount '4 pounded to 1cm thickness'",
+    "egg: can't read the amount '1 beaten'",
+    "onions: can't read the amount '2 sliced'",
+    "garlic: can't read the amount '5 chopped cloves'",
+    "carrot: can't read the amount '2 sliced'",
+    "servings guessed as 5 from total calories",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c043"
+  },
+  {
+   "recipe": {
+    "name": "Kentucky Fried Chicken",
+    "protein": "vegetarian",
+    "cuisine": "united states",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 50,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 815,
+     "protein_g": 25,
+     "carbs_g": 159,
+     "fat_g": 7
+    },
+    "ingredients": [
+     {
+      "item": "egg white",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "flour",
+      "qty_per_serving": 187.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "brown sugar",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion salt",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chili powder",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "celery salt",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sage",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic powder",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "allspice",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oregano",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "basil",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "marjoram",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52813"
+   },
+   "source": "themealdb:52813",
+   "flags": [
+    "Chicken: can't read the amount '1 whole'",
+    "Oil: can't read the amount '2 quarts neutral frying'",
+    "marjoram: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "cuisine 'united states' kept as is",
+    "hands-on time estimated at 50 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c044"
+  },
+  {
+   "recipe": {
+    "name": "Kung Pao Chicken",
+    "protein": "chicken",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice",
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 670,
+     "protein_g": 43,
+     "carbs_g": 22,
+     "fat_g": 46
+    },
+    "ingredients": [
+     {
+      "item": "sake",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sesame seed oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "corn flour",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken",
+      "qty_per_serving": 166.7,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "chilli powder",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice vinegar",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "brown sugar",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "water chestnut",
+      "qty_per_serving": 73.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "peanuts",
+      "qty_per_serving": 33.3,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52945"
+   },
+   "source": "themealdb:52945",
+   "flags": [
+    "Spring Onions: can't read the amount '4 Chopped'",
+    "Sake: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": true,
+   "id": "c045"
+  },
+  {
+   "recipe": {
+    "name": "Nom Banh Chok – Cambodian Noodle Soup",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles",
+     "rice",
+     "soup",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 50,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 671,
+     "protein_g": 41,
+     "carbs_g": 60,
+     "fat_g": 30
+    },
+    "ingredients": [
+     {
+      "item": "water",
+      "qty_per_serving": 640.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 151.2,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 6.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "fish sauce",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice noodles",
+      "qty_per_serving": 75.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "bean sprouts",
+      "qty_per_serving": 160.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mint",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "red chilli",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53497"
+   },
+   "source": "themealdb:53497",
+   "flags": [
+    "Bean Sprouts: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 50 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c046"
+  },
+  {
+   "recipe": {
+    "name": "Num Pang – Cambodian Baguette Sandwich",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "rice"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 55,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 575,
+     "protein_g": 32,
+     "carbs_g": 19,
+     "fat_g": 42
+    },
+    "ingredients": [
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 151.2,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "honey",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "daikon radish",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice vinegar",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mayonnaise",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sriracha",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cilantro leaves",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "cucumber",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53501"
+   },
+   "source": "themealdb:53501",
+   "flags": [
+    "Baguette: can't read the amount '4'",
+    "Daikon Radish: no nutrition found",
+    "Sriracha: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 55 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c047"
+  },
+  {
+   "recipe": {
+    "name": "Nutty Chicken Curry",
+    "protein": "chicken",
+    "cuisine": "india",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 584,
+     "protein_g": 73,
+     "carbs_g": 9,
+     "fat_g": 28
+    },
+    "ingredients": [
+     {
+      "item": "red chilli",
+      "qty_per_serving": 6.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sunflower oil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 266.7,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "peanut butter",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "greek yogurt",
+      "qty_per_serving": 66.7,
+      "unit": "g",
+      "category": "dairy"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52851"
+   },
+   "source": "themealdb:52851",
+   "flags": [
+    "Ginger: can't read the amount '0.5'",
+    "servings guessed as 3 from total calories",
+    "cuisine 'india' kept as is",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c048"
+  },
+  {
+   "recipe": {
+    "name": "Pad See Ew",
+    "protein": "chicken",
+    "cuisine": "thai",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles",
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 621,
+     "protein_g": 36,
+     "carbs_g": 68,
+     "fat_g": 25
+    },
+    "ingredients": [
+     {
+      "item": "rice stick noodles",
+      "qty_per_serving": 56.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "dark soy sauce",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oyster sauce",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "white vinegar",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "peanut oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chicken",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 16.7,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "chinese broccoli",
+      "qty_per_serving": 320.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52774"
+   },
+   "source": "themealdb:52774",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c049"
+  },
+  {
+   "recipe": {
+    "name": "Panang chicken curry (kaeng panang gai)",
+    "protein": "chicken",
+    "cuisine": "thai",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 55,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 757,
+     "protein_g": 35,
+     "carbs_g": 38,
+     "fat_g": 59
+    },
+    "ingredients": [
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "green beans",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "makrut lime leaves",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "basil leaves",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "red chilli",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "dried red chillies",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "shrimp paste",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "galangal",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemongrass",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "ground nutmeg",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "ground coriander",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "ground cumin",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "peanuts",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53192"
+   },
+   "source": "themealdb:53192",
+   "flags": [
+    "Panang Curry Paste: can't read the amount '1-2tbsp'",
+    "Fish Sauce: can't read the amount '2-3 tbsp'",
+    "Brown Sugar: can't read the amount '1-2tbsp'",
+    "Jasmine Rice: can't read the amount 'Boiled'",
+    "Galangal: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 55 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c050"
+  },
+  {
+   "recipe": {
+    "name": "Pastel de Choclo",
+    "protein": "beef",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 50,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 801,
+     "protein_g": 50,
+     "carbs_g": 13,
+     "fat_g": 60
+    },
+    "ingredients": [
+     {
+      "item": "eggs",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "ground beef",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "raisins",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "green olives",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "basil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "milk",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53520"
+   },
+   "source": "themealdb:53520",
+   "flags": [
+    "Onions: can't read the amount '2 chopped'",
+    "Chicken: can't read the amount '1/2'",
+    "Sweetcorn: can't read the amount '3 cans'",
+    "Raisins: no nutrition found",
+    "Green Olives: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 50 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c051"
+  },
+  {
+   "recipe": {
+    "name": "Piri-piri chicken and slaw",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 685,
+     "protein_g": 58,
+     "carbs_g": 3,
+     "fat_g": 47
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 300.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "dried oregano",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "red wine vinegar",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oil",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 24.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "mayonnaise",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "greek yogurt",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "red wine vinegar",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cumin seeds",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53039"
+   },
+   "source": "themealdb:53039",
+   "flags": [
+    "Red Chilli: can't read the amount '3 chopped'",
+    "Red Onions: can't read the amount '1 sliced'",
+    "Beetroot: can't read the amount '1'",
+    "Cabbage: can't read the amount '4 leaves'",
+    "servings guessed as 5 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c052"
+  },
+  {
+   "recipe": {
+    "name": "Pollo en pepitoria",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 60,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 687,
+     "protein_g": 52,
+     "carbs_g": 10,
+     "fat_g": 50
+    },
+    "ingredients": [
+     {
+      "item": "saffron",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "extra virgin olive oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "almonds",
+      "qty_per_serving": 8.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "stale bread",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "bread"
+     },
+     {
+      "item": "parsley",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 220.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "dry sherry",
+      "qty_per_serving": 62.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 87.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cloves",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "almonds",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53162"
+   },
+   "source": "themealdb:53162",
+   "flags": [
+    "Onion: can't read the amount '1 chopped'",
+    "Carrots: can't read the amount '1 chopped'",
+    "Celery: can't read the amount '1 chopped'",
+    "Saffron: no nutrition found",
+    "Dry sherry: no nutrition found",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 60 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c053"
+  },
+  {
+   "recipe": {
+    "name": "Pollo en Salsa",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 942,
+     "protein_g": 94,
+     "carbs_g": 33,
+     "fat_g": 50
+    },
+    "ingredients": [
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 440.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "oregano",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cumin",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "achiote paste",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "tomato",
+      "qty_per_serving": 156.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 480.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53540"
+   },
+   "source": "themealdb:53540",
+   "flags": [
+    "Achiote Paste: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c054"
+  },
+  {
+   "recipe": {
+    "name": "Potato Gratin with Chicken",
+    "protein": "chicken",
+    "cuisine": "italian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 675,
+     "protein_g": 67,
+     "carbs_g": 59,
+     "fat_g": 17
+    },
+    "ingredients": [
+     {
+      "item": "potatoes",
+      "qty_per_serving": 266.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onions",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 33.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 266.7,
+      "unit": "g",
+      "category": "poultry_raw"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52780"
+   },
+   "source": "themealdb:52780",
+   "flags": [
+    "Creme Fraiche: can't read the amount '1 pot'",
+    "Parmesan: can't read the amount 'Topping'",
+    "Bacon: can't read the amount '4'",
+    "Spinach: can't read the amount 'Topping'",
+    "Peas: can't read the amount 'Topping'",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c055"
+  },
+  {
+   "recipe": {
+    "name": "Poulet Roti a l'Algerienne (Algerian Roast Chicken)",
+    "protein": "vegetarian",
+    "cuisine": "algerian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 692,
+     "protein_g": 1,
+     "carbs_g": 5,
+     "fat_g": 75
+    },
+    "ingredients": [
+     {
+      "item": "water",
+      "qty_per_serving": 240.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "balsamic vinegar",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "dijon mustard",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53280"
+   },
+   "source": "themealdb:53280",
+   "flags": [
+    "Onion: can't read the amount '1 chopped'",
+    "Chicken: can't read the amount '1'",
+    "Dijon Mustard: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "cuisine 'algerian' kept as is",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c056"
+  },
+  {
+   "recipe": {
+    "name": "Rappie Pie",
+    "protein": "chicken",
+    "cuisine": "american",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 637,
+     "protein_g": 52,
+     "carbs_g": 85,
+     "fat_g": 8
+    },
+    "ingredients": [
+     {
+      "item": "butter",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 187.5,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 500.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 1.9,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52933"
+   },
+   "source": "themealdb:52933",
+   "flags": [
+    "Onions: can't read the amount '2 chopped'",
+    "Chicken Stock: can't read the amount '4 qt'",
+    "servings guessed as 8 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c057"
+  },
+  {
+   "recipe": {
+    "name": "Red curry chicken kebabs",
+    "protein": "chicken",
+    "cuisine": "thai",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "salad"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 585,
+     "protein_g": 91,
+     "carbs_g": 5,
+     "fat_g": 20
+    },
+    "ingredients": [
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 400.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "thai red curry paste",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53204"
+   },
+   "source": "themealdb:53204",
+   "flags": [
+    "Red Pepper: can't read the amount '1 chopped'",
+    "Courgettes: can't read the amount '1 chopped'",
+    "Red Onions: can't read the amount '1 cut thin wedges'",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c058"
+  },
+  {
+   "recipe": {
+    "name": "Roasted chicken with creamy walnut sauce",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 45,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 678,
+     "protein_g": 59,
+     "carbs_g": 4,
+     "fat_g": 48
+    },
+    "ingredients": [
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 293.3,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "cumin",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 0.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "walnuts",
+      "qty_per_serving": 58.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "single cream",
+      "qty_per_serving": 16.7,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53268"
+   },
+   "source": "themealdb:53268",
+   "flags": [
+    "Pita Bread: can't read the amount '6'",
+    "Onion: can't read the amount '1 chopped'",
+    "Walnuts: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c059"
+  },
+  {
+   "recipe": {
+    "name": "Rosol (Polish Chicken Soup)",
+    "protein": "vegetarian",
+    "cuisine": "polish",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles",
+     "oven",
+     "soup"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 25,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 162,
+     "protein_g": 4,
+     "carbs_g": 37,
+     "fat_g": 0
+    },
+    "ingredients": [
+     {
+      "item": "onions",
+      "qty_per_serving": 390.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "celery",
+      "qty_per_serving": 28.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "allspice",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53020"
+   },
+   "source": "themealdb:53020",
+   "flags": [
+    "Chicken Legs: can't read the amount '4 Chopped'",
+    "Carrots: can't read the amount '5 chopped'",
+    "Leek: can't read the amount '1 chopped'",
+    "Cabbage: can't read the amount '1/4'",
+    "servings guessed as 1 from total calories",
+    "cuisine 'polish' kept as is",
+    "hands-on time estimated at 25 min",
+    "light for a meal (under 250 kcal a serving)"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c060"
+  }
+ ]
+}
