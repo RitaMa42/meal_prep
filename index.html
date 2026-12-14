@@ -615,6 +615,7 @@ $('dq').addEventListener('input',renderHits);
 function applyPatch(pt){
   for(const [k,v] of Object.entries(pt)){
     if(k==='drop_pick')st.picks=st.picks.filter(p=>p.id!==v);
+    else if(k==='drop_picks')st.picks=st.picks.filter(p=>!v.includes(p.id));
     else if(k==='shop_day')st.shop[v]=true;
     else if(k==='cook_minutes')v.forEach((m,i)=>st.cook_minutes[i]=m);
     else if(k==='cook_windows')v.forEach((w,i)=>Object.assign(st.cook_win[i],w));

@@ -35,7 +35,7 @@ def make_plan(scenario_json: str) -> str:
     if plan.status != "ok":
         reason = plan.stats.get("reason")
         if isinstance(reason, dict):
-            reason = [f"{k.replace('-', ' ')}: {v}" for k, v in reason.items()]
+            reason = [f"{k if ' ' in k else k.replace('-', ' ')}: {v}" for k, v in reason.items()]
         elif reason:
             reason = [reason]
         if plan.status == "limit":
@@ -79,34 +79,21 @@ def make_plan(scenario_json: str) -> str:
 
 
 def _relaxations(sc: Scenario):
-    """One-rule changes, mildest first: (label, changes to the scenario, patch for the page)."""
+    """One-rule changes, mildest and cheapest to test first: (label, changes to the scenario, patch for the page)."""
     days = range(sc.days)
     name = sc.day_name
     out = []
-    for rid in dict.fromkeys(sc.must_include):
+    picks = list(dict.fromkeys(sc.must_include))
+    for rid in picks:
         out.append((f"Leave out {RECIPES[rid].name}", {"must_include": [r for r in sc.must_include if r != rid]},
                     {"drop_pick": rid}))
     for p in sc.pinned:
         out.append((f"Unpin {RECIPES[p['recipe_id']].name} from {name(p['day'])} {p['meal']}",
                     {"pinned": [q for q in sc.pinned if q is not p]}, {"drop_pick": p["recipe_id"]}))
-    if sc.max_trips < len(sc.shop_days):
-        out.append(("Allow one more grocery trip", {"max_trips": sc.max_trips + 1}, {"max_trips": sc.max_trips + 1}))
-    for d in days:
-        if d not in sc.shop_days:
-            out.append((f"Add {name(d)} as a store day", {"shop_days": sorted(sc.shop_days + [d])}, {"shop_day": d}))
-    for extra in (15, 30):
-        for d in sorted(days, key=lambda d: sc.cook_minutes[d]):
-            if sc.cook_windows:
-                for m in sc.cook_options():
-                    wins = [dict(w) for w in sc.cook_windows]
-                    wins[d][m] = int(wins[d].get(m, 0) or 0) + extra
-                    mins = [sum(int(x or 0) for x in w.values()) for w in wins]
-                    out.append((f"Cook {extra} more minutes before {m} on {name(d)}",
-                                {"cook_windows": wins, "cook_minutes": mins}, {"cook_windows": wins}))
-            else:
-                mins = list(sc.cook_minutes)
-                mins[d] += extra
-                out.append((f"Cook {extra} more minutes on {name(d)}", {"cook_minutes": mins}, {"cook_minutes": mins}))
+    pinned_ids = list(dict.fromkeys(p["recipe_id"] for p in sc.pinned))
+    if len(picks) + len(sc.pinned) > 1:
+        out.append(("Plan without your dish picks", {"must_include": [], "pinned": []},
+                    {"drop_picks": picks + [r for r in pinned_ids if r not in picks]}))
     if sc.min_protein_g:
         for cut in (10, 20):
             v = max(0, sc.min_protein_g - cut)
@@ -117,6 +104,44 @@ def _relaxations(sc: Scenario):
     if sc.max_kcal:
         v = sc.max_kcal + 150
         out.append((f"Raise the calorie cap to {v:g}", {"max_kcal": v}, {"max_kcal": v}))
+    if sc.max_trips < len(sc.shop_days):
+        out.append(("Allow one more grocery trip", {"max_trips": sc.max_trips + 1}, {"max_trips": sc.max_trips + 1}))
+    for d in days:
+        if d not in sc.shop_days:
+            out.append((f"Add {name(d)} as a store day", {"shop_days": sorted(sc.shop_days + [d])}, {"shop_day": d}))
+    # Cooking time: try the bigger step first; alternatives() swaps in the smaller one when that is enough.
+    for d in sorted(days, key=lambda d: sc.cook_minutes[d]):
+        if sc.cook_windows:
+            for m in sc.cook_options():
+                steps = []
+                for extra in (30, 15):
+                    wins = [dict(w) for w in sc.cook_windows]
+                    wins[d][m] = int(wins[d].get(m, 0) or 0) + extra
+                    mins = [sum(int(x or 0) for x in w.values()) for w in wins]
+                    steps.append((f"Cook {extra} more minutes before {m} on {name(d)}",
+                                  {"cook_windows": wins, "cook_minutes": mins}, {"cook_windows": wins}))
+                out.append(steps)
+        else:
+            steps = []
+            for extra in (30, 15):
+                mins = list(sc.cook_minutes)
+                mins[d] += extra
+                steps.append((f"Cook {extra} more minutes on {name(d)}", {"cook_minutes": mins}, {"cook_minutes": mins}))
+            out.append(steps)
+    busy = [d for d in days if sc.cook_minutes[d] > 0]
+    if len(busy) > 1:  # when no single day is enough, a little more time on every cooking day
+        if sc.cook_windows:
+            wins = [dict(w) for w in sc.cook_windows]
+            for d in busy:
+                for m in sc.cook_options():
+                    if int(wins[d].get(m, 0) or 0) > 0:
+                        wins[d][m] = int(wins[d][m]) + 15
+            mins = [sum(int(x or 0) for x in w.values()) for w in wins]
+            out.append(("Cook 15 more minutes before each meal you already cook for",
+                        {"cook_windows": wins, "cook_minutes": mins}, {"cook_windows": wins}))
+        else:
+            mins = [m + 30 if m > 0 else m for m in sc.cook_minutes]
+            out.append(("Cook 30 more minutes on each cooking day", {"cook_minutes": mins}, {"cook_minutes": mins}))
     out.append(("Allow one more wasted serving", {"max_wasted_servings": sc.max_wasted_servings + 1},
                 {"max_wasted_servings": sc.max_wasted_servings + 1}))
     if sc.max_servings_per_recipe:
@@ -131,21 +156,38 @@ def _relaxations(sc: Scenario):
     return out
 
 
-def alternatives(sc: Scenario, want: int = 3, budget: float = 6.0) -> list:
-    """The first few single-rule changes that make the week solvable (food-safety limits are never relaxed)."""
+def _try(sc: Scenario, changes: dict, nodes: int):
+    try:
+        plan = plan_meals(replace(sc, **changes), RECIPES, SHELF, time_limit=3.0, node_limit=nodes)
+    except ValueError:
+        return None
+    return plan if plan.status == "ok" else None
+
+
+def alternatives(sc: Scenario, want: int = 3, budget: float = 20.0, nodes: int = 6_000, soft: float = 3.0) -> list:
+    """The first few single-rule changes that make the week solvable (food-safety limits are never relaxed).
+
+    Each try is capped by search nodes, not seconds, so a slow phone finds the same suggestions as a laptop;
+    the wall-clock budget is only a safety net.
+    """
     found, seen, start = [], set(), time.perf_counter()
-    for label, changes, patch in _relaxations(sc):
-        if len(found) >= want or time.perf_counter() - start > budget:
-            break
-        kind = next(iter(patch))
+    for item in _relaxations(sc):
+        spent = time.perf_counter() - start
+        if len(found) >= want or spent > budget or (found and spent > soft):
+            break  # once something is found, don't keep a slow phone busy for long
+        steps = item if isinstance(item, list) else [item]
+        kind = next(iter(steps[0][2]))
         if kind in seen and kind in ("shop_day", "cook_minutes", "cook_windows", "min_protein_g"):
             continue  # one suggestion of each kind is enough
-        try:
-            plan = plan_meals(replace(sc, **changes), RECIPES, SHELF, time_limit=1.0, node_limit=20_000)
-        except ValueError:
+        label, changes, patch = steps[0]
+        plan = _try(sc, changes, nodes)
+        if not plan:
             continue
-        if plan.status == "ok":
-            seen.add(kind)
-            found.append({"label": label, "patch": patch,
-                          "trips": len(set(plan.shopping.values())), "batches": len(set(plan.meals.values()))})
+        for s_label, s_changes, s_patch in steps[1:]:  # a smaller step may be enough
+            smaller = _try(sc, s_changes, nodes)
+            if smaller:
+                label, patch, plan = s_label, s_patch, smaller
+        seen.add(kind)
+        found.append({"label": label, "patch": patch,
+                      "trips": len(set(plan.shopping.values())), "batches": len(set(plan.meals.values()))})
     return found
