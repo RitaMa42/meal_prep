@@ -153,7 +153,6 @@ select{text-align:right;padding-right:4px;cursor:pointer}
 <section class="page" id="p0" data-name="start">
   <div class="grid">
     <div>
-      <p class="lbl">A planner for one · Issue 01</p>
       <h1 class="hero">Cook less.<br><em>Eat well</em><br>all week.</h1>
       <p class="intro">Tell it when you have time to cook and when you can get to a store. It decides what to make, when to eat the leftovers, and what to buy, keeping every meal safe and fresh.</p>
       <a class="start" href="#week">Start&nbsp;&nbsp;→</a>
@@ -178,7 +177,7 @@ select{text-align:right;padding-right:4px;cursor:pointer}
         </g>
         <rect width="400" height="480" filter="url(#grain)"/>
       </svg>
-      <figcaption><span class="hand">Monday, the big cook.</span><span class="lbl">Fig. 01</span></figcaption>
+      <figcaption><span class="hand">Monday, the big cook.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -364,9 +363,8 @@ function show(i,push){
   $('count').textContent=`${two(i)} / ${two(PAGES.length-1)}`;
   document.querySelectorAll('#steps button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.disabled=j===5&&!last});
   $('prev').disabled=i===0;
-  $('next').disabled=i>=4;
-  $('next').innerHTML=i===0?'Start&nbsp;&nbsp;→':'Next&nbsp;&nbsp;→';
-  if(location.hash!=='#'+PAGES[i]){push?history.pushState(null,'','#'+PAGES[i]):history.replaceState(null,'','#'+PAGES[i])}
+  $('next').disabled=i===0||i>=4;
+    if(location.hash!=='#'+PAGES[i]){push?history.pushState(null,'','#'+PAGES[i]):history.replaceState(null,'','#'+PAGES[i])}
   try{localStorage.setItem(PKEY,PAGES[i])}catch(e){}
   scrollTo(0,0);
 }
