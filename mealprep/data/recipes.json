@@ -60,7 +60,8 @@
      "unit": "ml",
      "category": "pantry"
     }
-   ]
+   ],
+   "name_zh": "虾仁炒饭"
   },
   {
    "id": "r02",
@@ -211,7 +212,8 @@
      "unit": "g",
      "category": "vegetables"
     }
-   ]
+   ],
+   "name_zh": "西兰花炒牛肉"
   },
   {
    "id": "r05",
@@ -321,7 +323,8 @@
      "unit": "g",
      "category": "herbs"
     }
-   ]
+   ],
+   "name_zh": "麻婆豆腐"
   },
   {
    "id": "r07",
@@ -548,7 +551,8 @@
      "unit": "ml",
      "category": "pantry"
     }
-   ]
+   ],
+   "name_zh": "蛋炒饭"
   },
   {
    "id": "r11",
@@ -770,8 +774,8 @@
   },
   {
    "id": "r15",
-   "name": "Spaghetti bolognese",
-   "protein": "beef",
+   "name": "Spaghetti with tomato meat sauce",
+   "protein": "vegetarian",
    "cuisine": "italian",
    "meal_types": [
     "lunch",
@@ -780,48 +784,44 @@
    "tags": [
     "pasta"
    ],
-   "min_servings": 2,
+   "min_servings": 1,
    "max_servings": 6,
-   "active_minutes": 40,
+   "active_minutes": 20,
    "leftover_days": 3,
    "nutrition_per_serving": {
-    "kcal": 680,
-    "protein_g": 36,
-    "carbs_g": 78,
-    "fat_g": 24
+    "kcal": 520,
+    "protein_g": 16,
+    "carbs_g": 92,
+    "fat_g": 10
    },
    "ingredients": [
     {
-     "item": "ground beef",
-     "qty_per_serving": 110,
-     "unit": "g",
-     "category": "ground_meat_raw"
-    },
-    {
      "item": "spaghetti",
-     "qty_per_serving": 90,
+     "qty_per_serving": 100,
      "unit": "g",
      "category": "pantry"
     },
     {
-     "item": "marinara sauce",
+     "item": "pasta sauce (jar)",
      "qty_per_serving": 120,
      "unit": "g",
      "category": "pantry"
     },
     {
-     "item": "onion",
-     "qty_per_serving": 40,
+     "item": "tomato",
+     "qty_per_serving": 100,
      "unit": "g",
      "category": "vegetables"
-    },
-    {
-     "item": "parmesan",
-     "qty_per_serving": 10,
-     "unit": "g",
-     "category": "cheese"
     }
-   ]
+   ],
+   "name_zh": "肉酱面",
+   "optional": [
+    "ground beef",
+    "onion",
+    "garlic",
+    "parmesan"
+   ],
+   "note": "Only tomato, pasta sauce and pasta are needed; nutrition and shopping count just those. Add ground beef for about 22 g more protein."
   },
   {
    "id": "r16",
@@ -1121,7 +1121,8 @@
      "unit": "ml",
      "category": "pantry"
     }
-   ]
+   ],
+   "name_zh": "鸡肉炒面"
   },
   {
    "id": "r22",
@@ -1264,7 +1265,8 @@
      "unit": "g",
      "category": "vegetables"
     }
-   ]
+   ],
+   "name_zh": "猪肉水饺"
   },
   {
    "id": "r25",
@@ -1635,7 +1637,8 @@
      "unit": "g",
      "category": "herbs"
     }
-   ]
+   ],
+   "name_zh": "西红柿鸡蛋"
   },
   {
    "id": "r32",
@@ -1851,7 +1854,8 @@
      "unit": "g",
      "category": "herbs"
     }
-   ]
+   ],
+   "name_zh": "西红柿蛋花汤"
   },
   {
    "id": "r36",
@@ -2119,7 +2123,8 @@
      "unit": "g",
      "category": "pantry"
     }
-   ]
+   ],
+   "name_zh": "麻酱凉面"
   },
   {
    "id": "r41",
@@ -2194,7 +2199,8 @@
      "unit": "ml",
      "category": "pantry"
     }
-   ]
+   ],
+   "name_zh": "煎饺"
   },
   {
    "id": "r43",
@@ -2240,6 +2246,1700 @@
     {
      "item": "scallion",
      "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ]
+  },
+  {
+   "id": "r44",
+   "name": "Soy-braised chicken legs with rice",
+   "name_zh": "卤鸡腿",
+   "protein": "chicken",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 620,
+    "protein_g": 38,
+    "carbs_g": 64,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "chicken drumsticks",
+     "qty_per_serving": 250,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 20,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "rock sugar",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "star anise",
+     "qty_per_serving": 1,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "ginger",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ],
+   "optional": [
+    "hard-boiled eggs (卤蛋)"
+   ],
+   "note": "Hands-on time only; the braise simmers about 40 min on its own."
+  },
+  {
+   "id": "r45",
+   "name": "Eggplant and potato rice",
+   "name_zh": "茄子土豆饭",
+   "protein": "vegetarian",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 2,
+   "max_servings": 4,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 11,
+    "carbs_g": 92,
+    "fat_g": 12
+   },
+   "ingredients": [
+    {
+     "item": "eggplant",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "potato",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ],
+   "optional": [
+    "Chinese sausage or pork belly"
+   ],
+   "note": "One pot: the vegetables cook in the rice."
+  },
+  {
+   "id": "r46",
+   "name": "Minced pork with century eggs",
+   "name_zh": "肉末皮蛋",
+   "protein": "pork",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 15,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 30,
+    "carbs_g": 62,
+    "fat_g": 21
+   },
+   "ingredients": [
+    {
+     "item": "ground pork",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "century eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ],
+   "optional": [
+    "green pepper",
+    "chili"
+   ]
+  },
+  {
+   "id": "r47",
+   "name": "Garlic choy sum with rice",
+   "name_zh": "清炒菜心",
+   "protein": "vegetarian",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 10,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 380,
+    "protein_g": 10,
+    "carbs_g": 70,
+    "fat_g": 7
+   },
+   "ingredients": [
+    {
+     "item": "choy sum",
+     "qty_per_serving": 200,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "oyster sauce",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "fried egg"
+   ],
+   "note": "Light on protein: best next to a protein dish on the same day."
+  },
+  {
+   "id": "r48",
+   "name": "Fatty beef rice bowl",
+   "name_zh": "肥牛饭",
+   "protein": "beef",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice",
+    "bowl"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 15,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 680,
+    "protein_g": 30,
+    "carbs_g": 76,
+    "fat_g": 27
+   },
+   "ingredients": [
+    {
+     "item": "sliced fatty beef rolls (frozen)",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "sugar",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "enoki mushrooms",
+    "soft-boiled egg"
+   ]
+  },
+  {
+   "id": "r49",
+   "name": "Hot and sour shredded potato with rice",
+   "name_zh": "土豆丝",
+   "protein": "vegetarian",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 15,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 450,
+    "protein_g": 9,
+    "carbs_g": 88,
+    "fat_g": 8
+   },
+   "ingredients": [
+    {
+     "item": "potato",
+     "qty_per_serving": 200,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice vinegar",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ],
+   "optional": [
+    "dried chili",
+    "green pepper"
+   ]
+  },
+  {
+   "id": "r50",
+   "name": "Spicy stir-fried lotus root with rice",
+   "name_zh": "辣炒藕片",
+   "protein": "vegetarian",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice",
+    "spicy"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 15,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 430,
+    "protein_g": 8,
+    "carbs_g": 86,
+    "fat_g": 8
+   },
+   "ingredients": [
+    {
+     "item": "lotus root",
+     "qty_per_serving": 180,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "dried chili",
+     "qty_per_serving": 2,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "sliced pork"
+   ]
+  },
+  {
+   "id": "r51",
+   "name": "Sweet and sour pork ribs with rice",
+   "name_zh": "糖醋排骨",
+   "protein": "pork",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 2,
+   "max_servings": 4,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 650,
+    "protein_g": 30,
+    "carbs_g": 72,
+    "fat_g": 26
+   },
+   "ingredients": [
+    {
+     "item": "pork ribs",
+     "qty_per_serving": 200,
+     "unit": "g",
+     "category": "pork_raw"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "sugar",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "black vinegar",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "ginger",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r52",
+   "name": "Fresh chicken soup",
+   "name_zh": "鲜鸡汤",
+   "protein": "chicken",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "soup"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 420,
+    "protein_g": 38,
+    "carbs_g": 10,
+    "fat_g": 24
+   },
+   "ingredients": [
+    {
+     "item": "bone-in chicken pieces",
+     "qty_per_serving": 250,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "ginger",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ],
+   "optional": [
+    "goji berries",
+    "red dates",
+    "noodles or rice"
+   ],
+   "note": "Hands-on time only; it simmers about an hour."
+  },
+  {
+   "id": "r53",
+   "name": "Red three-chop with rice",
+   "name_zh": "红三剁",
+   "protein": "beef",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 15,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 28,
+    "carbs_g": 64,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "ground beef",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "tomato",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "bell pepper",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r54",
+   "name": "Lamb casserole",
+   "name_zh": "羊肉煲",
+   "protein": "lamb",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "stew"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 34,
+    "carbs_g": 18,
+    "fat_g": 38
+   },
+   "ingredients": [
+    {
+     "item": "lamb (bone-in pieces)",
+     "qty_per_serving": 200,
+     "unit": "g",
+     "category": "lamb_raw"
+    },
+    {
+     "item": "carrot",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "ginger",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "daikon radish (白萝卜)"
+   ],
+   "note": "Hands-on time only; it simmers about an hour."
+  },
+  {
+   "id": "r55",
+   "name": "Braised pork trotters",
+   "name_zh": "炖猪蹄",
+   "protein": "pork",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "stew"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 600,
+    "protein_g": 36,
+    "carbs_g": 8,
+    "fat_g": 46
+   },
+   "ingredients": [
+    {
+     "item": "pork trotters",
+     "qty_per_serving": 300,
+     "unit": "g",
+     "category": "pork_raw"
+    },
+    {
+     "item": "ginger",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "rock sugar",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "soybeans (黄豆), soaked overnight"
+   ],
+   "note": "Hands-on time only; it simmers about 90 min."
+  },
+  {
+   "id": "r56",
+   "name": "Red-braised pork knuckle",
+   "name_zh": "红烧肘子",
+   "protein": "pork",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "stew"
+   ],
+   "min_servings": 3,
+   "max_servings": 6,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 720,
+    "protein_g": 40,
+    "carbs_g": 16,
+    "fat_g": 54
+   },
+   "ingredients": [
+    {
+     "item": "pork knuckle",
+     "qty_per_serving": 300,
+     "unit": "g",
+     "category": "pork_raw"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 20,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "rock sugar",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "star anise",
+     "qty_per_serving": 1,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "ginger",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ],
+   "note": "Hands-on time only; it braises about 2 hours."
+  },
+  {
+   "id": "r57",
+   "name": "Spring-water beef shank with rice",
+   "name_zh": "泉水牛肉",
+   "protein": "beef",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 700,
+    "protein_g": 48,
+    "carbs_g": 68,
+    "fat_g": 24
+   },
+   "ingredients": [
+    {
+     "item": "beef shank",
+     "qty_per_serving": 180,
+     "unit": "g",
+     "category": "beef_raw"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "ginger",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "sichuan peppercorn",
+     "qty_per_serving": 1,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "chili dipping sauce"
+   ],
+   "note": "Hands-on time only; it simmers about 90 min."
+  },
+  {
+   "id": "r58",
+   "name": "Di san xian with rice",
+   "name_zh": "地三鲜",
+   "protein": "vegetarian",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 25,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 9,
+    "carbs_g": 82,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "eggplant",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "potato",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "green pepper",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r59",
+   "name": "Potato and carrot curry rice",
+   "name_zh": "咖喱土豆萝卜饭",
+   "protein": "vegetarian",
+   "cuisine": "japanese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "curry",
+    "rice"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 600,
+    "protein_g": 10,
+    "carbs_g": 96,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "potato",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "carrot",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "curry roux",
+     "qty_per_serving": 25,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "beef chunks (牛肉块)"
+   ]
+  },
+  {
+   "id": "r60",
+   "name": "Kung pao chicken with rice",
+   "name_zh": "宫保鸡丁",
+   "protein": "chicken",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice",
+    "spicy"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 620,
+    "protein_g": 38,
+    "carbs_g": 64,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "chicken thigh",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "peanuts",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "dried chili",
+     "qty_per_serving": 2,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "black vinegar",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ]
+  },
+  {
+   "id": "r61",
+   "name": "Shredded pork with green pepper",
+   "name_zh": "青椒肉丝",
+   "protein": "pork",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 20,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 30,
+    "carbs_g": 64,
+    "fat_g": 19
+   },
+   "ingredients": [
+    {
+     "item": "pork shoulder",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "pork_raw"
+    },
+    {
+     "item": "green pepper",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r62",
+   "name": "Cola chicken wings with rice",
+   "name_zh": "可乐鸡翅",
+   "protein": "chicken",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 2,
+   "max_servings": 4,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 640,
+    "protein_g": 34,
+    "carbs_g": 70,
+    "fat_g": 24
+   },
+   "ingredients": [
+    {
+     "item": "chicken wings",
+     "qty_per_serving": 220,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "cola",
+     "qty_per_serving": 120,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "ginger",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r63",
+   "name": "Tomato beef brisket stew",
+   "name_zh": "番茄牛腩",
+   "protein": "beef",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "stew"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 25,
+   "leftover_days": 4,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 40,
+    "carbs_g": 22,
+    "fat_g": 28
+   },
+   "ingredients": [
+    {
+     "item": "beef brisket",
+     "qty_per_serving": 180,
+     "unit": "g",
+     "category": "beef_raw"
+    },
+    {
+     "item": "tomato",
+     "qty_per_serving": 200,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "tomato paste",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "potato",
+    "rice"
+   ],
+   "note": "Hands-on time only; it simmers about 90 min."
+  },
+  {
+   "id": "r64",
+   "name": "Shrimp and silky scrambled eggs",
+   "name_zh": "虾仁滑蛋",
+   "protein": "seafood",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 12,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 34,
+    "carbs_g": 62,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "shrimp (frozen)",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "eggs",
+     "qty_per_serving": 3,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ]
+  },
+  {
+   "id": "r65",
+   "name": "Home-style braised tofu",
+   "name_zh": "家常豆腐",
+   "protein": "tofu",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 540,
+    "protein_g": 24,
+    "carbs_g": 66,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "firm tofu",
+     "qty_per_serving": 200,
+     "unit": "g",
+     "category": "tofu"
+    },
+    {
+     "item": "green pepper",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "doubanjiang",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ],
+   "optional": [
+    "sliced pork"
+   ]
+  },
+  {
+   "id": "r66",
+   "name": "Tea eggs",
+   "name_zh": "茶叶蛋",
+   "protein": "eggs",
+   "cuisine": "chinese",
+   "meal_types": [
+    "breakfast"
+   ],
+   "tags": [],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 10,
+   "leftover_days": 4,
+   "nutrition_per_serving": {
+    "kcal": 160,
+    "protein_g": 13,
+    "carbs_g": 2,
+    "fat_g": 11
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "black tea",
+     "qty_per_serving": 2,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "star anise",
+     "qty_per_serving": 1,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "soy milk"
+   ],
+   "note": "Make a batch; they steep in the fridge."
+  },
+  {
+   "id": "r67",
+   "name": "Egg and cheese breakfast burritos",
+   "protein": "eggs",
+   "cuisine": "mexican",
+   "meal_types": [
+    "breakfast",
+    "lunch"
+   ],
+   "tags": [
+    "wrap"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 450,
+    "protein_g": 24,
+    "carbs_g": 36,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "tortilla",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "bread"
+    },
+    {
+     "item": "cheddar",
+     "qty_per_serving": 25,
+     "unit": "g",
+     "category": "cheese"
+    },
+    {
+     "item": "black beans (canned)",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "salsa",
+     "qty_per_serving": 30,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r68",
+   "name": "Oyakodon (chicken and egg rice bowl)",
+   "name_zh": "亲子丼",
+   "protein": "chicken",
+   "cuisine": "japanese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice",
+    "bowl"
+   ],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 20,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 620,
+    "protein_g": 38,
+    "carbs_g": 74,
+    "fat_g": 16
+   },
+   "ingredients": [
+    {
+     "item": "chicken thigh",
+     "qty_per_serving": 130,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r69",
+   "name": "Butter chicken with rice",
+   "protein": "chicken",
+   "cuisine": "indian",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "curry",
+    "rice"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 680,
+    "protein_g": 40,
+    "carbs_g": 70,
+    "fat_g": 26
+   },
+   "ingredients": [
+    {
+     "item": "chicken thigh",
+     "qty_per_serving": 160,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "canned tomatoes",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "greek yogurt",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "dairy"
+    },
+    {
+     "item": "butter",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "dairy"
+    },
+    {
+     "item": "curry paste",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r70",
+   "name": "Thai basil chicken with rice",
+   "protein": "chicken",
+   "cuisine": "thai",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice",
+    "spicy"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 15,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 600,
+    "protein_g": 38,
+    "carbs_g": 66,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "ground chicken",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "thai basil",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    },
+    {
+     "item": "green beans",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "fish sauce",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ],
+   "optional": [
+    "fried egg"
+   ]
+  },
+  {
+   "id": "r71",
+   "name": "Chicken shawarma bowl",
+   "protein": "chicken",
+   "cuisine": "mediterranean",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 610,
+    "protein_g": 44,
+    "carbs_g": 58,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "chicken thigh",
+     "qty_per_serving": 170,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "cucumber",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "tomato",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "greek yogurt",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "dairy"
+    },
+    {
+     "item": "shawarma spice",
+     "qty_per_serving": 3,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r72",
+   "name": "Tuna mayo rice bowl",
+   "protein": "seafood",
+   "cuisine": "japanese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice",
+    "bowl"
+   ],
+   "min_servings": 1,
+   "max_servings": 1,
+   "active_minutes": 10,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 32,
+    "carbs_g": 70,
+    "fat_g": 16
+   },
+   "ingredients": [
+    {
+     "item": "canned tuna",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "mayonnaise",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "cucumber",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 5,
      "unit": "g",
      "category": "herbs"
     }

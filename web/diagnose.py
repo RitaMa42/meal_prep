@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from itertools import product
 
-from mealprep.models import MEAL_ORDER, Scenario
+from mealprep.models import MEAL_ORDER, Scenario, perishable_shelf
 
 
 def _names(items: list) -> str:
@@ -144,8 +144,22 @@ def explain(sc: Scenario, recipes: dict, shelf: dict, empty_slots: list | None =
         reasons.append(f"Your skips and serving limits leave {len(usable)} dish{'es' if len(usable) != 1 else ''}"
                        f"{names}, and each can be served at most {cap} time{'s' if cap != 1 else ''}, "
                        f"which covers fewer than your {len(sc.slots)} meals.")
+        back = sorted(sc.exclude_proteins, key=lambda pr: -sum(1 for r in recipes.values() if r.protein == pr))
+        if back:
+            pr = back[0]
+            fixes.append([(f"Allow {pr} again", {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]},
+                           {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]})])
         v = -(-len(sc.slots) // len(usable))
         fixes.append([(f"Allow {v} servings of one dish", {"max_servings_per_recipe": v}, {"max_servings_per_recipe": v})])
+
+    if cap == 1:  # every dish once: no leftovers at all, so each meal needs its own cooking time
+        reasons.append(f"Serving each dish only once means no leftovers: every meal must be cooked on its own"
+                       + (f", and only {len(usable)} dishes can be cooked as a single serving." if sc.max_wasted_servings == 0
+                          else "."))
+        ch = {"max_servings_per_recipe": 2}
+        if sc.max_wasted_servings == 0:
+            ch["max_wasted_servings"] = 1
+        fixes.append([("Allow 2 servings of one dish" + (" and 1 wasted serving" if len(ch) > 1 else ""), ch, dict(ch))])
 
     # Dish picks and pins that can never work.
     for rid in dict.fromkeys(list(sc.must_include) + [p["recipe_id"] for p in sc.pinned]):
@@ -209,11 +223,16 @@ def explain(sc: Scenario, recipes: dict, shelf: dict, empty_slots: list | None =
                            f"{longest} min to cook at once.")
 
     # Store days and trips.
-    if not sc.shop_days:
-        reasons.append("You have no store days, so only pantry and fridge food can be used, "
-                       "and no dish is made from those alone.")
-    elif sc.max_trips == 0:
-        reasons.append("You allowed 0 grocery trips, so only pantry and fridge food can be used.")
+    from_home = [r for r in pool if set(r.meal_types) & set(meals)
+                 and perishable_shelf(r, shelf, sc.have_ingredients) is None]
+    if not sc.shop_days or sc.max_trips == 0:
+        start = "You have no store days" if not sc.shop_days else "You allowed 0 grocery trips"
+        if from_home:
+            reasons.append(f"{start}, so only dishes made entirely from pantry and fridge food can be cooked: "
+                           f"{_names([r.name for r in from_home[:3]])}" + (" and a few more." if len(from_home) > 3 else "."))
+        else:
+            reasons.append(f"{start}, so only pantry and fridge food can be used, and no dish you allow is made "
+                           f"from those alone.")
 
     # Meals left with nothing, sorted by the rule in the way.
     if empty_slots:

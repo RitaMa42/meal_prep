@@ -95,6 +95,8 @@ figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:12px;al
   .s-hero{max-width:62%;margin:24px 4% 0 auto}
 }
 
+.zh{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;font-size:.82em;color:var(--mute);margin-left:.35em;font-style:normal}
+.opt{display:block;font:400 12px Inter,sans-serif;color:var(--mute);margin-top:2px}
 /* fields */
 .f{border-top:1px solid var(--line)}
 .fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair);min-height:56px}
@@ -453,7 +455,7 @@ select{text-align:right;padding-right:4px;cursor:pointer}
 {
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],FULL={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
 const MEALS=['breakfast','lunch','dinner'];
-const PROTS=['chicken','beef','pork','turkey','seafood','tofu','eggs','vegetarian'];
+const PROTS=['chicken','beef','pork','lamb','turkey','seafood','tofu','eggs','vegetarian'];
 const CUIS=['chinese','japanese','korean','thai','indian','italian','mexican','mediterranean','american'];
 const TAGS=['soup','spicy','curry','pasta','noodles','rice','salad','stew','wrap','oven','cold','bowl'];
 const PAGES=['start','week','targets','taste','dishes','fridge','review','plan'];
@@ -600,8 +602,8 @@ function result(){
   const wk=r.days.map(d=>{
     const used=d.cook.reduce((n,k)=>n+k.minutes,0);
     const li=[...(d.shop.length?[`<li><span class="lbl">Shop</span>for ${d.shop.map(esc).join(', ')}</li>`]:[]),
-      ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook${k.before?' before '+k.before:''} · ${k.minutes} min</span>${esc(k.name)} ×${k.servings}</li>`),
-      ...d.eat.map(m=>`<li><span class="lbl">${m.meal}</span>${esc(m.name)}${m.age?`<span class="old">day ${m.age}</span>`:''}</li>`)];
+      ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook${k.before?' before '+k.before:''} · ${k.minutes} min</span>${esc(k.name)}${zh(k.zh)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">optional: ${esc(k.optional.join(', '))}</small>`:''}</li>`),
+      ...d.eat.map(m=>`<li><span class="lbl">${m.meal}</span>${esc(m.name)}${zh(m.zh)}${m.age?`<span class="old">day ${m.age}</span>`:''}</li>`)];
     return `<article class="wd"><h3>${esc(d.name)}<small>${used}/${d.budget} MIN</small></h3><ul>${li.join('')}</ul></article>`}).join('');
   const shop=r.shopping.map((t,ti)=>`<div class="trip"><h3>${esc(t.title)}</h3>${t.items.map((x,i)=>`<label><input type="checkbox"><span>${esc(x.item)}</span><span class="q">${esc(fmtQ(x.qty,x.unit))}</span></label>`).join('')}</div>`).join('');
   const pm=Math.max(st.min_protein_g||0,...r.nutrition.map(n=>n.protein_g))*1.15,km=Math.max(st.max_kcal||0,...r.nutrition.map(n=>n.kcal))*1.08;
@@ -620,28 +622,30 @@ function result(){
 
 /* dishes */
 const recName=id=>(RECIPES.find(r=>r.id===id)||{name:id}).name;
+const zh=t=>t?` <span class="zh">${esc(t)}</span>`:'';
+const recZh=id=>zh((RECIPES.find(r=>r.id===id)||{}).name_zh);
 function renderHits(){
   const q=$('dq').value.trim().toLowerCase(),picked=new Set(st.picks.map(p=>p.id));
   if(!RECIPES.length){$('hits').innerHTML='<li class="empty">Loading dishes…</li>';return}
   let list=RECIPES.filter(r=>!picked.has(r.id)&&r.meal_types.some(m=>st.meals.includes(m)));
-  if(q)list=list.filter(r=>(r.name+' '+r.protein+' '+r.cuisine+' '+r.tags.join(' ')).toLowerCase().includes(q));
+  if(q)list=list.filter(r=>(r.name+' '+(r.name_zh||'')+' '+r.protein+' '+r.cuisine+' '+r.tags.join(' ')).toLowerCase().includes(q));
   else{const lp=new Set([...st.prefer_proteins,...st.prefer_cuisines]);list=list.filter(r=>lp.has(r.protein)||lp.has(r.cuisine)).concat(list.filter(r=>!(lp.has(r.protein)||lp.has(r.cuisine))))}
   list=list.slice(0,6);
-  $('hits').innerHTML=list.length?list.map(r=>`<li><span>${esc(r.name)}<small>${esc(r.protein)} · ${esc(r.cuisine)} · ${r.active_minutes} min</small></span><button type="button" data-add="${esc(r.id)}">Add +</button></li>`).join(''):'<li class="empty">No dish matches that.</li>';
+  $('hits').innerHTML=list.length?list.map(r=>`<li><span>${esc(r.name)}${zh(r.name_zh)}<small>${esc(r.protein)} · ${esc(r.cuisine)} · ${r.active_minutes} min${r.optional?' · optional: '+esc(r.optional.join(', ')):''}</small></span><button type="button" data-add="${esc(r.id)}">Add +</button></li>`).join(''):'<li class="empty">No dish matches that.</li>';
 }
 function renderPicks(){
   if(!st.picks.length){$('picks').innerHTML='<li class="empty">Nothing picked yet.</li>';return}
   const ds=Array.from({length:st.days},(_,i)=>i);
   $('picks').innerHTML=st.picks.map((p,j)=>{
     const r=RECIPES.find(x=>x.id===p.id),ms=(r?r.meal_types:MEALS).filter(m=>st.meals.includes(m)).sort((a,b)=>MEALORD[a]-MEALORD[b]);
-    return `<li data-j="${j}"><span>${esc(recName(p.id))}</span>
+    return `<li data-j="${j}"><span>${esc(recName(p.id))}${recZh(p.id)}</span>
     <select data-pk="day" aria-label="Day"><option value="">any day</option>${ds.map(i=>`<option value="${i}" ${p.day===i?'selected':''}>${dayName(i)}</option>`).join('')}</select>
     <select data-pk="meal" aria-label="Meal" ${p.day==null?'disabled':''}>${ms.map(m=>`<option ${p.meal===m?'selected':''}>${m}</option>`).join('')}</select>
     <button type="button" class="x" data-rmpick="${j}" aria-label="Remove">×</button></li>`}).join('');
 }
 
 /* fridge */
-const GROUPS=[['Meat & fish',['poultry_raw','ground_meat_raw','beef_raw','pork_raw','fish_raw']],['Vegetables',['vegetables','leafy_greens','herbs']],['Fruit',['fruit']],['Dairy & eggs',['dairy','cheese','eggs']],['Tofu, bread & more',['tofu','bread','refrigerated']],['Freezer',['frozen']]];
+const GROUPS=[['Meat & fish',['poultry_raw','ground_meat_raw','beef_raw','pork_raw','lamb_raw','fish_raw']],['Vegetables',['vegetables','leafy_greens','herbs']],['Fruit',['fruit']],['Dairy & eggs',['dairy','cheese','eggs']],['Tofu, bread & more',['tofu','bread','refrigerated']],['Freezer',['frozen']]];
 const I={
  'flank steak':'<path d="M5 15c3-7 19-8 22-1 2 6-6 10-12 9S3 20 5 15z"/><path d="M9 15c4 2 10 2 14-1"/>',
  'pork chop':'<path d="M5 16c2-7 16-9 21-3 3 5-3 11-11 11S4 21 5 16z"/><circle cx="21" cy="15" r="2.5"/><path d="M8 17c3 2 6 2 9 1"/>',
@@ -693,6 +697,18 @@ const I={
  'frozen pork dumplings':'<path d="M4 20c0-7 6-11 12-11s12 4 12 11z"/><path d="M10 11l1 3M14 9.5l.5 3M18 9.5l-.5 3M22 11l-1 3"/>'
 };
 I['ground pork']=I['ground turkey']=I['ground beef'];
+Object.assign(I,{
+ 'eggplant':'<path d="M9 9c-5 4-5 13 2 16 6 2 13-3 14-9 1-5-4-8-8-6-3 1-5 0-8-1z"/><path d="M9 9c0-2 1-4 3-5M9 9l-3-1M9 9l1 3"/>',
+ 'lotus root':'<ellipse cx="16" cy="16" rx="11" ry="10"/><circle cx="16" cy="16" r="2"/><circle cx="10.5" cy="13" r="1.8"/><circle cx="21.5" cy="13" r="1.8"/><circle cx="11" cy="20" r="1.8"/><circle cx="21" cy="20" r="1.8"/><circle cx="16" cy="10" r="1.5"/>',
+ 'ginger':'<path d="M6 19c1-4 5-5 8-4 1-4 5-6 8-4 3 2 3 6 1 8-3 3-8 3-11 3-3 0-7 0-6-3z"/><path d="M14 15c1 2 1 4 0 6M20 13c2-2 3-4 3-6"/>',
+ 'chicken drumsticks':'<path d="M8 22c-3-3-2-9 3-12 5-4 12-3 14 1 2 5-3 10-9 11l-3 3"/><path d="M13 25l-3 3M10 24l-4 1"/><circle cx="8.5" cy="27" r="1.6"/><circle cx="5.5" cy="25" r="1.6"/>',
+ 'pork ribs':'<path d="M5 9h22l-2 14H7z"/><path d="M10 9l1 14M15 9v14M20 9l-1 14"/><path d="M4 9h3M25 9h3"/>',
+ 'sliced fatty beef rolls (frozen)':'<path d="M6 12c0-3 4-4 6-2s1 6-2 6-4-2-4-4z"/><path d="M14 18c0-3 4-4 6-2s1 6-2 6-4-2-4-4z"/><path d="M19 9c0-3 4-4 6-2s1 6-2 6-4-2-4-4z"/><path d="M8 12c1 0 2 1 2 2M16 18c1 0 2 1 2 2M21 9c1 0 2 1 2 2"/>',
+ 'thai basil':'<path d="M16 28V12"/><path d="M16 14c-6 0-9-4-9-8 5 0 9 3 9 8zM16 18c6 0 9-4 9-8-5 0-9 3-9 8z"/>'
+});
+I['choy sum']=I['bok choy'];I['century eggs']=I['eggs'];I['green pepper']=I['bell pepper'];
+I['chicken wings']=I['bone-in chicken pieces']=I['chicken drumsticks'];I['ground chicken']=I['ground beef'];
+I['beef shank']=I['beef brisket']=I['flank steak'];I['lamb (bone-in pieces)']=I['pork trotters']=I['pork knuckle']=I['pork chop'];
 const FALLBACK='<path d="M10 9h12v4c3 2 3 13 0 14H10c-3-1-3-12 0-14z"/><path d="M9 6h14v3H9z"/>';
 function renderFridge(){
   if(!RECIPES.length){$('fridge').innerHTML='<p class="empty">Loading…</p>';return}

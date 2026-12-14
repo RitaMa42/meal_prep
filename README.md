@@ -47,7 +47,8 @@ mealprep_project/
 │                    reasons plus suggested fixes when no week fits (diagnose.py)
 ├── tests/           unit tests, incl. 21 common no-plan weeks (python -m pytest -q)
 ├── nl_tests/        plain-language test: request, correct answer, Claude's answers
-└── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/)
+└── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/);
+                     recipes_at_report.json is the 41-recipe library the report's numbers come from
 ```
 
 | file | what it does |

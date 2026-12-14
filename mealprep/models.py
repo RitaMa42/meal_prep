@@ -50,6 +50,8 @@ class Recipe:
     carbs_g: float
     fat_g: float
     ingredients: tuple
+    name_zh: str = ""         # Chinese name, shown next to the English one
+    optional: tuple = ()       # extras you can add; not counted in nutrition or shopping
 
 
 def load_recipes(path: str | Path | None = None) -> dict[str, Recipe]:
@@ -66,6 +68,7 @@ def load_recipes(path: str | Path | None = None) -> dict[str, Recipe]:
             kcal=n["kcal"], protein_g=n["protein_g"], carbs_g=n["carbs_g"], fat_g=n["fat_g"],
             ingredients=tuple(Ingredient(i["item"], float(i["qty_per_serving"]), i["unit"], i["category"])
                               for i in r["ingredients"]),
+            name_zh=r.get("name_zh", ""), optional=tuple(r.get("optional", ())),
         )
     return recipes
 

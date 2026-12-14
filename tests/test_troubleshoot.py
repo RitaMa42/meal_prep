@@ -75,8 +75,7 @@ def test_no_plan_explains_and_suggests(name):
         return
     assert out["status"] in ("no_solution", "limit")
     assert out["reason"], "always say why"
-    if name != "no_waste_one_serving":
-        assert not any(r.startswith(GENERIC) for r in out["reason"]), out["reason"]
+    assert not any(r.startswith(GENERIC) for r in out["reason"]), out["reason"]
     assert out["alternatives"], f"no suggestion for {name}: {out['reason']}"
     for alt in out["alternatives"]:
         fixed = json.loads(webapi.make_plan(json.dumps(apply(week, alt["patch"]))))

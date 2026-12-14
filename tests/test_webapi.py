@@ -19,13 +19,13 @@ def _plan(**changes):
     return json.loads(webapi.make_plan(json.dumps({**WEEK, **changes})))
 
 
-def test_two_rule_alternatives_when_no_single_change_works():
+def test_store_day_after_week_start_is_explained_and_fixed():
     out = _plan()
     assert out["status"] == "no_solution"
     assert any("first store day is Wed" in r for r in out["reason"])
-    assert out["alternatives"], "a week with no single fix should still get a suggestion"
+    assert out["alternatives"]
     first = out["alternatives"][0]
-    assert first["patch"]["shop_day"] == 0 and len(first["patch"]) == 2
+    assert first["patch"]["shop_day"] == 0  # alone, or with one more change on a smaller library
 
 
 def test_alternatives_work_when_applied():

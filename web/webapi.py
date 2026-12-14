@@ -72,9 +72,11 @@ def make_plan(scenario_json: str) -> str:
         r = RECIPES[rid]
         days[c]["cook"].append({"id": rid, "name": r.name, "servings": max(len(slots), r.min_servings),
                                 "before": batch_window(b),
-                                "eaten": len(slots), "minutes": r.active_minutes})
+                                "eaten": len(slots), "minutes": r.active_minutes,
+                                "zh": r.name_zh, "optional": list(r.optional)})
     for (d, m), (rid, c, *_) in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
-        days[d]["eat"].append({"meal": m, "id": rid, "name": RECIPES[rid].name, "age": d - c})
+        days[d]["eat"].append({"meal": m, "id": rid, "name": RECIPES[rid].name, "zh": RECIPES[rid].name_zh,
+                               "age": d - c})
 
     sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients)
     shop = []
@@ -128,8 +130,6 @@ def _relaxations(sc: Scenario):
             if sc.max_trips == 0:
                 ch["max_trips"] = pt["max_trips"] = 1
             out.append((f"Add {name(d)} as a store day", ch, pt))
-    if sc.max_trips == 0 and sc.shop_days:
-        out.append(("Allow one grocery trip", {"max_trips": 1}, {"max_trips": 1}))
     # No time at all for some meals: a floor of cooking time before the main meal every day.
     meals = sorted(sc.meals, key=MEAL_ORDER.get)
     usable = [r.active_minutes for r in allowed(sc, RECIPES) if set(r.meal_types) & set(meals)]
@@ -228,7 +228,7 @@ def _summary(label, patch, plan):
 ONE_PER_KIND = ("shop_day", "cook_minutes", "cook_windows", "min_protein_g")
 
 
-def alternatives(sc: Scenario, fixes=(), want: int = 3, budget: float = 20.0, nodes: int = 6_000, soft: float = 3.0) -> list:
+def alternatives(sc: Scenario, fixes=(), want: int = 3, budget: float = 10.0, nodes: int = 6_000, soft: float = 3.0) -> list:
     """The first few rule changes that make the week solvable (food-safety limits are never relaxed).
 
     First single changes. If none works, pairs: a change that got the search further (its failure
