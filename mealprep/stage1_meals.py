@@ -4,6 +4,7 @@ Variables: meal slots (day, meal). Values: batches (recipe_id, cook_day).
 Constraints (paper Section 4.2):
     C1 cooking time per day   C2 batch size   C3 variety
     C4 daily nutrition        C5 waste        C6 grocery trips
+    C7 must-include dishes (each chosen recipe appears at least once)
 """
 from __future__ import annotations
 
@@ -46,6 +47,17 @@ class MealSelectionCSP(CSP):
         for s in slots:
             for v in domains[s]:
                 self.value_slots[v].add(s)
+        # C7: recipes the user asked for, and the slots that could still serve each one
+        self.required = list(dict.fromkeys(scenario.must_include))
+        self.required_slots = {rid: {s for s in slots if any(v[0] == rid for v in domains[s])}
+                               for rid in self.required}
+        for rid in self.required:
+            if not self.required_slots[rid]:
+                self.empty_reasons[f"dish:{recipes[rid].name}"] = (
+                    "this dish can't fit any meal (cooking time, meal type, skips or freshness)")
+        have = {h.lower() for h in scenario.have_ingredients}
+        self.have_count = {rid: sum(1 for i in r.ingredients if i.item.lower() in have and shelf.get(i.category) is not None)
+                           for rid, r in recipes.items()}
         rng = random.Random(scenario.seed)
         ids = sorted(recipes)
         rng.shuffle(ids)
@@ -140,6 +152,14 @@ class MealSelectionCSP(CSP):
         windows = [w for b in batch_count if (w := self.window(*b))]
         if min_trips(windows) > sc.max_trips:
             return False
+        # C7 must-include: every missing dish needs an open slot that can still serve it
+        if self.required:
+            missing = [rid for rid in self.required if rid not in recipe_total]
+            open_slots = [s for s in self.variables if s not in assignment]
+            if len(missing) > len(open_slots):
+                return False
+            if any(not (self.required_slots[rid] - assignment.keys()) for rid in missing):
+                return False
         return True
 
     def value_checker(self, assignment: dict):
@@ -180,7 +200,8 @@ class MealSelectionCSP(CSP):
 
     def order_values(self, var, values, assignment):
         """Try values in this order: unfinished batch, existing batch (oldest first),
-        preferred protein/cuisine, least-used recipe, freshest, seeded rank."""
+        a must-include dish not yet used, preferred protein/cuisine or fridge items,
+        least-used recipe, freshest, seeded rank."""
         if not self.smart_order:
             return sorted(values, key=lambda v: (self.rank[v[0]], v[1]))
         batch_count = defaultdict(int)
@@ -189,6 +210,7 @@ class MealSelectionCSP(CSP):
             batch_count[v] += 1
             uses[v[0]] += 1
         prefer_p, prefer_c = set(self.sc.prefer_proteins), set(self.sc.prefer_cuisines)
+        missing = {rid for rid in self.required if rid not in uses}
 
         def key(v):
             rid, c = v
@@ -196,8 +218,9 @@ class MealSelectionCSP(CSP):
             n = batch_count.get(v, 0)
             below_min = 0 if 0 < n < r.min_servings else 1
             existing = 0 if n > 0 else 1
-            pref = -((r.protein in prefer_p) + (r.cuisine in prefer_c))
+            wanted = 0 if rid in missing else 1
+            pref = -((r.protein in prefer_p) + (r.cuisine in prefer_c) + self.have_count[rid])
             age = c if n > 0 else -c
             used = 0 if n > 0 else uses.get(rid, 0)
-            return (below_min, existing, pref, used, age, self.rank[rid])
+            return (below_min, existing, wanted, pref, used, age, self.rank[rid])
         return sorted(values, key=key)

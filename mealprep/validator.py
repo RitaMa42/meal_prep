@@ -10,7 +10,7 @@ VIOLATION_KINDS = [
     "missing_slot", "unknown_recipe", "meal_type", "excluded", "pinned",
     "eaten_before_cooked", "leftover_expired", "batch_too_large", "cook_time",
     "same_recipe_day", "same_recipe_window", "nutrition", "shopping_missing", "shop_day_not_allowed",
-    "ingredient_spoiled", "too_many_trips", "too_much_waste",
+    "ingredient_spoiled", "too_many_trips", "too_much_waste", "missing_dish",
 ]
 
 
@@ -108,7 +108,7 @@ def validate(plan: Plan, sc: Scenario, recipes: dict, shelf: dict) -> list:
     trips = set()
     for (rid, c) in batches:
         r = recipes[rid]
-        s = perishable_shelf(r, shelf)
+        s = perishable_shelf(r, shelf, sc.have_ingredients)
         if s is None:
             continue
         t = plan.shopping.get((rid, c))
@@ -125,6 +125,12 @@ def validate(plan: Plan, sc: Scenario, recipes: dict, shelf: dict) -> list:
                                f"{r.name}: ingredients bought {c - t} days before cooking (fridge limit {s})"))
     if len(trips) > sc.max_trips:
         v.append(Violation("too_many_trips", f"{len(trips)} trips > {sc.max_trips} allowed"))
+
+    # must-include dishes
+    eaten = {rid for rid, _ in good.values()}
+    for rid in dict.fromkeys(sc.must_include):
+        if rid not in eaten:
+            v.append(Violation("missing_dish", f"{recipes[rid].name if rid in recipes else rid} was asked for but never planned"))
 
     # waste
     w = wasted_servings(Plan("x", meals=good), recipes)

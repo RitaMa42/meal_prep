@@ -36,6 +36,8 @@ def make_plan(scenario_json: str) -> str:
             reason = [f"{k.replace('-', ' ')}: {v}" for k, v in reason.items()]
         elif reason:
             reason = [reason]
+        if plan.status == "limit":
+            reason = ["The search ran out of time before finding a plan or proving there is none."]
         return json.dumps({"status": plan.status, "reason": reason or []})
 
     days = []
@@ -54,14 +56,12 @@ def make_plan(scenario_json: str) -> str:
     for (d, m), (rid, c) in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
         days[d]["eat"].append({"meal": m, "id": rid, "name": RECIPES[rid].name, "age": d - c})
 
-    sl = shopping_list(plan, RECIPES, SHELF)
+    sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients)
     shop = []
-    for key in sorted(k for k in sl if k != "pantry"):
-        shop.append({"title": f"Trip on {sc.day_name(key)}", "items": [
+    for key in sorted(k for k in sl if k not in ("have", "pantry")) + [k for k in ("have", "pantry") if k in sl]:
+        title = {"have": "From your fridge", "pantry": "From the pantry"}.get(key) or sc.day_name(key)
+        shop.append({"title": title, "kind": key if isinstance(key, str) else "trip", "items": [
             {"item": i, "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl[key].items())]})
-    if "pantry" in sl:
-        shop.append({"title": "Pantry staples to check", "pantry": True, "items": [
-            {"item": i, "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl["pantry"].items())]})
 
     nut = nutrition_by_day(plan, sc, RECIPES)
     nutrition = [{"name": sc.day_name(d), **{k: round(v) for k, v in t.items()}} for d, t in nut.items()]

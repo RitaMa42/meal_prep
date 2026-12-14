@@ -43,7 +43,7 @@ mealprep_project/
 ├── mealprep/        the code (one module per part of the system, listed below)
 │   └── data/        recipes.json and shelf_life.json
 ├── scenarios/       the 14 hand-written test scenarios
-├── tests/           22 unit tests (python -m pytest -q)
+├── tests/           27 unit tests (python -m pytest -q)
 ├── nl_tests/        plain-language test: request, correct answer, Claude's answers
 └── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/)
 ```
@@ -87,8 +87,12 @@ cook day, and some shopping day keeps the ingredients fresh.
 | C4 | daily protein/kcal minimums and kcal maximum (optimistic bound on unfinished days) |
 | C5 | wasted servings ≤ limit (lower bound while partial) |
 | C6 | minimum grocery trips ≤ limit (exact, greedy interval stabbing) |
+| C7 | every must-include dish appears at least once (an open slot that can still serve it must remain) |
 
-Preferences (protein, cuisine) are soft: they only change the order values are tried in.
+**Fridge items** (`have_ingredients`) are treated like pantry staples: they need no trip and are left off the
+shopping list, and recipes that use them are tried first.
+
+Preferences (protein, cuisine, fridge items) are soft: they only change the order values are tried in.
 **Manual mode** = pinned meals, i.e. a partial assignment that the solver completes.
 
 ## Design decisions and assumptions

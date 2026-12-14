@@ -68,9 +68,14 @@ def load_shelf_life(path: str | Path | None = None) -> dict[str, int | None]:
     return json.loads(Path(path).read_text())["categories"]
 
 
-def perishable_shelf(recipe: Recipe, shelf: dict) -> int | None:
-    """Fridge days of the most perishable ingredient (None = pantry only)."""
-    limits = [shelf[i.category] for i in recipe.ingredients if shelf.get(i.category) is not None]
+def perishable_shelf(recipe: Recipe, shelf: dict, have=()) -> int | None:
+    """Fridge days of the most perishable ingredient still to buy (None = nothing to buy).
+
+    Items in `have` are already at home, so like pantry staples they need no trip.
+    """
+    have = {h.lower() for h in have}
+    limits = [shelf[i.category] for i in recipe.ingredients
+              if shelf.get(i.category) is not None and i.item.lower() not in have]
     return min(limits) if limits else None
 
 
@@ -97,6 +102,8 @@ class Scenario:
     prefer_proteins: list = field(default_factory=list)
     prefer_cuisines: list = field(default_factory=list)
     pinned: list = field(default_factory=list)  # [{"day": 0, "meal": "dinner", "recipe_id": "r05"}]
+    must_include: list = field(default_factory=list)      # recipe ids that must appear at least once
+    have_ingredients: list = field(default_factory=list)  # items already in the fridge: no trip needed
     seed: int = 0
 
     @property
@@ -127,7 +134,7 @@ class Scenario:
 
     def shop_window(self, recipe: Recipe, cook_day: int, shelf: dict) -> list | None:
         """Days this batch could be shopped for (None = no shopping, [] = impossible)."""
-        s = perishable_shelf(recipe, shelf)
+        s = perishable_shelf(recipe, shelf, self.have_ingredients)
         if s is None:
             return None
         return [t for t in sorted(self.shop_days) if t <= cook_day and cook_day - t <= s]
@@ -142,6 +149,9 @@ class Scenario:
             raise ValueError(f"meals must be a subset of {list(MEAL_ORDER)}")
         if any(not 0 <= t < self.days for t in self.shop_days):
             raise ValueError("shop_days must be day indices inside the window")
+        for rid in self.must_include:
+            if rid not in recipes:
+                raise ValueError(f"must-include recipe {rid} not in dataset")
         for p in self.pinned:
             if p["recipe_id"] not in recipes:
                 raise ValueError(f"pinned recipe {p['recipe_id']} not in dataset")

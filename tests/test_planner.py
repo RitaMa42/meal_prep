@@ -90,3 +90,51 @@ def test_plan_json_round_trip():
     plan = plan_meals(sc, RECIPES, SHELF)
     again = Plan.from_json(json.loads(json.dumps(plan.to_json())))
     assert again.meals == plan.meals and again.shopping == plan.shopping
+
+
+def _rita(**changes):
+    from dataclasses import replace
+    return replace(SCENARIOS["01_rita_week"], **changes)
+
+
+def test_must_include_dishes_are_planned():
+    sc = _rita(must_include=["r20", "r16"])
+    plan = plan_meals(sc, RECIPES, SHELF)
+    assert plan.status == "ok"
+    assert {"r20", "r16"} <= {rid for rid, _ in plan.meals.values()}
+    assert validate(plan, sc, RECIPES, SHELF) == []
+
+
+def test_must_include_excluded_dish_is_impossible():
+    sc = _rita(must_include=["r13"])  # a soup, and Rita skips soup
+    plan = plan_meals(sc, RECIPES, SHELF)
+    assert plan.status == "no_solution"
+    assert "Lentil vegetable soup" in plan.stats["reason"]  # explained by name
+
+
+def test_validator_catches_missing_dish():
+    sc = _rita()
+    plan = plan_meals(sc, RECIPES, SHELF)
+    absent = next(r for r in ("r20", "r16", "r32") if r not in {rid for rid, _ in plan.meals.values()})
+    kinds = {v.kind for v in validate(plan, _rita(must_include=[absent]), RECIPES, SHELF)}
+    assert "missing_dish" in kinds
+
+
+def test_fridge_items_need_no_trip():
+    from mealprep.report import shopping_list
+    r01 = RECIPES["r01"]
+    have = [i.item for i in r01.ingredients]
+    sc = _rita(have_ingredients=have)
+    assert sc.shop_window(r01, 3, SHELF) is None  # nothing left to buy
+    plan = plan_meals(sc, RECIPES, SHELF)
+    assert plan.status == "ok" and validate(plan, sc, RECIPES, SHELF) == []
+    sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients)
+    bought = {item for key, items in sl.items() if key not in ("have", "pantry") for item, _ in items}
+    assert not bought & set(have)
+
+
+def test_fridge_items_are_tried_first():
+    have = ["firm tofu", "bok choy"]
+    plan = plan_meals(_rita(have_ingredients=have, prefer_proteins=[]), RECIPES, SHELF)
+    used = {i.item for rid, _ in plan.meals.values() for i in RECIPES[rid].ingredients}
+    assert used & set(have)

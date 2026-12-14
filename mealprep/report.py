@@ -8,15 +8,22 @@ from .stage2_shopping import action_timeline
 from .validator import plan_metrics, validate
 
 
-def shopping_list(plan: Plan, recipes: dict, shelf: dict) -> dict:
-    """trip day -> {(item, unit): quantity}; pantry staples are listed under 'pantry'."""
+def shopping_list(plan: Plan, recipes: dict, shelf: dict, have=()) -> dict:
+    """trip day -> {(item, unit): quantity}; pantry staples are listed under 'pantry',
+    items the user already has under 'have'."""
+    have = {h.lower() for h in have}
     out: dict = defaultdict(lambda: defaultdict(float))
     for (rid, c), slots in plan.batches().items():
         r = recipes[rid]
         n = max(len(slots), r.min_servings)
         trip = plan.shopping.get((rid, c))
         for ing in r.ingredients:
-            key = "pantry" if shelf.get(ing.category) is None or trip is None else trip
+            if shelf.get(ing.category) is None:
+                key = "pantry"
+            elif ing.item.lower() in have:
+                key = "have"
+            else:
+                key = "pantry" if trip is None else trip
             out[key][(ing.item, ing.unit)] += ing.qty_per_serving * n
     return out
 
@@ -42,9 +49,11 @@ def format_plan(plan: Plan, sc: Scenario, recipes: dict, shelf: dict) -> str:
         lines += [f"   {a}" for a in actions] or ["   (nothing)"]
 
     lines.append("\n-- Shopping list --")
-    sl = shopping_list(plan, recipes, shelf)
-    for key in sorted((k for k in sl if k != "pantry")) + (["pantry"] if "pantry" in sl else []):
-        title = "Pantry staples (check you have)" if key == "pantry" else f"Trip on {sc.day_name(key)}"
+    sl = shopping_list(plan, recipes, shelf, sc.have_ingredients)
+    extra = [k for k in ("have", "pantry") if k in sl]
+    for key in sorted(k for k in sl if k not in ("have", "pantry")) + extra:
+        title = {"pantry": "Pantry staples (check you have)", "have": "Already in your fridge"}.get(key) \
+            or f"Trip on {sc.day_name(key)}"
         lines.append(title)
         for (item, unit), q in sorted(sl[key].items()):
             lines.append(f"   {item:<28} {q:>7.0f} {unit}" if unit != "pcs" else f"   {item:<28} {q:>7.1f} pcs")

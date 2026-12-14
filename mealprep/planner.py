@@ -19,7 +19,8 @@ def plan_meals(scenario: Scenario, recipes: dict, shelf: dict, mrv: bool = False
     t0 = time.perf_counter()
     csp = MealSelectionCSP(scenario, recipes, shelf, smart_order=smart_order)
     if csp.empty_reasons:
-        reasons = {scenario.slot_name(s): why for s, why in csp.empty_reasons.items()}
+        reasons = {(s.split(":", 1)[1] if isinstance(s, str) else scenario.slot_name(s)): why
+                   for s, why in csp.empty_reasons.items()}
         return Plan(name, status="no_solution",
                     stats={"seconds": time.perf_counter() - t0, "nodes": 0, "reason": reasons})
 
