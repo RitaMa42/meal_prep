@@ -5,7 +5,7 @@ import json
 import time
 from dataclasses import replace
 
-from mealprep.models import MEAL_ORDER, Scenario, load_recipes, load_shelf_life
+from mealprep.models import MEAL_ORDER, Scenario, batch_window, load_recipes, load_shelf_life
 from mealprep.planner import plan_meals
 from mealprep.report import nutrition_by_day, shopping_list
 from mealprep.validator import plan_metrics, validate
@@ -47,15 +47,17 @@ def make_plan(scenario_json: str) -> str:
         days.append({"name": sc.day_name(d), "budget": sc.cook_minutes[d],
                      "shop": [], "cook": [], "eat": []})
     trips: dict = {}
-    for (rid, c), t in plan.shopping.items():
-        trips.setdefault(t, []).append((c, RECIPES[rid].name))
+    for b, t in plan.shopping.items():
+        trips.setdefault(t, []).append((b[1], RECIPES[b[0]].name))
     for t, items in trips.items():
         days[t]["shop"] = [n for _, n in sorted(items)]
-    for (rid, c), slots in sorted(plan.batches().items(), key=lambda kv: kv[0][1]):
+    for b, slots in sorted(plan.batches().items(), key=lambda kv: (kv[0][1], MEAL_ORDER.get(batch_window(kv[0]), 0))):
+        rid, c = b[0], b[1]
         r = RECIPES[rid]
         days[c]["cook"].append({"id": rid, "name": r.name, "servings": max(len(slots), r.min_servings),
+                                "before": batch_window(b),
                                 "eaten": len(slots), "minutes": r.active_minutes})
-    for (d, m), (rid, c) in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
+    for (d, m), (rid, c, *_) in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
         days[d]["eat"].append({"meal": m, "id": rid, "name": RECIPES[rid].name, "age": d - c})
 
     sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients)
@@ -92,10 +94,19 @@ def _relaxations(sc: Scenario):
     for d in days:
         if d not in sc.shop_days:
             out.append((f"Add {name(d)} as a store day", {"shop_days": sorted(sc.shop_days + [d])}, {"shop_day": d}))
-    for d in sorted(days, key=lambda d: sc.cook_minutes[d]):
-        mins = list(sc.cook_minutes)
-        mins[d] += 15
-        out.append((f"Cook 15 more minutes on {name(d)}", {"cook_minutes": mins}, {"cook_minutes": mins}))
+    for extra in (15, 30):
+        for d in sorted(days, key=lambda d: sc.cook_minutes[d]):
+            if sc.cook_windows:
+                for m in sc.cook_options():
+                    wins = [dict(w) for w in sc.cook_windows]
+                    wins[d][m] = int(wins[d].get(m, 0) or 0) + extra
+                    mins = [sum(int(x or 0) for x in w.values()) for w in wins]
+                    out.append((f"Cook {extra} more minutes before {m} on {name(d)}",
+                                {"cook_windows": wins, "cook_minutes": mins}, {"cook_windows": wins}))
+            else:
+                mins = list(sc.cook_minutes)
+                mins[d] += extra
+                out.append((f"Cook {extra} more minutes on {name(d)}", {"cook_minutes": mins}, {"cook_minutes": mins}))
     if sc.min_protein_g:
         for cut in (10, 20):
             v = max(0, sc.min_protein_g - cut)
@@ -127,7 +138,7 @@ def alternatives(sc: Scenario, want: int = 3, budget: float = 6.0) -> list:
         if len(found) >= want or time.perf_counter() - start > budget:
             break
         kind = next(iter(patch))
-        if kind in seen and kind in ("shop_day", "cook_minutes", "min_protein_g"):
+        if kind in seen and kind in ("shop_day", "cook_minutes", "cook_windows", "min_protein_g"):
             continue  # one suggestion of each kind is enough
         try:
             plan = plan_meals(replace(sc, **changes), RECIPES, SHELF, time_limit=1.0, node_limit=20_000)

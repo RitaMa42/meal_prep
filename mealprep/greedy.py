@@ -20,7 +20,9 @@ def greedy_plan(scenario: Scenario, recipes: dict, shelf: dict) -> Plan:
     for slot in sorted(scenario.slots, key=lambda s: (s[0], MEAL_ORDER[s[1]])):
         values = csp.order_values(slot, csp.domains[slot], assignment)
         if not values:  # fall back to any recipe for this meal
-            values = [(rid, slot[0]) for rid in sorted(recipes) if slot[1] in recipes[rid].meal_types]
+            win = slot[1] if scenario.cook_windows else None
+            values = [(rid, slot[0]) if win is None else (rid, slot[0], win)
+                      for rid in sorted(recipes) if slot[1] in recipes[rid].meal_types]
         ok = csp.value_checker(assignment)
         choice = next((v for v in values if ok(slot, v)), None)
         if choice is None:
@@ -28,14 +30,15 @@ def greedy_plan(scenario: Scenario, recipes: dict, shelf: dict) -> Plan:
         assignment[slot] = choice
 
     shopping = {}
-    for (rid, c) in set(assignment.values()):
+    for b in set(assignment.values()):
+        rid, c = b[0], b[1]
         w = scenario.shop_window(recipes[rid], c, shelf)
         if w is None:
             continue
         earlier = [t for t in scenario.shop_days if t <= c]
         if w:
-            shopping[(rid, c)] = w[-1]
+            shopping[b] = w[-1]
         elif earlier:
-            shopping[(rid, c)] = earlier[-1]
+            shopping[b] = earlier[-1]
     return Plan("greedy", meals=assignment, shopping=shopping,
                 stats={"seconds": time.perf_counter() - t0, "nodes": len(assignment), "forced_choices": forced})

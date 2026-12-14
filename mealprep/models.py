@@ -1,7 +1,9 @@
 """Data model: Recipe, Scenario (one user's problem) and Plan, loaded from JSON.
 
 slot  = (day, meal), e.g. (0, "lunch")
-batch = (recipe_id, cook_day); slots that share a batch eat leftovers
+batch = (recipe_id, cook_day), or (recipe_id, cook_day, window) when the scenario gives
+        cooking windows: window is the meal the batch is cooked before ("breakfast", ...).
+        Slots that share a batch eat leftovers.
 """
 from __future__ import annotations
 
@@ -15,7 +17,12 @@ WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 MEAL_ORDER = {"breakfast": 0, "lunch": 1, "dinner": 2}
 
 Slot = tuple  # (day: int, meal: str)
-Batch = tuple  # (recipe_id: str, cook_day: int)
+Batch = tuple  # (recipe_id: str, cook_day: int[, window: str])
+
+
+def batch_window(batch) -> str | None:
+    """The meal a batch is cooked before, or None when the day has one cooking budget."""
+    return batch[2] if len(batch) > 2 else None
 
 
 @dataclass(frozen=True)
@@ -104,6 +111,7 @@ class Scenario:
     pinned: list = field(default_factory=list)  # [{"day": 0, "meal": "dinner", "recipe_id": "r05"}]
     must_include: list = field(default_factory=list)      # recipe ids that must appear at least once
     have_ingredients: list = field(default_factory=list)  # items already in the fridge: no trip needed
+    cook_windows: list | None = None  # per day {"breakfast": min, "lunch": min, "dinner": min}; None = one budget a day
     seed: int = 0
 
     @property
@@ -117,6 +125,16 @@ class Scenario:
 
     def slot_name(self, slot: Slot) -> str:
         return f"{self.day_name(slot[0])}-{slot[1]}"
+
+    def cook_options(self) -> list:
+        """Cooking windows a batch can use: None (one budget a day) or the planned meals in order."""
+        return sorted(self.meals, key=MEAL_ORDER.get) if self.cook_windows else [None]
+
+    def window_minutes(self, day: int, window: str | None) -> int:
+        """Hands-on minutes available on `day` before `window` (or all day when window is None)."""
+        if window is None:
+            return self.cook_minutes[day]
+        return int(self.cook_windows[day].get(window, 0) or 0)
 
     def pinned_map(self) -> dict:
         return {(p["day"], p["meal"]): p["recipe_id"] for p in self.pinned}
@@ -145,6 +163,8 @@ class Scenario:
             raise ValueError("days must be between 2 and 7")
         if len(self.cook_minutes) != self.days:
             raise ValueError("cook_minutes needs one entry per day")
+        if self.cook_windows is not None and len(self.cook_windows) != self.days:
+            raise ValueError("cook_windows needs one entry per day")
         if not self.meals or any(m not in MEAL_ORDER for m in self.meals):
             raise ValueError(f"meals must be a subset of {list(MEAL_ORDER)}")
         if any(not 0 <= t < self.days for t in self.shop_days):
@@ -182,10 +202,12 @@ class Plan:
     def to_json(self) -> dict:
         return {
             "planner": self.planner, "status": self.status, "stats": self.stats,
-            "meals": [{"day": d, "meal": m, "recipe_id": r, "cook_day": c}
-                      for (d, m), (r, c) in sorted(self.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]]))],
-            "shopping": [{"recipe_id": r, "cook_day": c, "shop_day": t}
-                         for (r, c), t in sorted(self.shopping.items(), key=lambda kv: kv[0][1])],
+            "meals": [{"day": d, "meal": m, "recipe_id": v[0], "cook_day": v[1],
+                       **({"cook_before": v[2]} if len(v) > 2 else {})}
+                      for (d, m), v in sorted(self.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]]))],
+            "shopping": [{"recipe_id": b[0], "cook_day": b[1], **({"cook_before": b[2]} if len(b) > 2 else {}),
+                          "shop_day": t}
+                         for b, t in sorted(self.shopping.items(), key=lambda kv: kv[0][1])],
         }
 
     @classmethod
@@ -193,6 +215,12 @@ class Plan:
         return cls(
             planner=data.get("planner", "unknown"), status=data.get("status", "ok"),
             stats=data.get("stats", {}),
-            meals={(m["day"], m["meal"]): (m["recipe_id"], m["cook_day"]) for m in data.get("meals", [])},
-            shopping={(s["recipe_id"], s["cook_day"]): s["shop_day"] for s in data.get("shopping", [])},
+            meals={(m["day"], m["meal"]): _batch(m) for m in data.get("meals", [])},
+            shopping={_batch(s): s["shop_day"] for s in data.get("shopping", [])},
         )
+
+
+def _batch(row: dict) -> tuple:
+    """A batch tuple from a JSON row, with its cooking window when it has one."""
+    b = (row["recipe_id"], row["cook_day"])
+    return b + (row["cook_before"],) if row.get("cook_before") else b

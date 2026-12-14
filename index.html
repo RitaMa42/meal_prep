@@ -216,7 +216,7 @@ select{text-align:right;padding-right:4px;cursor:pointer}
     <div>
       <span class="num">01 — Your week</span>
       <h2 class="ttl">When can you <em>cook</em>?</h2>
-      <p class="intro">Set the minutes you can spend cooking each day, and tick the days you can get to a store.</p>
+      <p class="intro">Set the minutes you can cook before each meal, and tick the days you can get to a store.</p>
       <p class="hand note">Busy days can be 0. Leftovers will cover them.</p>
     </div>
     <div>
@@ -342,8 +342,9 @@ const TAGS=['soup','spicy','curry','pasta','noodles','rice','salad','stew','wrap
 const PAGES=['start','week','targets','taste','dishes','fridge','review','plan'];
 const REVIEW=PAGES.indexOf('review'),PLAN=PAGES.indexOf('plan');
 const KEY='mealprep.week.v1',PKEY='mealprep.page.v1';
-const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:['seafood'],prefer_cuisines:[],exclude_proteins:[],exclude_tags:['soup'],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0};
+const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:45,dinner:45},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:30,dinner:30}],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:['seafood'],prefer_cuisines:[],exclude_proteins:[],exclude_tags:['soup'],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0};
 let st;try{st={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){st={...DEF}}
+if(!Array.isArray(st.cook_win)||st.cook_win.length<7)st.cook_win=st.cook_minutes.map(t=>({breakfast:10,lunch:Math.floor((t||0)/2),dinner:(t||0)-Math.floor((t||0)/2)}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const two=n=>String(n).padStart(2,'0');
@@ -360,9 +361,12 @@ tg('prefP',PROTS,'prefer_proteins');tg('prefC',CUIS,'prefer_cuisines');tg('skipP
 $('steps').innerHTML=PAGES.map((p,i)=>`<button type="button" data-go="${i}" aria-label="Page ${i}">${two(i)}</button>`).join('');
 
 const dayName=i=>DAYS[(DAYS.indexOf(st.start_day)+i)%7];
+const planned=()=>MEALS.filter(m=>st.meals.includes(m));
 function renderWeek(){
-  let h='<span class="lbl h">Day</span><span class="lbl h">Cooking</span><span class="lbl h">Store</span>';
-  for(let i=0;i<st.days;i++)h+=`<b>${dayName(i)}</b><span><input type="number" min="0" step="5" data-cm="${i}" value="${st.cook_minutes[i]??0}" aria-label="${FULL[dayName(i)]} cooking minutes"><span class="unit">min</span></span><label class="sq"><input type="checkbox" data-sh="${i}" ${st.shop[i]?'checked':''}>shop</label>`;
+  const ms=planned();
+  $('weekdays').style.gridTemplateColumns=`3.2em repeat(${ms.length||1},minmax(0,1fr)) auto`;
+  let h='<span class="lbl h">Day</span>'+ms.map(m=>`<span class="lbl h">${m==='breakfast'?'Bkfst':m}</span>`).join('')+'<span class="lbl h">Store</span>';
+  for(let i=0;i<st.days;i++)h+=`<b>${dayName(i)}</b>`+ms.map(m=>`<span><input type="number" min="0" step="5" data-cw="${i}" data-m="${m}" value="${st.cook_win[i][m]??0}" aria-label="${FULL[dayName(i)]} minutes before ${m}"></span>`).join('')+`<label class="sq"><input type="checkbox" data-sh="${i}" ${st.shop[i]?'checked':''}>shop</label>`;
   $('weekdays').innerHTML=h;
 }
 function fill(){
@@ -383,12 +387,14 @@ function read(){
   st.exclude_ingredients=$('skipI').value;st.max_leftover_days=num($('lo').value,3);st.max_wasted_servings=num($('waste').value,2);
   st.max_servings_per_recipe=num($('maxser').value,null);st.max_same_recipe_per_day=num($('perday').value,1);
   st.meals=[...document.querySelectorAll('#meals input:checked')].map(c=>c.value);
-  document.querySelectorAll('[data-cm]').forEach(i=>st.cook_minutes[+i.dataset.cm]=num(i.value,0));
+  document.querySelectorAll('[data-cw]').forEach(i=>st.cook_win[+i.dataset.cw][i.dataset.m]=num(i.value,0));
+  st.cook_minutes=st.cook_win.map(w=>planned().reduce((n,m)=>n+(+w[m]||0),0));
   document.querySelectorAll('[data-sh]').forEach(i=>st.shop[+i.dataset.sh]=i.checked);
   save();
 }
 function scenario(){
-  return {name:'my_week',start_day:st.start_day,days:st.days,meals:st.meals,cook_minutes:st.cook_minutes.slice(0,st.days),
+  return {name:'my_week',start_day:st.start_day,days:st.days,meals:st.meals,cook_minutes:st.cook_win.slice(0,st.days).map(w=>planned().reduce((n,m)=>n+(+w[m]||0),0)),
+    cook_windows:st.cook_win.slice(0,st.days).map(w=>Object.fromEntries(planned().map(m=>[m,+w[m]||0]))),
     shop_days:st.shop.slice(0,st.days).map((s,i)=>s?i:-1).filter(i=>i>=0),max_trips:st.max_trips,
     min_protein_g:st.min_protein_g,min_kcal:st.min_kcal,max_kcal:st.max_kcal,prefer_proteins:st.prefer_proteins,prefer_cuisines:st.prefer_cuisines,
     exclude_proteins:st.exclude_proteins,exclude_tags:st.exclude_tags,exclude_ingredients:st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean),
@@ -402,10 +408,10 @@ function scenario(){
 function review(){
   const list=a=>a.length?a.join(', '):'—';
   const shopDays=st.shop.slice(0,st.days).map((s,i)=>s?dayName(i):null).filter(Boolean);
-  const cook=Array.from({length:st.days},(_,i)=>`${dayName(i)} ${st.cook_minutes[i]??0}`).join(' · ');
+  const cook=Array.from({length:st.days},(_,i)=>`${dayName(i)} `+planned().map(m=>st.cook_win[i][m]||0).join('/')).join(' · ');
   const rows=[
     ['Week',`${st.days} days from ${FULL[st.start_day]}, ${list(st.meals)}`,1],
-    ['Cooking',cook+' min',1],
+    ['Cooking',cook+' min ('+planned().map(m=>m).join(' / ')+')',1],
     ['Shopping',`${list(shopDays)}; at most ${st.max_trips} trip${st.max_trips==1?'':'s'}`,1],
     ['Each day',`${st.min_protein_g} g protein or more, ${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} kcal`,2],
     ['Rules',`leftovers within ${st.max_leftover_days} days, waste ≤ ${st.max_wasted_servings}${st.max_servings_per_recipe?', one dish ≤ '+st.max_servings_per_recipe+' servings':''}`,2],
@@ -450,7 +456,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'&&cur<REVIEW)show(cur+1,true);if(e.key==='ArrowLeft'&&cur>0)show(cur-1,true)});
 document.querySelector('main').addEventListener('input',e=>{if(e.target.matches('input[type=number],input[type=text]'))read()});
-document.querySelector('main').addEventListener('change',e=>{read();if(e.target.id==='ndays'||e.target.id==='startday')renderWeek()});
+document.querySelector('main').addEventListener('change',e=>{read();if(e.target.id==='ndays'||e.target.id==='startday'||e.target.closest('#meals'))renderWeek()});
 
 /* planning */
 function plan(){
@@ -476,7 +482,7 @@ function result(){
   const wk=r.days.map(d=>{
     const used=d.cook.reduce((n,k)=>n+k.minutes,0);
     const li=[...(d.shop.length?[`<li><span class="lbl">Shop</span>for ${d.shop.map(esc).join(', ')}</li>`]:[]),
-      ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook · ${k.minutes} min</span>${esc(k.name)} ×${k.servings}</li>`),
+      ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook${k.before?' before '+k.before:''} · ${k.minutes} min</span>${esc(k.name)} ×${k.servings}</li>`),
       ...d.eat.map(m=>`<li><span class="lbl">${m.meal}</span>${esc(m.name)}${m.age?`<span class="old">day ${m.age}</span>`:''}</li>`)];
     return `<article class="wd"><h3>${esc(d.name)}<small>${used}/${d.budget} MIN</small></h3><ul>${li.join('')}</ul></article>`}).join('');
   const shop=r.shopping.map((t,ti)=>`<div class="trip"><h3>${esc(t.title)}</h3>${t.items.map((x,i)=>`<label><input type="checkbox"><span>${esc(x.item)}</span><span class="q">${esc(fmtQ(x.qty,x.unit))}</span></label>`).join('')}</div>`).join('');
@@ -611,6 +617,7 @@ function applyPatch(pt){
     if(k==='drop_pick')st.picks=st.picks.filter(p=>p.id!==v);
     else if(k==='shop_day')st.shop[v]=true;
     else if(k==='cook_minutes')v.forEach((m,i)=>st.cook_minutes[i]=m);
+    else if(k==='cook_windows')v.forEach((w,i)=>Object.assign(st.cook_win[i],w));
     else st[k]=v;
   }
   save();fill();

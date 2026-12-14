@@ -6,7 +6,7 @@ Constraint: at most k distinct shopping days, tried for k = lower bound .. max_t
 from __future__ import annotations
 
 from .csp import CSP, backtracking_search
-from .models import MEAL_ORDER, Plan, Scenario
+from .models import MEAL_ORDER, Plan, Scenario, batch_window
 from .stage1_meals import min_trips
 
 
@@ -59,13 +59,15 @@ def action_timeline(plan: Plan, scenario: Scenario, recipes: dict) -> dict:
     for b, t in plan.shopping.items():
         trips.setdefault(t, []).append(b)
     for t, bs in sorted(trips.items()):
-        names = ", ".join(recipes[r].name for r, _ in sorted(bs, key=lambda b: (b[1], b[0])))
+        names = ", ".join(recipes[b[0]].name for b in sorted(bs, key=lambda b: (b[1], b[0])))
         timeline[t].append(f"SHOP    for: {names}")
-    for (rid, c), slots in sorted(batches.items(), key=lambda kv: kv[0][1]):
-        r = recipes[rid]
+    for b, slots in sorted(batches.items(), key=lambda kv: (kv[0][1], MEAL_ORDER.get(batch_window(kv[0]), 0))):
+        r, c, win = recipes[b[0]], b[1], batch_window(b)
         n = max(len(slots), r.min_servings)
-        timeline[c].append(f"COOK    {r.name} x{n} serving{'s' if n > 1 else ''} ({r.active_minutes} min)")
-    for slot, (rid, c) in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
+        when = f" before {win}" if win else ""
+        timeline[c].append(f"COOK    {r.name} x{n} serving{'s' if n > 1 else ''} ({r.active_minutes} min{when})")
+    for slot, v in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
+        rid, c = v[0], v[1]
         age = slot[0] - c
         tag = "fresh" if age == 0 else f"leftover, day {age}"
         timeline[slot[0]].append(f"EAT     {slot[1]:<9} {recipes[rid].name} ({tag})")

@@ -43,7 +43,7 @@ mealprep_project/
 ├── mealprep/        the code (one module per part of the system, listed below)
 │   └── data/        recipes.json and shelf_life.json
 ├── scenarios/       the 14 hand-written test scenarios
-├── tests/           27 unit tests (python -m pytest -q)
+├── tests/           30 unit tests (python -m pytest -q)
 ├── nl_tests/        plain-language test: request, correct answer, Claude's answers
 └── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/)
 ```
@@ -81,7 +81,7 @@ cook day, and some shopping day keeps the ingredients fresh.
 
 | | rule |
 |---|---|
-| C1 | cooking minutes of batches cooked on a day ≤ that day's budget |
+| C1 | cooking minutes of batches cooked on a day ≤ that day's budget (or, with `cook_windows`, per window before each meal) |
 | C2 | servings eaten from a batch ≤ recipe max servings |
 | C3 | same recipe ≤ k times per day and ≤ m times per window |
 | C4 | daily protein/kcal minimums and kcal maximum (optimistic bound on unfinished days) |
@@ -104,6 +104,8 @@ Preferences (protein, cuisine, fridge items) are soft: they only change the orde
 * A batch is cooked once; its hands-on time does not depend on batch size. Batch size =
   max(servings eaten, recipe min servings); the difference is wasted.
 * Food cooked on day c can be eaten at any meal on day c or later (within the leftover limit).
+  With optional `cook_windows` (minutes before breakfast / lunch / dinner each day), a value becomes
+  `(recipe, cook_day, window)`: food cooked before lunch can be eaten from that lunch on, not at that day's breakfast.
 * All of a batch's ingredients are bought on one trip. `pantry` items are assumed to be at home.
 * Shopping is only possible on the scenario's `shop_days` (models having no car).
 

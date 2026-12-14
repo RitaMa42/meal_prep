@@ -138,3 +138,37 @@ def test_fridge_items_are_tried_first():
     plan = plan_meals(_rita(have_ingredients=have, prefer_proteins=[]), RECIPES, SHELF)
     used = {i.item for rid, _ in plan.meals.values() for i in RECIPES[rid].ingredients}
     assert used & set(have)
+
+
+WINDOWS = [{"lunch": 30, "dinner": 30}, {"lunch": 0, "dinner": 30}, {"lunch": 30, "dinner": 30},
+           {"lunch": 0, "dinner": 30}, {"lunch": 45, "dinner": 45}]
+
+
+def test_cooking_windows_give_valid_timed_plans():
+    sc = _rita(cook_windows=WINDOWS)
+    plan = plan_meals(sc, RECIPES, SHELF)
+    assert plan.status == "ok" and validate(plan, sc, RECIPES, SHELF) == []
+    order = {"breakfast": 0, "lunch": 1, "dinner": 2}
+    for (d, m), b in plan.meals.items():
+        assert len(b) == 3 and b[2] in sc.meals
+        assert b[1] < d or order[b[2]] <= order[m]  # cooked before it is eaten
+        assert RECIPES[b[0]].active_minutes <= WINDOWS[b[1]][b[2]]
+
+
+def test_validator_checks_cooking_windows():
+    sc = _rita(cook_windows=WINDOWS)
+    plan = plan_meals(sc, RECIPES, SHELF)
+    (d, m), b = next(((s, b) for s, b in plan.meals.items() if s[1] == "lunch" and b[1] == s[0]))
+    plan.meals[(d, m)] = (b[0], b[1], "dinner")  # pretend lunch was cooked before dinner
+    kinds = {v.kind for v in validate(plan, sc, RECIPES, SHELF)}
+    assert "eaten_before_cooked" in kinds
+    tight = _rita(cook_windows=[{"lunch": 5, "dinner": 5}] * 5)
+    assert plan_meals(tight, RECIPES, SHELF).status == "no_solution"
+
+
+def test_cooking_windows_json_round_trip():
+    sc = _rita(cook_windows=WINDOWS)
+    plan = plan_meals(sc, RECIPES, SHELF)
+    again = Plan.from_json(json.loads(json.dumps(plan.to_json())))
+    assert again.meals == plan.meals and again.shopping == plan.shopping
+    assert validate(again, sc, RECIPES, SHELF) == []

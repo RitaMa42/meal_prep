@@ -95,19 +95,21 @@ def parse_response(text: str, sc: Scenario, recipes: dict, shelf: dict, label: s
     meals = {}
     for row in data["meals"]:
         try:
-            meals[(int(row["day"]), str(row["meal"]))] = (str(row["recipe_id"]), int(row["cook_day"]))
+            b = (str(row["recipe_id"]), int(row["cook_day"]))
+            meals[(int(row["day"]), str(row["meal"]))] = b + (str(row["cook_before"]),) if row.get("cook_before") else b
         except (KeyError, ValueError, TypeError):
             continue
     if not meals:  # the model says no valid plan exists
         return Plan(label, status="no_solution", stats={"reason": "model reported that no plan exists"})
     days = sorted({int(t) for t in data.get("shopping_days", [])})
     shopping = {}
-    for (rid, c) in set(meals.values()):
+    for b in set(meals.values()):
+        rid, c = b[0], b[1]
         if rid not in recipes or sc.shop_window(recipes[rid], c, shelf) is None:
             continue
         before = [t for t in days if t <= c]
         if before:
-            shopping[(rid, c)] = before[-1]
+            shopping[b] = before[-1]
     return Plan(label, meals=meals, shopping=shopping)
 
 

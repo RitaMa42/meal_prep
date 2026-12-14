@@ -13,10 +13,10 @@ def shopping_list(plan: Plan, recipes: dict, shelf: dict, have=()) -> dict:
     items the user already has under 'have'."""
     have = {h.lower() for h in have}
     out: dict = defaultdict(lambda: defaultdict(float))
-    for (rid, c), slots in plan.batches().items():
-        r = recipes[rid]
+    for b, slots in plan.batches().items():
+        r = recipes[b[0]]
         n = max(len(slots), r.min_servings)
-        trip = plan.shopping.get((rid, c))
+        trip = plan.shopping.get(b)
         for ing in r.ingredients:
             if shelf.get(ing.category) is None:
                 key = "pantry"
@@ -30,8 +30,8 @@ def shopping_list(plan: Plan, recipes: dict, shelf: dict, have=()) -> dict:
 
 def nutrition_by_day(plan: Plan, sc: Scenario, recipes: dict) -> dict:
     totals = {d: defaultdict(float) for d in range(sc.days)}
-    for (d, _), (rid, _) in plan.meals.items():
-        r = recipes[rid]
+    for (d, _), b in plan.meals.items():
+        r = recipes[b[0]]
         for k in ("kcal", "protein_g", "carbs_g", "fat_g"):
             totals[d][k] += getattr(r, k)
     return totals
