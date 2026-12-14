@@ -95,6 +95,7 @@ figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:12px;al
   .s-hero{max-width:62%;margin:24px 4% 0 auto}
 }
 
+.buy .it{display:block;font-size:14px;line-height:1.45}
 .zh{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;font-size:.82em;color:var(--mute);margin-left:.35em;font-style:normal}
 .opt{display:block;font:400 12px Inter,sans-serif;color:var(--mute);margin-top:2px}
 /* fields */
@@ -601,7 +602,7 @@ function result(){
   const c=r.check,ok=!c.violations.length,cooks=r.days.reduce((n,d)=>n+d.cook.length,0);
   const wk=r.days.map(d=>{
     const used=d.cook.reduce((n,k)=>n+k.minutes,0);
-    const li=[...(d.shop.length?[`<li><span class="lbl">Shop</span>for ${d.shop.map(esc).join(', ')}</li>`]:[]),
+    const li=[...(d.shop.length||d.check?[`<li class="buy"><span class="lbl">Shop</span>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">Check you have: ${esc(d.check.join(', '))}</small>`:''}</li>`]:[]),
       ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook${k.before?' before '+k.before:''} · ${k.minutes} min</span>${esc(k.name)}${zh(k.zh)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">optional: ${esc(k.optional.join(', '))}</small>`:''}</li>`),
       ...d.eat.map(m=>`<li><span class="lbl">${m.meal}</span>${esc(m.name)}${zh(m.zh)}${m.age?`<span class="old">day ${m.age}</span>`:''}</li>`)];
     return `<article class="wd"><h3>${esc(d.name)}<small>${used}/${d.budget} MIN</small></h3><ul>${li.join('')}</ul></article>`}).join('');

@@ -28,6 +28,15 @@ def recipe_catalog() -> str:
         for r in RECIPES.values()])
 
 
+def _amount(item: str, qty: float, unit: str) -> str:
+    """'250 g chicken drumsticks', '3 eggs'."""
+    if unit == "pcs":
+        q = round(qty) if qty >= 1 else round(qty, 1)
+        return f"{q:g} {item}"
+    q = round(qty, -1) if qty >= 100 else round(qty)
+    return f"{q:g} {unit} {item}"
+
+
 def why_not(sc: Scenario, plan) -> tuple[list, list]:
     """Readable reasons for a failed plan, plus suggested changes worked out from them."""
     csp = MealSelectionCSP(replace(sc, must_include=[]), RECIPES, SHELF)
@@ -62,11 +71,21 @@ def make_plan(scenario_json: str) -> str:
     for d in range(sc.days):
         days.append({"name": sc.day_name(d), "budget": sc.cook_minutes[d],
                      "shop": [], "cook": [], "eat": []})
-    trips: dict = {}
-    for b, t in plan.shopping.items():
-        trips.setdefault(t, []).append((b[1], RECIPES[b[0]].name))
-    for t, items in trips.items():
-        days[t]["shop"] = [n for _, n in sorted(items)]
+    sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients)
+    for t in range(sc.days):  # what to buy on each trip, item by item
+        days[t]["shop"] = [_amount(i, q, u) for (i, u), q in sorted(sl.get(t, {}).items())]
+    pantry: dict = {}  # staples assumed at home: listed on the first trip so nobody is caught short
+    first_trip = min(set(plan.shopping.values()) - {None}, default=None)
+    listed = set()
+    trip_of = lambda b: first_trip if plan.shopping.get(b) is None else plan.shopping[b]
+    for b in sorted(plan.batches(), key=lambda b: (trip_of(b) is None, trip_of(b) or 0)):
+        t = trip_of(b)
+        for ing in RECIPES[b[0]].ingredients:
+            if SHELF.get(ing.category) is None and t is not None and ing.item not in listed:
+                listed.add(ing.item)
+                pantry.setdefault(t, set()).add(ing.item)
+    for t, items in pantry.items():
+        days[t]["check"] = sorted(items)
     for b, slots in sorted(plan.batches().items(), key=lambda kv: (kv[0][1], MEAL_ORDER.get(batch_window(kv[0]), 0))):
         rid, c = b[0], b[1]
         r = RECIPES[rid]
@@ -78,7 +97,6 @@ def make_plan(scenario_json: str) -> str:
         days[d]["eat"].append({"meal": m, "id": rid, "name": RECIPES[rid].name, "zh": RECIPES[rid].name_zh,
                                "age": d - c})
 
-    sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients)
     shop = []
     for key in sorted(k for k in sl if k not in ("have", "pantry")) + [k for k in ("have", "pantry") if k in sl]:
         title = {"have": "From your fridge", "pantry": "From the pantry"}.get(key) or sc.day_name(key)
