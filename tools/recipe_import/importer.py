@@ -23,6 +23,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from itertools import zip_longest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -48,11 +49,12 @@ def get_json(url: str, retries: int = 3):
 
 def themealdb(categories: list, areas: list, limit: int, fetch=get_json) -> list:
     base = "https://www.themealdb.com/api/json/v1/1/"
-    ids = []
+    lists = []
     for c in categories:
-        ids += [m["idMeal"] for m in (fetch(base + "filter.php?c=" + urllib.parse.quote(c)).get("meals") or [])]
+        lists.append([m["idMeal"] for m in (fetch(base + "filter.php?c=" + urllib.parse.quote(c)).get("meals") or [])])
     for a in areas:
-        ids += [m["idMeal"] for m in (fetch(base + "filter.php?a=" + urllib.parse.quote(a)).get("meals") or [])]
+        lists.append([m["idMeal"] for m in (fetch(base + "filter.php?a=" + urllib.parse.quote(a)).get("meals") or [])])
+    ids = [x for row in zip_longest(*lists) for x in row if x]  # take turns, so every category gets a share
     out = []
     for mid in list(dict.fromkeys(ids))[:limit]:
         meals = fetch(base + "lookup.php?i=" + mid).get("meals") or []
@@ -137,7 +139,14 @@ CUISINE = {"chinese": "chinese", "japanese": "japanese", "korean": "korean", "th
            "egyptian": "mediterranean", "croatian": "mediterranean", "spanish": "mediterranean",
            "portuguese": "mediterranean", "mediterranean": "mediterranean", "american": "american",
            "british": "american", "canadian": "american", "irish": "american", "vietnamese": "vietnamese",
-           "malaysian": "malaysian", "filipino": "filipino", "french": "french", "jamaican": "caribbean"}
+           "malaysian": "malaysian", "filipino": "filipino", "french": "french", "jamaican": "caribbean",
+           "united states": "american", "united kingdom": "american", "france": "french", "india": "indian",
+           "china": "chinese", "japan": "japanese", "thailand": "thai", "mexico": "mexican", "italy": "italian",
+           "greece": "mediterranean", "spain": "mediterranean", "turkey": "mediterranean", "morocco": "mediterranean",
+           "vietnam": "vietnamese", "malaysia": "malaysian", "philippines": "filipino", "korea": "korean",
+           "south korea": "korean", "saudi arabian": "middle eastern", "saudi arabia": "middle eastern",
+           "lebanese": "middle eastern", "syrian": "middle eastern", "algerian": "north african",
+           "caribbean": "caribbean"}
 SKIP_CATEGORIES = {"dessert", "starter", "side", "side dish", "appetizer", "drink", "beverage", "sauce",
                    "condiment", "snack", "fingerfood", "bread"}
 # shelf_life.json category for an ingredient (first match wins).
@@ -212,11 +221,20 @@ def to_recipe(c: dict, nut: Nutrition) -> dict:
         per_serving = dict(zip(("kcal", "protein_g", "carbs_g", "fat_g"), (round(x / servings, 1) for x in total)))
     # Main protein: the protein food with the most grams.
     prot, best = "vegetarian", 0.0
-    for name, g in items:
+    unread = [(i["name"].strip(), 1.0) for i in c["ingredients"] if i["name"].strip() not in {n for n, _ in items}]
+    for name, g in items + unread:
         for word, p in PROTEIN_WORDS:
             if re.search(rf"\b{word}", name.lower()) and g > best and not (p == "eggs" and g < 100):
                 prot, best = p, g
                 break
+    if prot == "vegetarian":
+        for word, p in PROTEIN_WORDS:
+            if p != "eggs" and re.search(rf"\b{word}", c["name"].lower()):
+                prot = p
+                flags.append(f"main protein taken from the dish name ({p})")
+                break
+    if per_serving.get("protein_g", 0) > 70:
+        flags.append("protein looks high: check amounts")
     # Cuisine and meals.
     area = c.get("area", "").lower().split(",")[0].strip()
     cuisine = CUISINE.get(area, area or "other")
@@ -244,7 +262,7 @@ def to_recipe(c: dict, nut: Nutrition) -> dict:
         flags.append(f"hands-on time taken as 60% of the site's {c['minutes']} min total")
     else:
         steps = len(re.findall(r"[.!?]\s", c.get("instructions", ""))) + 1
-        active = int(min(60, max(10, 5 * round((8 + 2 * len(items) + steps) / 5))))
+        active = int(min(45, max(10, 5 * round((5 + 1.5 * len(items) + 0.5 * steps) / 5))))
         flags.append(f"hands-on time estimated at {active} min")
     # Leftovers and batch size.
     if prot == "seafood":

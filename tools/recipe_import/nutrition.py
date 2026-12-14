@@ -19,7 +19,8 @@ from pathlib import Path
 # kcal, protein g, carbs g, fat g per 100 g (raw unless noted). Approximate USDA values.
 TABLE = {
     "chicken breast": (120, 22.5, 0, 2.6), "chicken thigh": (177, 19.7, 0, 10.9), "chicken": (190, 19, 0, 12),
-    "chicken wing": (191, 17.5, 0, 12.9), "chicken drumstick": (161, 19.3, 0, 8.7), "ground chicken": (143, 17.4, 0, 8.1),
+    "chicken wing": (191, 17.5, 0, 12.9), "chicken leg": (184, 18, 0, 12), "shallot": (72, 2.5, 17, 0.1),
+    "raisins": (299, 3.1, 79, 0.5), "sweetcorn": (86, 3.3, 19, 1.4), "red onion": (40, 1.1, 9.3, 0.1), "chicken drumstick": (161, 19.3, 0, 8.7), "ground chicken": (143, 17.4, 0, 8.1),
     "turkey": (148, 19.7, 0, 7.7), "ground turkey": (148, 19.7, 0, 7.7),
     "beef": (217, 26, 0, 12), "ground beef": (254, 17.2, 0, 20), "minced beef": (254, 17.2, 0, 20),
     "steak": (217, 26, 0, 12), "beef brisket": (251, 18, 0, 20), "beef shank": (201, 21, 0, 12.5),
@@ -74,14 +75,15 @@ UNIT_G = {"g": 1, "gram": 1, "grams": 1, "kg": 1000, "oz": 28.35, "ounce": 28.35
           "clove": 5, "cloves": 5, "can": 400, "tin": 400, "slice": 30, "slices": 30, "stick": 113}
 # Grams per cup where the food is far from water.
 CUP_G = {"rice": 185, "flour": 125, "sugar": 200, "oats": 90, "quinoa": 170, "lentils": 190, "peas": 145,
-         "cheese": 110, "parmesan": 100, "breadcrumbs": 110, "spinach": 30, "lettuce": 50, "peanuts": 145}
+         "cheese": 110, "parmesan": 100, "breadcrumbs": 110, "spinach": 30, "lettuce": 50, "peanuts": 145, "raisins": 145, "sweetcorn": 165}
 # Grams for one whole item ("2 onions").
 PIECE_G = {"egg": 50, "onion": 150, "garlic": 5, "potato": 200, "sweet potato": 200, "carrot": 60,
            "tomato": 120, "bell pepper": 150, "pepper": 150, "chilli": 15, "lemon": 60, "lime": 45,
            "chicken breast": 200, "chicken thigh": 110, "chicken drumstick": 120, "chicken wing": 90,
-           "zucchini": 200, "courgette": 200, "eggplant": 300, "aubergine": 300, "avocado": 150,
+           "zucchini": 200, "courgette": 200, "red onion": 150, "eggplant": 300, "aubergine": 300, "avocado": 150,
            "banana": 120, "apple": 180, "tortilla": 45, "spring onion": 15, "scallion": 15, "leek": 90,
-           "celery": 40, "cucumber": 300, "salmon": 150, "cod": 150, "pork chop": 180, "shallot": 30}
+           "celery": 40, "cucumber": 300, "salmon": 150, "cod": 150, "pork chop": 180, "shallot": 30,
+           "chicken": 250, "chicken leg": 250, "mushroom": 20, "cabbage": 900, "corn": 150, "egg noodles": 75}
 
 FRACTION = re.compile(r"(\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?)")
 VULGAR = {"½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3", "⅛": "1/8"}
@@ -128,7 +130,12 @@ def to_grams(measure: str, name: str) -> tuple[float | None, str]:
         return qty * per, ""
     if unit in UNIT_G:
         return qty * UNIT_G[unit], ""
-    if unit in ("large", "medium", "small", "whole", "") and food:
+    describing = unit in ("large", "medium", "small", "whole", "", "chopped", "sliced", "diced", "finely",
+                          "minced", "grated", "crushed", "halved", "quartered", "skinless", "boneless", "fresh",
+                          "red", "green", "yellow", "piece", "pieces", "x", "thinly", "roughly", "peeled")
+    if describing and food:
+        if food == "chicken" and unit == "whole":
+            return qty * 1500, ""
         size = {"large": 1.3, "small": 0.7}.get(unit, 1)
         piece = next((g for k, g in sorted(PIECE_G.items(), key=lambda kv: -len(kv[0])) if k in food), None)
         if piece:
