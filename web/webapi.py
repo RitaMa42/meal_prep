@@ -38,6 +38,11 @@ def make_plan(scenario_json: str) -> str:
             reason = [f"{k if ' ' in k else k.replace('-', ' ')}: {v}" for k, v in reason.items()]
         elif reason:
             reason = [reason]
+        first_shop = min(sc.shop_days) if sc.shop_days else None
+        if isinstance(reason, list) and first_shop and any(
+                r.startswith(f"{sc.day_name(d)} ") for r in reason for d in range(first_shop)):
+            reason.append(f"Your first store day is {sc.day_name(first_shop)}, so before then you can only "
+                          f"cook dishes made entirely from pantry and fridge food.")
         if plan.status == "limit":
             reason = ["The search ran out of time before finding a plan or proving there is none."]
         return json.dumps({"status": plan.status, "reason": reason or [], "alternatives": alternatives(sc)})
@@ -156,38 +161,86 @@ def _relaxations(sc: Scenario):
     return out
 
 
-def _try(sc: Scenario, changes: dict, nodes: int):
+def _run(sc: Scenario, changes: dict, nodes: int):
+    """(plan if it works else None, the failure reason as text)."""
     try:
         plan = plan_meals(replace(sc, **changes), RECIPES, SHELF, time_limit=3.0, node_limit=nodes)
-    except ValueError:
-        return None
-    return plan if plan.status == "ok" else None
+    except ValueError as e:
+        return None, f"error: {e}"
+    if plan.status == "ok":
+        return plan, ""
+    return None, f"{plan.status}: {plan.stats.get('reason')}"
+
+
+def _try(sc: Scenario, changes: dict, nodes: int):
+    return _run(sc, changes, nodes)[0]
+
+
+def _summary(label, patch, plan):
+    return {"label": label, "patch": patch,
+            "trips": len(set(plan.shopping.values())), "batches": len(set(plan.meals.values()))}
+
+
+ONE_PER_KIND = ("shop_day", "cook_minutes", "cook_windows", "min_protein_g")
 
 
 def alternatives(sc: Scenario, want: int = 3, budget: float = 20.0, nodes: int = 6_000, soft: float = 3.0) -> list:
-    """The first few single-rule changes that make the week solvable (food-safety limits are never relaxed).
+    """The first few rule changes that make the week solvable (food-safety limits are never relaxed).
 
+    First single changes. If none works, pairs: a change that got the search further (its failure
+    reason differs from the week's own) combined with one more change.
     Each try is capped by search nodes, not seconds, so a slow phone finds the same suggestions as a laptop;
     the wall-clock budget is only a safety net.
     """
     found, seen, start = [], set(), time.perf_counter()
-    for item in _relaxations(sc):
+    base_reason = _run(sc, {}, nodes)[1]
+    items = [item if isinstance(item, list) else [item] for item in _relaxations(sc)]
+    progress = []  # single changes that did not work alone but changed why the week fails
+
+    def out_of_time():
         spent = time.perf_counter() - start
-        if len(found) >= want or spent > budget or (found and spent > soft):
+        return len(found) >= want or spent > budget or (found and spent > soft)
+
+    for steps in items:
+        if out_of_time():
             break  # once something is found, don't keep a slow phone busy for long
-        steps = item if isinstance(item, list) else [item]
         kind = next(iter(steps[0][2]))
-        if kind in seen and kind in ("shop_day", "cook_minutes", "cook_windows", "min_protein_g"):
+        if kind in seen and kind in ONE_PER_KIND:
             continue  # one suggestion of each kind is enough
         label, changes, patch = steps[0]
-        plan = _try(sc, changes, nodes)
+        plan, reason = _run(sc, changes, nodes)
         if not plan:
+            if reason != base_reason and not reason.startswith("error"):
+                progress.append(steps[-1] if len(steps) > 1 else steps[0])
             continue
         for s_label, s_changes, s_patch in steps[1:]:  # a smaller step may be enough
             smaller = _try(sc, s_changes, nodes)
             if smaller:
                 label, patch, plan = s_label, s_patch, smaller
         seen.add(kind)
-        found.append({"label": label, "patch": patch,
-                      "trips": len(set(plan.shopping.values())), "batches": len(set(plan.meals.values()))})
+        found.append(_summary(label, patch, plan))
+    if found:
+        return found
+
+    seen_pairs = set()
+    for a_label, a_changes, a_patch in progress[:4]:
+        a_kind = next(iter(a_patch))
+        for steps in items:
+            if out_of_time():
+                return found
+            b_kind = next(iter(steps[0][2]))
+            if (a_kind, b_kind) in seen_pairs and b_kind in ONE_PER_KIND:
+                continue
+            b_label, b_changes, b_patch = steps[0]
+            if set(b_changes) & set(a_changes) or set(b_patch) & set(a_patch):
+                continue  # both touch the same rule
+            plan = _try(sc, {**a_changes, **b_changes}, nodes)
+            if not plan:
+                continue
+            for s_label, s_changes, s_patch in steps[1:]:
+                smaller = _try(sc, {**a_changes, **s_changes}, nodes)
+                if smaller:
+                    b_label, b_patch, plan = s_label, s_patch, smaller
+            seen_pairs.add((a_kind, b_kind))
+            found.append(_summary(f"{a_label}, and {b_label[0].lower() + b_label[1:]}", {**a_patch, **b_patch}, plan))
     return found
