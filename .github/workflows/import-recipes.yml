@@ -1,0 +1,53 @@
+# Fetch recipe candidates from free recipe sites and save a review list on a branch.
+# Run it from the Actions tab (Import recipes > Run workflow). Nothing changes recipes.json
+# until you pick ids and run tools/recipe_import/merge.py.
+# Optional repository secrets: FDC_API_KEY (USDA, free at api.data.gov), SPOONACULAR_KEY,
+# EDAMAM_APP_ID and EDAMAM_APP_KEY. Without them it uses TheMealDB and the built-in nutrition table.
+name: Import recipes
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Sources, comma separated"
+        default: "themealdb,spoonacular,edamam"
+      categories:
+        description: "TheMealDB categories"
+        default: "Chicken,Beef,Pork,Lamb,Seafood,Vegetarian,Breakfast,Pasta"
+      areas:
+        description: "TheMealDB cuisines"
+        default: "Chinese,Japanese,Thai,Indian,Malaysian,Vietnamese,Mexican"
+      limit:
+        description: "Most recipes per source"
+        default: "60"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch candidates
+        env:
+          FDC_API_KEY: ${{ secrets.FDC_API_KEY }}
+          SPOONACULAR_KEY: ${{ secrets.SPOONACULAR_KEY }}
+          EDAMAM_APP_ID: ${{ secrets.EDAMAM_APP_ID }}
+          EDAMAM_APP_KEY: ${{ secrets.EDAMAM_APP_KEY }}
+        run: |
+          python tools/recipe_import/importer.py --sources "${{ inputs.sources }}" \
+            --categories "${{ inputs.categories }}" --areas "${{ inputs.areas }}" --limit "${{ inputs.limit }}"
+      - name: Save the review list on a branch
+        run: |
+          branch="recipe-import-${{ github.run_number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -f tools/recipe_import/out
+          git commit -m "Recipe candidates from run ${{ github.run_number }}"
+          git push origin "$branch"
+          echo "Review: https://github.com/${{ github.repository }}/blob/$branch/tools/recipe_import/out/review.md" >> "$GITHUB_STEP_SUMMARY"
