@@ -348,6 +348,8 @@ def main(argv=None):
         if c["name"].lower() in seen:
             continue
         seen.add(c["name"].lower())
+        if c.get("category", "").lower().split(",")[0].strip() in SKIP_CATEGORIES:
+            continue  # desserts, sides and drinks aren't meals the planner can place
         r = to_recipe(c, nut)
         r["duplicate_of_existing"] = is_duplicate(c["name"], existing)
         r["id"] = f"c{len(cands) + 1:03d}"

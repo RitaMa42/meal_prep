@@ -20,7 +20,10 @@ from pathlib import Path
 TABLE = {
     "chicken breast": (120, 22.5, 0, 2.6), "chicken thigh": (177, 19.7, 0, 10.9), "chicken": (190, 19, 0, 12),
     "chicken wing": (191, 17.5, 0, 12.9), "chicken leg": (184, 18, 0, 12), "shallot": (72, 2.5, 17, 0.1),
-    "raisins": (299, 3.1, 79, 0.5), "sweetcorn": (86, 3.3, 19, 1.4), "red onion": (40, 1.1, 9.3, 0.1), "chicken drumstick": (161, 19.3, 0, 8.7), "ground chicken": (143, 17.4, 0, 8.1),
+    "raisins": (299, 3.1, 79, 0.5), "couscous": (376, 12.8, 77, 0.6), "macaroni": (371, 13, 75, 1.5),
+    "fettuccine": (371, 13, 75, 1.5), "linguine": (371, 13, 75, 1.5), "mirin": (240, 0.2, 43, 0),
+    "squid": (92, 15.6, 3.1, 1.4), "maple syrup": (260, 0, 67, 0.1), "starch": (381, 0.3, 91, 0.1),
+    "chorizo": (455, 24, 1.9, 38), "halloumi": (321, 21, 2.2, 25), "freekeh": (325, 13, 72, 2.5), "sweetcorn": (86, 3.3, 19, 1.4), "red onion": (40, 1.1, 9.3, 0.1), "chicken drumstick": (161, 19.3, 0, 8.7), "ground chicken": (143, 17.4, 0, 8.1),
     "turkey": (148, 19.7, 0, 7.7), "ground turkey": (148, 19.7, 0, 7.7),
     "beef": (217, 26, 0, 12), "ground beef": (254, 17.2, 0, 20), "minced beef": (254, 17.2, 0, 20),
     "steak": (217, 26, 0, 12), "beef brisket": (251, 18, 0, 20), "beef shank": (201, 21, 0, 12.5),
@@ -72,7 +75,7 @@ UNIT_G = {"g": 1, "gram": 1, "grams": 1, "kg": 1000, "oz": 28.35, "ounce": 28.35
           "ml": 1, "l": 1000, "litre": 1000, "liter": 1000, "cup": 240, "cups": 240,
           "tbsp": 15, "tbs": 15, "tblsp": 15, "tablespoon": 15, "tablespoons": 15,
           "tsp": 5, "teaspoon": 5, "teaspoons": 5, "pinch": 0.5, "dash": 0.5, "handful": 30, "bunch": 60,
-          "clove": 5, "cloves": 5, "can": 400, "tin": 400, "slice": 30, "slices": 30, "stick": 113}
+          "clove": 5, "cloves": 5, "knob": 15, "leaves": 10, "leaf": 10, "can": 400, "tin": 400, "slice": 30, "slices": 30, "stick": 113}
 # Grams per cup where the food is far from water.
 CUP_G = {"rice": 185, "flour": 125, "sugar": 200, "oats": 90, "quinoa": 170, "lentils": 190, "peas": 145,
          "cheese": 110, "parmesan": 100, "breadcrumbs": 110, "spinach": 30, "lettuce": 50, "peanuts": 145, "raisins": 145, "sweetcorn": 165}
@@ -83,7 +86,9 @@ PIECE_G = {"egg": 50, "onion": 150, "garlic": 5, "potato": 200, "sweet potato": 
            "zucchini": 200, "courgette": 200, "red onion": 150, "eggplant": 300, "aubergine": 300, "avocado": 150,
            "banana": 120, "apple": 180, "tortilla": 45, "spring onion": 15, "scallion": 15, "leek": 90,
            "celery": 40, "cucumber": 300, "salmon": 150, "cod": 150, "pork chop": 180, "shallot": 30,
-           "chicken": 250, "chicken leg": 250, "mushroom": 20, "cabbage": 900, "corn": 150, "egg noodles": 75}
+           "chicken": 250, "chicken leg": 250, "mushroom": 20, "cabbage": 900, "corn": 150, "egg noodles": 75,
+           "bread": 40, "bacon": 25, "shrimp": 15, "prawn": 15, "lamb": 100, "fish": 150, "white fish": 150,
+           "lettuce": 300, "sausage": 70, "pork": 150, "steak": 200}
 
 FRACTION = re.compile(r"(\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?)")
 VULGAR = {"½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3", "⅛": "1/8"}
@@ -133,6 +138,9 @@ def to_grams(measure: str, name: str) -> tuple[float | None, str]:
     describing = unit in ("large", "medium", "small", "whole", "", "chopped", "sliced", "diced", "finely",
                           "minced", "grated", "crushed", "halved", "quartered", "skinless", "boneless", "fresh",
                           "red", "green", "yellow", "piece", "pieces", "x", "thinly", "roughly", "peeled")
+    if unit in ("fillet", "fillets", "strip", "strips", "head", "heads", "chops", "chop", "rashers", "rasher",
+                "breasts", "breast", "thighs", "legs", "beaten", "skinned", "ancho") and food:
+        describing = True
     if describing and food:
         if food == "chicken" and unit == "whole":
             return qty * 1500, ""
