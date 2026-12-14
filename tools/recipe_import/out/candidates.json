@@ -1,0 +1,5249 @@
+{
+ "notes": [
+  "Spoonacular skipped: no SPOONACULAR_KEY",
+  "Edamam skipped: no EDAMAM_APP_ID / EDAMAM_APP_KEY"
+ ],
+ "candidates": [
+  {
+   "recipe": {
+    "name": "15-minute chicken & halloumi burgers",
+    "protein": "chicken",
+    "cuisine": "american",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 30,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 704,
+     "protein_g": 53,
+     "carbs_g": 14,
+     "fat_g": 49
+    },
+    "ingredients": [
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 133.3,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "oil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "hotsauce",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemon juice",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "cheese",
+      "qty_per_serving": 83.3,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "cabbage",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "mayonnaise",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sour cream",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53085"
+   },
+   "source": "themealdb:53085",
+   "flags": [
+    "Buns: can't read the amount '2'",
+    "Lettuce: can't read the amount '4 leaves'",
+    "Hotsauce: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c001"
+  },
+  {
+   "recipe": {
+    "name": "Algerian Kefta (Meatballs)",
+    "protein": "beef",
+    "cuisine": "north african",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 647,
+     "protein_g": 42,
+     "carbs_g": 16,
+     "fat_g": 46
+    },
+    "ingredients": [
+     {
+      "item": "ground beef",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "plum tomatoes",
+      "qty_per_serving": 180.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "parsley",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53281"
+   },
+   "source": "themealdb:53281",
+   "flags": [
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c002"
+  },
+  {
+   "recipe": {
+    "name": "Bubble & Squeak",
+    "protein": "pork",
+    "cuisine": "american",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 15,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 483,
+     "protein_g": 10,
+     "carbs_g": 84,
+     "fat_g": 13
+    },
+    "ingredients": [
+     {
+      "item": "butter",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 400.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52885"
+   },
+   "source": "themealdb:52885",
+   "flags": [
+    "Bacon: can't read the amount '4'",
+    "Brussels Sprouts: can't read the amount '20'",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 15 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c003"
+  },
+  {
+   "recipe": {
+    "name": "Adana kebab",
+    "protein": "lamb",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "wrap"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 692,
+     "protein_g": 34,
+     "carbs_g": 6,
+     "fat_g": 58
+    },
+    "ingredients": [
+     {
+      "item": "romano pepper",
+      "qty_per_serving": 97.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "lamb mince",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "red pepper paste",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pul biber",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sunflower oil",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53262"
+   },
+   "source": "themealdb:53262",
+   "flags": [
+    "Pul Biber: no nutrition found",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c004"
+  },
+  {
+   "recipe": {
+    "name": "Acaraje black-eyed pea fritters with shrimp filling",
+    "protein": "seafood",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 40,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 611,
+     "protein_g": 42,
+     "carbs_g": 93,
+     "fat_g": 10
+    },
+    "ingredients": [
+     {
+      "item": "black eyed peas",
+      "qty_per_serving": 400.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "green chilli",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red onions",
+      "qty_per_serving": 52.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "plain flour",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chilli powder",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "baking powder",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "red onions",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red chilli",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "raw tiger prawns",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "frozen"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "plum tomatoes",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53483"
+   },
+   "source": "themealdb:53483",
+   "flags": [
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c005"
+  },
+  {
+   "recipe": {
+    "name": "Air fryer patatas bravas",
+    "protein": "vegetarian",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 602,
+     "protein_g": 11,
+     "carbs_g": 89,
+     "fat_g": 23
+    },
+    "ingredients": [
+     {
+      "item": "potatoes",
+      "qty_per_serving": 450.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomato puree",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tinned tomatos",
+      "qty_per_serving": 112.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53158"
+   },
+   "source": "themealdb:53158",
+   "flags": [
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c006"
+  },
+  {
+   "recipe": {
+    "name": "Antiguan Breakfast (Chop Up and ‘Saltfish’)",
+    "protein": "eggs",
+    "cuisine": "other",
+    "meal_types": [
+     "breakfast"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 893,
+     "protein_g": 33,
+     "carbs_g": 50,
+     "fat_g": 66
+    },
+    "ingredients": [
+     {
+      "item": "egg plants",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "callaloo",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pumpkin",
+      "qty_per_serving": 453.6,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 56.7,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53430"
+   },
+   "source": "themealdb:53430",
+   "flags": [
+    "Callaloo: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c007"
+  },
+  {
+   "recipe": {
+    "name": "Chilli prawn linguine",
+    "protein": "seafood",
+    "cuisine": "italian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "pasta",
+     "salad",
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 606,
+     "protein_g": 13,
+     "carbs_g": 123,
+     "fat_g": 9
+    },
+    "ingredients": [
+     {
+      "item": "linguine pasta",
+      "qty_per_serving": 70.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar snap peas",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red chilli",
+      "qty_per_serving": 4.9,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cherry tomatoes",
+      "qty_per_serving": 360.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "basil leaves",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "fromage frais",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "caster sugar",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52839"
+   },
+   "source": "themealdb:52839",
+   "flags": [
+    "King Prawns: can't read the amount '24 Skinned'",
+    "Lettuce: can't read the amount 'Leaves'",
+    "Fromage Frais: no nutrition found",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c008"
+  },
+  {
+   "recipe": {
+    "name": "Air Fryer Egg Rolls",
+    "protein": "eggs",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice",
+     "wrap"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 40,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 608,
+     "protein_g": 41,
+     "carbs_g": 15,
+     "fat_g": 42
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "ground pork",
+      "qty_per_serving": 113.4,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "scallions",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "cabbage",
+      "qty_per_serving": 180.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice vinegar",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg roll wrappers",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "eggs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53373"
+   },
+   "source": "themealdb:53373",
+   "flags": [
+    "Oil: can't read the amount 'For brushing'",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 40 min",
+    "category 'Side' is not a main meal"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c009"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Karaage",
+    "protein": "chicken",
+    "cuisine": "japanese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 580,
+     "protein_g": 30,
+     "carbs_g": 12,
+     "fat_g": 45
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sake",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "granulated sugar",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "potato starch",
+      "qty_per_serving": 26.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 26.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 26.7,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52831"
+   },
+   "source": "themealdb:52831",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c010"
+  },
+  {
+   "recipe": {
+    "name": "Drunken noodles (pad kee mao)",
+    "protein": "beef",
+    "cuisine": "thai",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles",
+     "rice",
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 573,
+     "protein_g": 32,
+     "carbs_g": 61,
+     "fat_g": 22
+    },
+    "ingredients": [
+     {
+      "item": "flat rice noodles",
+      "qty_per_serving": 66.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "birds-eye chillies",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "sirloin steak",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "broccoli",
+      "qty_per_serving": 33.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "basil leaves",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oyster sauce",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "fish sauce",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53193"
+   },
+   "source": "themealdb:53193",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c011"
+  },
+  {
+   "recipe": {
+    "name": "Apam balik",
+    "protein": "eggs",
+    "cuisine": "malaysian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 905,
+     "protein_g": 24,
+     "carbs_g": 160,
+     "fat_g": 17
+    },
+    "ingredients": [
+     {
+      "item": "milk",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "eggs",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "flour",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "baking powder",
+      "qty_per_serving": 1.9,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "unsalted butter",
+      "qty_per_serving": 3.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 5.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "peanut butter",
+      "qty_per_serving": 5.6,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53049"
+   },
+   "source": "themealdb:53049",
+   "flags": [
+    "servings guessed as 8 from total calories",
+    "hands-on time estimated at 25 min",
+    "category 'Dessert' is not a main meal"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c012"
+  },
+  {
+   "recipe": {
+    "name": "Bang bang prawn salad",
+    "protein": "seafood",
+    "cuisine": "vietnamese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles",
+     "rice",
+     "salad",
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 20,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 637,
+     "protein_g": 44,
+     "carbs_g": 71,
+     "fat_g": 23
+    },
+    "ingredients": [
+     {
+      "item": "rice noodles",
+      "qty_per_serving": 70.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "peanut butter",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sweet chilli sauce",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "spring onions",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "cucumber",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "bean sprouts",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "prawns",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "frozen"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53239"
+   },
+   "source": "themealdb:53239",
+   "flags": [
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c013"
+  },
+  {
+   "recipe": {
+    "name": "Braised Beef Chilli",
+    "protein": "beef",
+    "cuisine": "mexican",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 694,
+     "protein_g": 62,
+     "carbs_g": 21,
+     "fat_g": 39
+    },
+    "ingredients": [
+     {
+      "item": "beef",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "onions",
+      "qty_per_serving": 90.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 4.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chorizo",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cumin",
+      "qty_per_serving": 2.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "allspice",
+      "qty_per_serving": 2.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cloves",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oregano",
+      "qty_per_serving": 2.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "balsamic vinegar",
+      "qty_per_serving": 9.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "plum tomatoes",
+      "qty_per_serving": 48.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "tomato ketchup",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "dark brown sugar",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52826"
+   },
+   "source": "themealdb:52826",
+   "flags": [
+    "Ancho Chillies: can't read the amount '2 ancho'",
+    "Borlotti Beans: can't read the amount '2 x 400g tins'",
+    "servings guessed as 5 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c014"
+  },
+  {
+   "recipe": {
+    "name": "Ayam Percik",
+    "protein": "chicken",
+    "cuisine": "malaysian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 641,
+     "protein_g": 38,
+     "carbs_g": 35,
+     "fat_g": 43
+    },
+    "ingredients": [
+     {
+      "item": "chicken thighs",
+      "qty_per_serving": 165.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 300.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "turmeric",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tamarind paste",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53050"
+   },
+   "source": "themealdb:53050",
+   "flags": [
+    "Challots: can't read the amount '16'",
+    "Ginger: can't read the amount '1 1/2'",
+    "Fennel: can't read the amount '1 1/2'",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c015"
+  },
+  {
+   "recipe": {
+    "name": "Arepa Pabellón",
+    "protein": "vegetarian",
+    "cuisine": "venezuela",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 15,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 1335,
+     "protein_g": 12,
+     "carbs_g": 135,
+     "fat_g": 89
+    },
+    "ingredients": [
+     {
+      "item": "fried ripe bananas",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "black beans",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "shredded meat",
+      "qty_per_serving": 250.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomato",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53334"
+   },
+   "source": "themealdb:53334",
+   "flags": [
+    "Corn Arepa Filled With Mozarella Cheese: can't read the amount '2'",
+    "Pico De Gallo Sauce: can't read the amount '1'",
+    "servings guessed as 8 from total calories",
+    "cuisine 'venezuela' kept as is",
+    "hands-on time estimated at 15 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c016"
+  },
+  {
+   "recipe": {
+    "name": "Arroz al horno (baked rice)",
+    "protein": "chicken",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "rice",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 870,
+     "protein_g": 19,
+     "carbs_g": 54,
+     "fat_g": 64
+    },
+    "ingredients": [
+     {
+      "item": "extra virgin olive oil",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pork belly slices",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pork_raw"
+     },
+     {
+      "item": "black pudding",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "bacon lardon",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "pork_raw"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 37.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "plum tomatoes",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chilli flakes",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "dried white beans",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 187.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paella rice",
+      "qty_per_serving": 46.9,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemon juice",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53156"
+   },
+   "source": "themealdb:53156",
+   "flags": [
+    "servings guessed as 8 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c017"
+  },
+  {
+   "recipe": {
+    "name": "Chilli ginger lamb chops",
+    "protein": "lamb",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 15,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 179,
+     "protein_g": 2,
+     "carbs_g": 11,
+     "fat_g": 15
+    },
+    "ingredients": [
+     {
+      "item": "garlic",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "lemon juice",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chili powder",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cumin",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53265"
+   },
+   "source": "themealdb:53265",
+   "flags": [
+    "Lamb Loin Chops: can't read the amount '8'",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 15 min",
+    "light for a meal (under 250 kcal a serving)"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c018"
+  },
+  {
+   "recipe": {
+    "name": "Amok Trey – Cambodian Fish Curry",
+    "protein": "seafood",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "wrap"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 35,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 568,
+     "protein_g": 35,
+     "carbs_g": 17,
+     "fat_g": 43
+    },
+    "ingredients": [
+     {
+      "item": "fish fillet",
+      "qty_per_serving": 151.2,
+      "unit": "g",
+      "category": "fish_raw"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 133.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "red curry paste",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "fish sauce",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "brown sugar",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 16.7,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "kaffir lime leaves",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "banana leaves",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53495"
+   },
+   "source": "themealdb:53495",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c019"
+  },
+  {
+   "recipe": {
+    "name": "Algerian Flafla (Bell Pepper Salad)",
+    "protein": "vegetarian",
+    "cuisine": "north african",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "salad"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 285,
+     "protein_g": 6,
+     "carbs_g": 35,
+     "fat_g": 17
+    },
+    "ingredients": [
+     {
+      "item": "green pepper",
+      "qty_per_serving": 450.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "red onions",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "plum tomatoes",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53288"
+   },
+   "source": "themealdb:53288",
+   "flags": [
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c020"
+  },
+  {
+   "recipe": {
+    "name": "Bread omelette",
+    "protein": "eggs",
+    "cuisine": "indian",
+    "meal_types": [
+     "breakfast"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 10,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 143,
+     "protein_g": 13,
+     "carbs_g": 1,
+     "fat_g": 10
+    },
+    "ingredients": [
+     {
+      "item": "egg",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "eggs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53076"
+   },
+   "source": "themealdb:53076",
+   "flags": [
+    "Bread: can't read the amount '2'",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 10 min",
+    "light for a meal (under 250 kcal a serving)"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c021"
+  },
+  {
+   "recipe": {
+    "name": "Fettuccine Alfredo",
+    "protein": "vegetarian",
+    "cuisine": "italian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "pasta"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 15,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 742,
+     "protein_g": 12,
+     "carbs_g": 3,
+     "fat_g": 78
+    },
+    "ingredients": [
+     {
+      "item": "fettuccine",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "heavy cream",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "parmesan",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "parsley",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "herbs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53064"
+   },
+   "source": "themealdb:53064",
+   "flags": [
+    "Fettuccine: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 15 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c022"
+  },
+  {
+   "recipe": {
+    "name": "Beef and Broccoli Stir-Fry",
+    "protein": "beef",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 744,
+     "protein_g": 68,
+     "carbs_g": 23,
+     "fat_g": 43
+    },
+    "ingredients": [
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "dry sherry",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cornstarch",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sirloin steak",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "oyster sauce",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "dry sherry",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chicken stock",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "broccoli",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "high heat cooking oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cornstarch",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53366"
+   },
+   "source": "themealdb:53366",
+   "flags": [
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c023"
+  },
+  {
+   "recipe": {
+    "name": "Honey Teriyaki Salmon",
+    "protein": "seafood",
+    "cuisine": "japanese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 15,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 566,
+     "protein_g": 47,
+     "carbs_g": 2,
+     "fat_g": 37
+    },
+    "ingredients": [
+     {
+      "item": "salmon",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "fish_raw"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sake",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sesame seed",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52773"
+   },
+   "source": "themealdb:52773",
+   "flags": [
+    "Sesame Seed: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 15 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c024"
+  },
+  {
+   "recipe": {
+    "name": "Lemongrass beef stew with noodles",
+    "protein": "beef",
+    "cuisine": "thai",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles",
+     "rice",
+     "spicy",
+     "stew"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 669,
+     "protein_g": 43,
+     "carbs_g": 52,
+     "fat_g": 33
+    },
+    "ingredients": [
+     {
+      "item": "ginger",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "lemongrass stalks",
+      "qty_per_serving": 90.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "coriander leaves",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "red chilli",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "beef",
+      "qty_per_serving": 125.0,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "five spice powder",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "brown sugar",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "beef stock",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice noodles",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53211"
+   },
+   "source": "themealdb:53211",
+   "flags": [
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c025"
+  },
+  {
+   "recipe": {
+    "name": "Barbecue pork buns",
+    "protein": "pork",
+    "cuisine": "vietnamese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 657,
+     "protein_g": 16,
+     "carbs_g": 125,
+     "fat_g": 10
+    },
+    "ingredients": [
+     {
+      "item": "sugar",
+      "qty_per_serving": 28.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "white bread mix",
+      "qty_per_serving": 166.7,
+      "unit": "g",
+      "category": "bread"
+     },
+     {
+      "item": "sunflower oil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "clear honey",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomato puree",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53242"
+   },
+   "source": "themealdb:53242",
+   "flags": [
+    "Bacon: can't read the amount '12'",
+    "Ginger: can't read the amount 'Knob'",
+    "Egg: can't read the amount '1 beaten'",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c026"
+  },
+  {
+   "recipe": {
+    "name": "Cajun spiced fish tacos",
+    "protein": "seafood",
+    "cuisine": "mexican",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 20,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 706,
+     "protein_g": 16,
+     "carbs_g": 100,
+     "fat_g": 28
+    },
+    "ingredients": [
+     {
+      "item": "cajun",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "flour tortilla",
+      "qty_per_serving": 180.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "avocado",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52819"
+   },
+   "source": "themealdb:52819",
+   "flags": [
+    "white fish: can't read the amount '4 fillets'",
+    "little gem lettuce: can't read the amount '2 shredded'",
+    "Spring Onions: can't read the amount '4 shredded'",
+    "salsa: can't read the amount '1 x 300ml'",
+    "sour cream: can't read the amount '1 pot'",
+    "cajun: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c027"
+  },
+  {
+   "recipe": {
+    "name": "Belgian Waterzooi Chicken",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "stew"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 40,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 582,
+     "protein_g": 28,
+     "carbs_g": 15,
+     "fat_g": 46
+    },
+    "ingredients": [
+     {
+      "item": "chicken legs",
+      "qty_per_serving": 62.5,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 180.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 10.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "leek",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "celery",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cream",
+      "qty_per_serving": 90.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "unsalted butter",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg yolks",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53466"
+   },
+   "source": "themealdb:53466",
+   "flags": [
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c028"
+  },
+  {
+   "recipe": {
+    "name": "Arepa pelua",
+    "protein": "beef",
+    "cuisine": "venezuela",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 671,
+     "protein_g": 62,
+     "carbs_g": 12,
+     "fat_g": 42
+    },
+    "ingredients": [
+     {
+      "item": "beef",
+      "qty_per_serving": 166.7,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cumin",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oregano",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "beef stock",
+      "qty_per_serving": 333.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cheese",
+      "qty_per_serving": 66.7,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "extra virgin olive oil",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53329"
+   },
+   "source": "themealdb:53329",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "cuisine 'venezuela' kept as is",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c029"
+  },
+  {
+   "recipe": {
+    "name": "Bai Sach Chrouk – Grilled Pork with Rice",
+    "protein": "pork",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 672,
+     "protein_g": 29,
+     "carbs_g": 69,
+     "fat_g": 30
+    },
+    "ingredients": [
+     {
+      "item": "pork shoulder",
+      "qty_per_serving": 130.0,
+      "unit": "g",
+      "category": "pork_raw"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 12.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 9.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oyster sauce",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "honey",
+      "qty_per_serving": 6.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 4.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 1.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "jasmine rice",
+      "qty_per_serving": 74.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 192.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 3.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cucumber",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53496"
+   },
+   "source": "themealdb:53496",
+   "flags": [
+    "servings guessed as 5 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c030"
+  },
+  {
+   "recipe": {
+    "name": "Chorba Hamra bel Frik (Algerian Lamb, Tomato, and Freekeh Soup)",
+    "protein": "lamb",
+    "cuisine": "north african",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "soup"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 40,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 753,
+     "protein_g": 32,
+     "carbs_g": 55,
+     "fat_g": 46
+    },
+    "ingredients": [
+     {
+      "item": "freekeh",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lamb",
+      "qty_per_serving": 113.4,
+      "unit": "g",
+      "category": "lamb_raw"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "ground cinnamon",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cilantro",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "mint",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "celery",
+      "qty_per_serving": 13.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chickpeas",
+      "qty_per_serving": 132.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 320.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "zucchini",
+      "qty_per_serving": 66.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "tomato puree",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomato",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 66.7,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53289"
+   },
+   "source": "themealdb:53289",
+   "flags": [
+    "Freekeh: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 40 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c031"
+  },
+  {
+   "recipe": {
+    "name": "Arroz con gambas y calamar",
+    "protein": "seafood",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 20,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 662,
+     "protein_g": 12,
+     "carbs_g": 124,
+     "fat_g": 12
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 35.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "saffron",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paella rice",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomato puree",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "white wine",
+      "qty_per_serving": 66.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "seafood stock",
+      "qty_per_serving": 216.7,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53147"
+   },
+   "source": "themealdb:53147",
+   "flags": [
+    "Raw King Prawns: can't read the amount '24'",
+    "Squid: can't read the amount '3 Medium'",
+    "Saffron: no nutrition found",
+    "White Wine: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c032"
+  },
+  {
+   "recipe": {
+    "name": "Aubergine & hummus grills",
+    "protein": "vegetarian",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 20,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 460,
+     "protein_g": 8,
+     "carbs_g": 46,
+     "fat_g": 32
+    },
+    "ingredients": [
+     {
+      "item": "aubergine",
+      "qty_per_serving": 600.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "hummus",
+      "qty_per_serving": 300.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "walnuts",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "parsley",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "cherry tomatoes",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53278"
+   },
+   "source": "themealdb:53278",
+   "flags": [
+    "Bread: can't read the amount '3 sliced thinly'",
+    "Extra Virgin Olive Oil: can't read the amount 'Splash'",
+    "Hummus: no nutrition found",
+    "Walnuts: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c033"
+  },
+  {
+   "recipe": {
+    "name": "Breakfast Potatoes",
+    "protein": "pork",
+    "cuisine": "american",
+    "meal_types": [
+     "breakfast"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 602,
+     "protein_g": 12,
+     "carbs_g": 104,
+     "fat_g": 16
+    },
+    "ingredients": [
+     {
+      "item": "potatoes",
+      "qty_per_serving": 600.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "maple syrup",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.5,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52965"
+   },
+   "source": "themealdb:52965",
+   "flags": [
+    "Bacon: can't read the amount '2 strips'",
+    "Maple Syrup: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c034"
+  },
+  {
+   "recipe": {
+    "name": "Fettucine alfredo",
+    "protein": "vegetarian",
+    "cuisine": "italian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "pasta"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 700,
+     "protein_g": 22,
+     "carbs_g": 7,
+     "fat_g": 66
+    },
+    "ingredients": [
+     {
+      "item": "clotted cream",
+      "qty_per_serving": 113.5,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "corn flour",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "parmesan cheese",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "fettuccine",
+      "qty_per_serving": 125.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52835"
+   },
+   "source": "themealdb:52835",
+   "flags": [
+    "Fettuccine: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c035"
+  },
+  {
+   "recipe": {
+    "name": "Beef Lo Mein",
+    "protein": "beef",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 642,
+     "protein_g": 33,
+     "carbs_g": 40,
+     "fat_g": 41
+    },
+    "ingredients": [
+     {
+      "item": "beef",
+      "qty_per_serving": 75.6,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "sesame seed oil",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 8.3,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "starch",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oil",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "noodles",
+      "qty_per_serving": 37.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "minced garlic",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "bean sprouts",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mushrooms",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oyster sauce",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52952"
+   },
+   "source": "themealdb:52952",
+   "flags": [
+    "Starch: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c036"
+  },
+  {
+   "recipe": {
+    "name": "Japanese gohan rice",
+    "protein": "vegetarian",
+    "cuisine": "japanese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 15,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 548,
+     "protein_g": 11,
+     "carbs_g": 120,
+     "fat_g": 1
+    },
+    "ingredients": [
+     {
+      "item": "sushi rice",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mirin",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53033"
+   },
+   "source": "themealdb:53033",
+   "flags": [
+    "Mirin: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 15 min",
+    "category 'Side' is not a main meal"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c037"
+  },
+  {
+   "recipe": {
+    "name": "Massaman Beef curry",
+    "protein": "beef",
+    "cuisine": "thai",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "oven",
+     "rice",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 25,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 623,
+     "protein_g": 34,
+     "carbs_g": 31,
+     "fat_g": 42
+    },
+    "ingredients": [
+     {
+      "item": "peanuts",
+      "qty_per_serving": 14.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coconut cream",
+      "qty_per_serving": 66.7,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "massaman curry paste",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "beef",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "potatoes",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "tamarind paste",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "brown sugar",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "fish sauce",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "chilli",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52827"
+   },
+   "source": "themealdb:52827",
+   "flags": [
+    "Onion: can't read the amount '1 cut thin wedges'",
+    "Lime: can't read the amount '4 leaves'",
+    "servings guessed as 6 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c038"
+  },
+  {
+   "recipe": {
+    "name": "Beef Rendang",
+    "protein": "beef",
+    "cuisine": "malaysian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "stew"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 25,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 684,
+     "protein_g": 32,
+     "carbs_g": 27,
+     "fat_g": 52
+    },
+    "ingredients": [
+     {
+      "item": "beef",
+      "qty_per_serving": 113.4,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coconut cream",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tamarind paste",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 67.5,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 3.8,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53053"
+   },
+   "source": "themealdb:53053",
+   "flags": [
+    "Challots: can't read the amount '5'",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c039"
+  },
+  {
+   "recipe": {
+    "name": "Beef Banh Mi Bowls with Sriracha Mayo, Carrot & Pickled Cucumber",
+    "protein": "beef",
+    "cuisine": "vietnamese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 679,
+     "protein_g": 44,
+     "carbs_g": 23,
+     "fat_g": 46
+    },
+    "ingredients": [
+     {
+      "item": "onion",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cucumber",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 42.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ground beef",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 28.4,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52997"
+   },
+   "source": "themealdb:52997",
+   "flags": [
+    "Rice: can't read the amount 'White'",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c040"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Enchilada Casserole",
+    "protein": "chicken",
+    "cuisine": "mexican",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 640,
+     "protein_g": 48,
+     "carbs_g": 36,
+     "fat_g": 34
+    },
+    "ingredients": [
+     {
+      "item": "enchilada sauce",
+      "qty_per_serving": 99.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "shredded monterey jack cheese",
+      "qty_per_serving": 82.5,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "corn tortillas",
+      "qty_per_serving": 67.5,
+      "unit": "g",
+      "category": "bread"
+     },
+     {
+      "item": "chicken breasts",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52765"
+   },
+   "source": "themealdb:52765",
+   "flags": [
+    "Enchilada sauce: no nutrition found",
+    "servings guessed as 4 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c041"
+  },
+  {
+   "recipe": {
+    "name": "Bengali Chicken Curry with Potatoes",
+    "protein": "chicken",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 25,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 610,
+     "protein_g": 66,
+     "carbs_g": 45,
+     "fat_g": 18
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger garlic paste",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomato",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "curry powder",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garam masala",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "ground turmeric",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "ground cumin",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "chicken breast",
+      "qty_per_serving": 266.7,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "red potatoes",
+      "qty_per_serving": 173.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "cilantro",
+      "qty_per_serving": 40.0,
+      "unit": "g",
+      "category": "herbs"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53453"
+   },
+   "source": "themealdb:53453",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c042"
+  },
+  {
+   "recipe": {
+    "name": "Asado",
+    "protein": "beef",
+    "cuisine": "argentina",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 15,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 620,
+     "protein_g": 74,
+     "carbs_g": 0,
+     "fat_g": 34
+    },
+    "ingredients": [
+     {
+      "item": "mixed beef cuts",
+      "qty_per_serving": 285.7,
+      "unit": "g",
+      "category": "beef_raw"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53133"
+   },
+   "source": "themealdb:53133",
+   "flags": [
+    "Chorizo: can't read the amount '4'",
+    "Morcilla: can't read the amount '2'",
+    "servings guessed as 7 from total calories",
+    "protein looks high: check amounts",
+    "cuisine 'argentina' kept as is",
+    "hands-on time estimated at 15 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c043"
+  },
+  {
+   "recipe": {
+    "name": "Fårikål (Norwegian National Dish)",
+    "protein": "lamb",
+    "cuisine": "norway",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "stew"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 687,
+     "protein_g": 39,
+     "carbs_g": 10,
+     "fat_g": 53
+    },
+    "ingredients": [
+     {
+      "item": "lamb",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "lamb_raw"
+     },
+     {
+      "item": "whole black peppercorns",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "flour",
+      "qty_per_serving": 12.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53123"
+   },
+   "source": "themealdb:53123",
+   "flags": [
+    "White Cabbage: can't read the amount '1 head'",
+    "servings guessed as 6 from total calories",
+    "cuisine 'norway' kept as is",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c044"
+  },
+  {
+   "recipe": {
+    "name": "Bahia-style Moqueca prawn stew",
+    "protein": "seafood",
+    "cuisine": "other",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice",
+     "spicy",
+     "stew"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 563,
+     "protein_g": 36,
+     "carbs_g": 28,
+     "fat_g": 38
+    },
+    "ingredients": [
+     {
+      "item": "raw king prawns",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "frozen"
+     },
+     {
+      "item": "lime juice",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "coconut oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "spring onions",
+      "qty_per_serving": 20.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chilli flakes",
+      "qty_per_serving": 1.7,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "plum tomatoes",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 133.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53481"
+   },
+   "source": "themealdb:53481",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c045"
+  },
+  {
+   "recipe": {
+    "name": "Aubergine couscous salad",
+    "protein": "vegetarian",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 20,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 909,
+     "protein_g": 30,
+     "carbs_g": 32,
+     "fat_g": 78
+    },
+    "ingredients": [
+     {
+      "item": "aubergine",
+      "qty_per_serving": 300.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "couscous",
+      "qty_per_serving": 140.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable stock",
+      "qty_per_serving": 225.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cherry tomatoes",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "mint",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "goats cheese",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53267"
+   },
+   "source": "themealdb:53267",
+   "flags": [
+    "Couscous: no nutrition found",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c046"
+  },
+  {
+   "recipe": {
+    "name": "Dutch poffertjes (mini pancakes)",
+    "protein": "eggs",
+    "cuisine": "netherlands",
+    "meal_types": [
+     "breakfast"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 628,
+     "protein_g": 24,
+     "carbs_g": 105,
+     "fat_g": 11
+    },
+    "ingredients": [
+     {
+      "item": "flour",
+      "qty_per_serving": 62.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "buckwheat flour",
+      "qty_per_serving": 62.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "eggs",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "milk",
+      "qty_per_serving": 150.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "yeast",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vanilla sugar",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53379"
+   },
+   "source": "themealdb:53379",
+   "flags": [
+    "Butter: can't read the amount '1 knob'",
+    "Yeast: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "cuisine 'netherlands' kept as is",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c047"
+  },
+  {
+   "recipe": {
+    "name": "Grilled Mac and Cheese Sandwich",
+    "protein": "vegetarian",
+    "cuisine": "american",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "pasta",
+     "spicy"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 45,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 946,
+     "protein_g": 36,
+     "carbs_g": 40,
+     "fat_g": 72
+    },
+    "ingredients": [
+     {
+      "item": "macaroni",
+      "qty_per_serving": 28.4,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "plain flour",
+      "qty_per_serving": 5.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mustard powder",
+      "qty_per_serving": 0.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic powder",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "kosher salt",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "black pepper",
+      "qty_per_serving": 0.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cayenne pepper",
+      "qty_per_serving": 0.1,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "whole milk",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "heavy cream",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "monterey jack cheese",
+      "qty_per_serving": 56.7,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "garlic powder",
+      "qty_per_serving": 0.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "bread",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "bread"
+     },
+     {
+      "item": "cheddar cheese",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "colby jack cheese",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "cheese"
+     },
+     {
+      "item": "butter",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "dairy"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52829"
+   },
+   "source": "themealdb:52829",
+   "flags": [
+    "Macaroni: no nutrition found",
+    "servings guessed as 8 from total calories",
+    "hands-on time estimated at 45 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c048"
+  },
+  {
+   "recipe": {
+    "name": "Chicken Congee",
+    "protein": "chicken",
+    "cuisine": "chinese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 782,
+     "protein_g": 50,
+     "carbs_g": 77,
+     "fat_g": 28
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "salt",
+      "qty_per_serving": 0.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "pepper",
+      "qty_per_serving": 0.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger cordial",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "ginger",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "spring onions",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "rice",
+      "qty_per_serving": 92.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 1920.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 56.7,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52956"
+   },
+   "source": "themealdb:52956",
+   "flags": [
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c049"
+  },
+  {
+   "recipe": {
+    "name": "Japanese Katsudon",
+    "protein": "pork",
+    "cuisine": "japanese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 488,
+     "protein_g": 9,
+     "carbs_g": 92,
+     "fat_g": 8
+    },
+    "ingredients": [
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 97.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "vegetable stock",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "mirin",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sushi rice",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53034"
+   },
+   "source": "themealdb:53034",
+   "flags": [
+    "Pork: can't read the amount '1 chopped'",
+    "Eggs: can't read the amount '2 Beaten'",
+    "Chives: can't read the amount 'Chopped'",
+    "Mirin: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c050"
+  },
+  {
+   "recipe": {
+    "name": "Pad See Ew",
+    "protein": "chicken",
+    "cuisine": "thai",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles",
+     "rice"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 621,
+     "protein_g": 36,
+     "carbs_g": 68,
+     "fat_g": 25
+    },
+    "ingredients": [
+     {
+      "item": "rice stick noodles",
+      "qty_per_serving": 56.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "dark soy sauce",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "oyster sauce",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "white vinegar",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "water",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "peanut oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "chicken",
+      "qty_per_serving": 80.0,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "egg",
+      "qty_per_serving": 16.7,
+      "unit": "g",
+      "category": "eggs"
+     },
+     {
+      "item": "chinese broccoli",
+      "qty_per_serving": 320.0,
+      "unit": "g",
+      "category": "vegetables"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52774"
+   },
+   "source": "themealdb:52774",
+   "flags": [
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c051"
+  },
+  {
+   "recipe": {
+    "name": "Laksa King Prawn Noodles",
+    "protein": "seafood",
+    "cuisine": "malaysian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "curry",
+     "noodles",
+     "rice",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 809,
+     "protein_g": 27,
+     "carbs_g": 50,
+     "fat_g": 60
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "red chilli",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "thai red curry paste",
+      "qty_per_serving": 18.8,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "fish sauce",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice noodles",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "king prawns",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "frozen"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52821"
+   },
+   "source": "themealdb:52821",
+   "flags": [
+    "vegetable stock cube: can't read the amount '1'",
+    "lime: can't read the amount '2 juice of 1, the other halved'",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c052"
+  },
+  {
+   "recipe": {
+    "name": "Beef pho",
+    "protein": "beef",
+    "cuisine": "vietnamese",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "noodles",
+     "rice",
+     "spicy",
+     "wrap"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 35,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 724,
+     "protein_g": 49,
+     "carbs_g": 89,
+     "fat_g": 19
+    },
+    "ingredients": [
+     {
+      "item": "beef stock",
+      "qty_per_serving": 500.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "onion",
+      "qty_per_serving": 97.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "coriander seeds",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cloves",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "sirloin steak",
+      "qty_per_serving": 112.5,
+      "unit": "g",
+      "category": "beef_raw"
+     },
+     {
+      "item": "palm sugar",
+      "qty_per_serving": 2.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "fish sauce",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rice noodles",
+      "qty_per_serving": 100.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "spring onions",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "birds-eye chillies",
+      "qty_per_serving": 5.2,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "basil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "coriander",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "fruit"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53238"
+   },
+   "source": "themealdb:53238",
+   "flags": [
+    "Ginger: can't read the amount '1 Large Chopped'",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 35 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c053"
+  },
+  {
+   "recipe": {
+    "name": "Chickpea Fajitas",
+    "protein": "vegetarian",
+    "cuisine": "mexican",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 646,
+     "protein_g": 17,
+     "carbs_g": 74,
+     "fat_g": 33
+    },
+    "ingredients": [
+     {
+      "item": "chickpeas",
+      "qty_per_serving": 133.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "paprika",
+      "qty_per_serving": 0.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tomatoes",
+      "qty_per_serving": 56.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red onions",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red wine vinegar",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "avocado",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "sour cream",
+      "qty_per_serving": 33.3,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "harissa spice",
+      "qty_per_serving": 3.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "corn tortillas",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "bread"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52870"
+   },
+   "source": "themealdb:52870",
+   "flags": [
+    "Harissa Spice: no nutrition found",
+    "servings guessed as 3 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c054"
+  },
+  {
+   "recipe": {
+    "name": "Brown Stew Chicken",
+    "protein": "chicken",
+    "cuisine": "caribbean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "stew"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 4,
+    "nutrition_per_serving": {
+     "kcal": 621,
+     "protein_g": 44,
+     "carbs_g": 12,
+     "fat_g": 44
+    },
+    "ingredients": [
+     {
+      "item": "chicken",
+      "qty_per_serving": 214.3,
+      "unit": "g",
+      "category": "poultry_raw"
+     },
+     {
+      "item": "tomato",
+      "qty_per_serving": 17.1,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "onions",
+      "qty_per_serving": 42.9,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic clove",
+      "qty_per_serving": 1.4,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red pepper",
+      "qty_per_serving": 21.4,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 8.6,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 6.4,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "thyme",
+      "qty_per_serving": 1.4,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "allspice",
+      "qty_per_serving": 0.7,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soy sauce",
+      "qty_per_serving": 4.3,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cornstarch",
+      "qty_per_serving": 1.4,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "coconut milk",
+      "qty_per_serving": 68.6,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "vegetable oil",
+      "qty_per_serving": 2.1,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52940"
+   },
+   "source": "themealdb:52940",
+   "flags": [
+    "servings guessed as 7 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c055"
+  },
+  {
+   "recipe": {
+    "name": "Aussie Burgers",
+    "protein": "beef",
+    "cuisine": "australian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 15,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 644,
+     "protein_g": 66,
+     "carbs_g": 1,
+     "fat_g": 41
+    },
+    "ingredients": [
+     {
+      "item": "lean minced steak",
+      "qty_per_serving": 250.0,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "cooked beetroot",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "rocket",
+      "qty_per_serving": 25.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "soured cream and chive dip",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "dairy"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53099"
+   },
+   "source": "themealdb:53099",
+   "flags": [
+    "Naan Bread: can't read the amount '2 small'",
+    "Cooked Beetroot: no nutrition found",
+    "Rocket: no nutrition found",
+    "servings guessed as 2 from total calories",
+    "cuisine 'australian' kept as is",
+    "hands-on time estimated at 15 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c056"
+  },
+  {
+   "recipe": {
+    "name": "BBQ Pork Sloppy Joes",
+    "protein": "pork",
+    "cuisine": "american",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 30,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 747,
+     "protein_g": 53,
+     "carbs_g": 45,
+     "fat_g": 39
+    },
+    "ingredients": [
+     {
+      "item": "potatoes",
+      "qty_per_serving": 200.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "red onions",
+      "qty_per_serving": 75.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "garlic",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 22.5,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "pork",
+      "qty_per_serving": 226.8,
+      "unit": "g",
+      "category": "pork_raw"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52995"
+   },
+   "source": "themealdb:52995",
+   "flags": [
+    "Bread: can't read the amount '2'",
+    "Barbeque Sauce: no amount given",
+    "Hotsauce: no amount given",
+    "Tomato Ketchup: no amount given",
+    "Sugar: no amount given",
+    "Vegetable Oil: no amount given",
+    "Pepper: no amount given",
+    "servings guessed as 2 from total calories",
+    "hands-on time estimated at 30 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c057"
+  },
+  {
+   "recipe": {
+    "name": "Hot cumin lamb wrap with crunchy slaw & spicy mayo",
+    "protein": "lamb",
+    "cuisine": "mediterranean",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "salad",
+     "wrap"
+    ],
+    "min_servings": 1,
+    "max_servings": 4,
+    "active_minutes": 25,
+    "leftover_days": 1,
+    "nutrition_per_serving": {
+     "kcal": 814,
+     "protein_g": 15,
+     "carbs_g": 97,
+     "fat_g": 47
+    },
+    "ingredients": [
+     {
+      "item": "olive oil",
+      "qty_per_serving": 10.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "ground cumin",
+      "qty_per_serving": 5.0,
+      "unit": "g",
+      "category": "ground_meat_raw"
+     },
+     {
+      "item": "sugar",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "white wine vinegar",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "carrots",
+      "qty_per_serving": 120.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "spring onions",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "white cabbage",
+      "qty_per_serving": 400.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "sweet peppadew peppers",
+      "qty_per_serving": 750.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "mayonnaise",
+      "qty_per_serving": 45.0,
+      "unit": "g",
+      "category": "pantry"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53258"
+   },
+   "source": "themealdb:53258",
+   "flags": [
+    "Lamb Leg: can't read the amount '4 small'",
+    "Pita Bread: can't read the amount '4 large'",
+    "servings guessed as 1 from total calories",
+    "hands-on time estimated at 25 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c058"
+  },
+  {
+   "recipe": {
+    "name": "Baked salmon with fennel & tomatoes",
+    "protein": "seafood",
+    "cuisine": "american",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 2,
+    "nutrition_per_serving": {
+     "kcal": 910,
+     "protein_g": 72,
+     "carbs_g": 12,
+     "fat_g": 61
+    },
+    "ingredients": [
+     {
+      "item": "parsley",
+      "qty_per_serving": 30.0,
+      "unit": "g",
+      "category": "herbs"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 60.0,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "cherry tomatoes",
+      "qty_per_serving": 175.0,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 15.0,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "salmon",
+      "qty_per_serving": 350.0,
+      "unit": "g",
+      "category": "fish_raw"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/52959"
+   },
+   "source": "themealdb:52959",
+   "flags": [
+    "Fennel: can't read the amount '2 medium'",
+    "servings guessed as 1 from total calories",
+    "protein looks high: check amounts",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c059"
+  },
+  {
+   "recipe": {
+    "name": "Avocado dip with new potatoes",
+    "protein": "vegetarian",
+    "cuisine": "australian",
+    "meal_types": [
+     "lunch",
+     "dinner"
+    ],
+    "tags": [
+     "oven",
+     "spicy"
+    ],
+    "min_servings": 2,
+    "max_servings": 6,
+    "active_minutes": 20,
+    "leftover_days": 3,
+    "nutrition_per_serving": {
+     "kcal": 700,
+     "protein_g": 13,
+     "carbs_g": 92,
+     "fat_g": 33
+    },
+    "ingredients": [
+     {
+      "item": "avocado",
+      "qty_per_serving": 146.2,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "natural yoghurt",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "dairy"
+     },
+     {
+      "item": "lime",
+      "qty_per_serving": 11.2,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "lemon",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "fruit"
+     },
+     {
+      "item": "baby new potatoes",
+      "qty_per_serving": 312.5,
+      "unit": "g",
+      "category": "vegetables"
+     },
+     {
+      "item": "olive oil",
+      "qty_per_serving": 7.5,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "hot chilli powder",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "cumin seeds",
+      "qty_per_serving": 1.2,
+      "unit": "g",
+      "category": "pantry"
+     },
+     {
+      "item": "tortillas",
+      "qty_per_serving": 50.0,
+      "unit": "g",
+      "category": "bread"
+     }
+    ],
+    "source": "https://www.themealdb.com/meal/53107"
+   },
+   "source": "themealdb:53107",
+   "flags": [
+    "Natural Yoghurt: no nutrition found",
+    "servings guessed as 4 from total calories",
+    "cuisine 'australian' kept as is",
+    "hands-on time estimated at 20 min"
+   ],
+   "duplicate_of_existing": false,
+   "id": "c060"
+  }
+ ]
+}
