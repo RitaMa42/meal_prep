@@ -161,6 +161,11 @@ select{text-align:right;padding-right:4px;cursor:pointer}
 .acts button{font:500 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px;min-height:36px}
 .fail{border-top:1px solid var(--line);padding-top:20px;max-width:40em}
 .fail ul{padding-left:18px;color:var(--mute)}
+.fail .alts{list-style:none;margin:6px 0 0;padding:0;color:var(--ink);border-top:1px solid var(--line)}
+.alts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair)}
+.alts li span{font:400 21px/1.25 'Bodoni Moda',serif}
+.alts small{display:block;font:500 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.alts button{font:500 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;min-height:36px}
 .load{font:500 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:10px;display:block}
 </style>
 </head>
@@ -464,7 +469,7 @@ function result(){
   const r=last,o=$('res');
   if(r.status!=='ok'){
     const why=(r.reason||[]).filter(x=>x!='no plan satisfies all constraints').map(x=>`<li>${esc(x)}</li>`).join('');
-    o.innerHTML=`<span class="num">07 — Your plan</span><h2 class="ttl">${r.status=='error'?'Something needs <em>a fix</em>.':r.status=='limit'?'This week took <em>too long</em>.':'No week fits <em>every</em> rule.'}</h2><div class="fail" style="margin-top:24px">${why?`<ul>${why}</ul>`:''}<p class="hand">Try more minutes on a busy day, one more trip or store day, a lower target, fewer skips, or fewer dish picks.</p><div class="acts"><button type="button" data-go="1">Change my week</button><button type="button" data-go="2">Change targets</button><button type="button" data-go="4">Change dishes</button></div></div>`;
+    o.innerHTML=`<span class="num">07 — Your plan</span><h2 class="ttl">${r.status=='error'?'Something needs <em>a fix</em>.':r.status=='limit'?'This week took <em>too long</em>.':'No week fits <em>every</em> rule.'}</h2><div class="fail" style="margin-top:24px">${why?`<ul>${why}</ul>`:''}${(r.alternatives||[]).length?`<p class="lbl" style="margin-top:22px">Closest weeks that work · change one thing</p><ul class="alts">${r.alternatives.map((a,k)=>`<li><span>${esc(a.label)}<small>${two(a.trips)} trip${a.trips==1?'':'s'} · ${two(a.batches)} times cooking</small></span><button type="button" data-alt="${k}">Use this&nbsp;&nbsp;→</button></li>`).join('')}</ul>`:'<p class="hand">Try more minutes on a busy day, one more trip or store day, a lower target, fewer skips, or fewer dish picks.</p>'}<div class="acts"><button type="button" data-go="1">Change my week</button><button type="button" data-go="2">Change targets</button><button type="button" data-go="4">Change dishes</button></div></div>`;
     return;
   }
   const c=r.check,ok=!c.violations.length,cooks=r.days.reduce((n,d)=>n+d.cook.length,0);
@@ -600,6 +605,17 @@ $('picks').addEventListener('change',e=>{
 });
 $('dq').addEventListener('input',renderHits);
 
+
+function applyPatch(pt){
+  for(const [k,v] of Object.entries(pt)){
+    if(k==='drop_pick')st.picks=st.picks.filter(p=>p.id!==v);
+    else if(k==='shop_day')st.shop[v]=true;
+    else if(k==='cook_minutes')v.forEach((m,i)=>st.cook_minutes[i]=m);
+    else st[k]=v;
+  }
+  save();fill();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(b&&last&&last.alternatives){b.textContent='Planning…';applyPatch(last.alternatives[+b.dataset.alt].patch);plan()}});
 /* boot */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 fill();

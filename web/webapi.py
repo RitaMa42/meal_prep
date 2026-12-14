@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import time
+from dataclasses import replace
 
 from mealprep.models import MEAL_ORDER, Scenario, load_recipes, load_shelf_life
 from mealprep.planner import plan_meals
@@ -38,7 +40,7 @@ def make_plan(scenario_json: str) -> str:
             reason = [reason]
         if plan.status == "limit":
             reason = ["The search ran out of time before finding a plan or proving there is none."]
-        return json.dumps({"status": plan.status, "reason": reason or []})
+        return json.dumps({"status": plan.status, "reason": reason or [], "alternatives": alternatives(sc)})
 
     days = []
     for d in range(sc.days):
@@ -72,3 +74,67 @@ def make_plan(scenario_json: str) -> str:
                   "wasted": m["wasted_servings"], "trips": m["trips"], "batches": m["batches"],
                   "seconds": round(plan.stats.get("seconds", 0), 3), "nodes": plan.stats.get("nodes")},
     })
+
+
+def _relaxations(sc: Scenario):
+    """One-rule changes, mildest first: (label, changes to the scenario, patch for the page)."""
+    days = range(sc.days)
+    name = sc.day_name
+    out = []
+    for rid in dict.fromkeys(sc.must_include):
+        out.append((f"Leave out {RECIPES[rid].name}", {"must_include": [r for r in sc.must_include if r != rid]},
+                    {"drop_pick": rid}))
+    for p in sc.pinned:
+        out.append((f"Unpin {RECIPES[p['recipe_id']].name} from {name(p['day'])} {p['meal']}",
+                    {"pinned": [q for q in sc.pinned if q is not p]}, {"drop_pick": p["recipe_id"]}))
+    if sc.max_trips < len(sc.shop_days):
+        out.append(("Allow one more grocery trip", {"max_trips": sc.max_trips + 1}, {"max_trips": sc.max_trips + 1}))
+    for d in days:
+        if d not in sc.shop_days:
+            out.append((f"Add {name(d)} as a store day", {"shop_days": sorted(sc.shop_days + [d])}, {"shop_day": d}))
+    for d in sorted(days, key=lambda d: sc.cook_minutes[d]):
+        mins = list(sc.cook_minutes)
+        mins[d] += 15
+        out.append((f"Cook 15 more minutes on {name(d)}", {"cook_minutes": mins}, {"cook_minutes": mins}))
+    if sc.min_protein_g:
+        for cut in (10, 20):
+            v = max(0, sc.min_protein_g - cut)
+            out.append((f"Lower protein to {v:g} g a day", {"min_protein_g": v}, {"min_protein_g": v}))
+    if sc.min_kcal:
+        v = max(0, sc.min_kcal - 100)
+        out.append((f"Lower the calorie minimum to {v:g}", {"min_kcal": v}, {"min_kcal": v}))
+    if sc.max_kcal:
+        v = sc.max_kcal + 150
+        out.append((f"Raise the calorie cap to {v:g}", {"max_kcal": v}, {"max_kcal": v}))
+    out.append(("Allow one more wasted serving", {"max_wasted_servings": sc.max_wasted_servings + 1},
+                {"max_wasted_servings": sc.max_wasted_servings + 1}))
+    if sc.max_servings_per_recipe:
+        v = sc.max_servings_per_recipe + 1
+        out.append((f"Allow {v} servings of one dish", {"max_servings_per_recipe": v}, {"max_servings_per_recipe": v}))
+    for t in sc.exclude_tags:
+        out.append((f"Allow {t} dishes again", {"exclude_tags": [x for x in sc.exclude_tags if x != t]},
+                    {"exclude_tags": [x for x in sc.exclude_tags if x != t]}))
+    for pr in sc.exclude_proteins:
+        out.append((f"Allow {pr} again", {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]},
+                    {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]}))
+    return out
+
+
+def alternatives(sc: Scenario, want: int = 3, budget: float = 6.0) -> list:
+    """The first few single-rule changes that make the week solvable (food-safety limits are never relaxed)."""
+    found, seen, start = [], set(), time.perf_counter()
+    for label, changes, patch in _relaxations(sc):
+        if len(found) >= want or time.perf_counter() - start > budget:
+            break
+        kind = next(iter(patch))
+        if kind in seen and kind in ("shop_day", "cook_minutes", "min_protein_g"):
+            continue  # one suggestion of each kind is enough
+        try:
+            plan = plan_meals(replace(sc, **changes), RECIPES, SHELF, time_limit=1.0, node_limit=20_000)
+        except ValueError:
+            continue
+        if plan.status == "ok":
+            seen.add(kind)
+            found.append({"label": label, "patch": patch,
+                          "trips": len(set(plan.shopping.values())), "batches": len(set(plan.meals.values()))})
+    return found
