@@ -1,0 +1,27 @@
+{
+ "name": "14_hard_no_car",
+ "description": "Hard: one trip for 6 days, zero waste, calorie cap, strict variety.",
+ "days": 6,
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  60,
+  45,
+  45,
+  45,
+  45,
+  60
+ ],
+ "shop_days": [
+  0
+ ],
+ "max_trips": 1,
+ "max_leftover_days": 3,
+ "max_wasted_servings": 0,
+ "max_servings_per_recipe": 3,
+ "min_protein_g": 62,
+ "min_kcal": 950,
+ "max_kcal": 1200
+}

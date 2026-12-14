@@ -1,0 +1,28 @@
+{
+ "name": "03_busy_week_7day",
+ "description": "7 days, almost no cooking time on weekdays: must batch-cook on weekends.",
+ "days": 7,
+ "start_day": "Sun",
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  100,
+  15,
+  15,
+  15,
+  15,
+  60,
+  90
+ ],
+ "shop_days": [
+  0,
+  5
+ ],
+ "max_trips": 2,
+ "min_protein_g": 50,
+ "min_kcal": 900,
+ "max_wasted_servings": 2,
+ "max_servings_per_recipe": 4
+}

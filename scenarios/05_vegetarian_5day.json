@@ -1,0 +1,31 @@
+{
+ "name": "05_vegetarian_5day",
+ "description": "Vegetarian: all meat and seafood excluded.",
+ "days": 5,
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  45,
+  45,
+  45,
+  45,
+  45
+ ],
+ "shop_days": [
+  0,
+  2
+ ],
+ "max_trips": 1,
+ "exclude_proteins": [
+  "chicken",
+  "beef",
+  "pork",
+  "turkey",
+  "seafood"
+ ],
+ "min_protein_g": 35,
+ "min_kcal": 900,
+ "max_servings_per_recipe": 4
+}

@@ -1,0 +1,109 @@
+# Meal-Prep Planner (CSCI/ARTI 4550 final project)
+
+A two-stage planner that turns one person's constraints into a safe meal-prep plan,
+compared against a greedy baseline and against Claude writing the plan on its own.
+
+* **Stage 1, meal selection (CSP, Ch. 6).** Backtracking search over meal slots.
+* **Stage 2, shopping & action schedule (planning as CSP, Ch. 11).** Picks the fewest
+  grocery trips that keep every ingredient fresh, then lays out Shop / Cook / Eat actions by day.
+
+## Quick start
+
+```bash
+pip install pytest            # only needed for tests
+
+python -m mealprep plan scenarios/01_rita_week.json          # print a plan
+python -m mealprep plan scenarios/01_rita_week.json --planner greedy
+python -m mealprep evaluate                                  # all planners x all scenarios
+python -m mealprep benchmark --n 60 --time-limit 2           # heuristic ablation, random scenarios
+python -m pytest -q                                          # tests
+```
+
+Claude baseline (run by hand in the Claude app, no API needed):
+
+```bash
+python -m mealprep llm --export-only    # write one prompt per scenario to results/llm/prompts/
+# paste each prompt into a new Claude chat, then paste each JSON reply under its
+# "=== <scenario> ===" header in results/llm/all_answers.txt
+python -m mealprep evaluate             # now includes the Claude rows
+```
+
+Plain-language test (Section 5.3 of the report):
+
+```bash
+python -m mealprep nl --prompts         # write the "Claude alone" prompt for each request
+python -m mealprep nl                   # score Claude alone vs. Claude translation + CSP
+```
+
+## Project layout
+
+```
+mealprep_project/
+├── README.md        this file
+├── mealprep/        the code (one module per part of the system, listed below)
+│   └── data/        recipes.json and shelf_life.json
+├── scenarios/       the 14 hand-written test scenarios
+├── tests/           22 unit tests (python -m pytest -q)
+├── nl_tests/        plain-language test: request, correct answer, Claude's answers
+└── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/)
+```
+
+| file | what it does |
+|---|---|
+| `mealprep/models.py` | Data model: `Recipe`, `Scenario` (user constraints), `Plan`; JSON loaders |
+| `mealprep/csp.py` | Generic CSP class and backtracking search, MRV and forward checking switchable |
+| `mealprep/stage1_meals.py` | Stage 1 CSP: variables, domains, constraints C1–C6, value ordering |
+| `mealprep/stage2_shopping.py` | Stage 2 shopping CSP (min trips) and Shop/Cook/Eat action timeline |
+| `mealprep/planner.py` | Runs stage 1 then stage 2 |
+| `mealprep/validator.py` | Independent checker, the ground truth used to score every planner |
+| `mealprep/greedy.py` | Greedy baseline (no backtracking) |
+| `mealprep/llm_baseline.py` | Claude baseline: builds prompts, reads and parses Claude's answers |
+| `mealprep/nl_eval.py` | Plain-language test: Claude alone vs. Claude translating for the CSP |
+| `mealprep/report.py` | Readable output: timeline, shopping list, nutrition |
+| `mealprep/evaluate.py` | 14 hand-written scenarios → `results/results.csv`, `results/summary.md` |
+| `mealprep/benchmark.py` | Random scenarios → `results/benchmark.csv`, `results/benchmark.md` |
+| `mealprep/data/recipes.json` | 41 hand-curated recipes |
+| `mealprep/data/shelf_life.json` | Fridge limits by ingredient category |
+| `mealprep/__main__.py` | Command line: `plan`, `validate`, `evaluate`, `benchmark`, `llm`, `nl` |
+| `scenarios/*.json` | Test scenarios (01 = Rita's week, 07 = manual mode, 12 = impossible on purpose) |
+
+## Problem formulation
+
+**Variables:** meal slots `(day, meal)` (at most 7 × 3 = 21).
+**Domain:** batches `(recipe, cook_day)`, meaning "eat a serving of this recipe cooked on that day".
+Several slots that share a value eat from the same batch (leftovers).
+
+**Unary constraints** (applied when domains are built): meal type, exclusions, pinned meal,
+leftover safety (`cook_day ≤ eat_day ≤ cook_day + leftover limit`), hands-on time fits the
+cook day, and some shopping day keeps the ingredients fresh.
+
+**Constraints on partial assignments:**
+
+| | rule |
+|---|---|
+| C1 | cooking minutes of batches cooked on a day ≤ that day's budget |
+| C2 | servings eaten from a batch ≤ recipe max servings |
+| C3 | same recipe ≤ k times per day and ≤ m times per window |
+| C4 | daily protein/kcal minimums and kcal maximum (optimistic bound on unfinished days) |
+| C5 | wasted servings ≤ limit (lower bound while partial) |
+| C6 | minimum grocery trips ≤ limit (exact, greedy interval stabbing) |
+
+Preferences (protein, cuisine) are soft: they only change the order values are tried in.
+**Manual mode** = pinned meals, i.e. a partial assignment that the solver completes.
+
+## Design decisions and assumptions
+
+* **Default search = backtracking + forward checking, slots in day order.** In the 60-scenario
+  benchmark this never timed out and used the fewest nodes. Adding MRV made it *worse*: MRV
+  jumps between days, so when a day fails it backs up to unrelated choices and thrashes
+  (see Section 6.2 of the report). MRV is kept as an ablation (`csp_mrv_fc`, `csp_mrv`).
+* A batch is cooked once; its hands-on time does not depend on batch size. Batch size =
+  max(servings eaten, recipe min servings); the difference is wasted.
+* Food cooked on day c can be eaten at any meal on day c or later (within the leftover limit).
+* All of a batch's ingredients are bought on one trip. `pantry` items are assumed to be at home.
+* Shopping is only possible on the scenario's `shop_days` (models having no car).
+
+## Data sources
+
+* `recipes.json`: 41 hand-curated recipes; nutrition values are approximate estimates.
+* `shelf_life.json`: fridge limits from the conservative end of USDA FoodKeeper ranges.

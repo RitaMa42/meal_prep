@@ -1,0 +1,2165 @@
+{
+ "note": "Hand-curated dataset. Nutrition values are approximate per-serving estimates; ingredient quantities are per serving and scale with batch size.",
+ "recipes": [
+  {
+   "id": "r01",
+   "name": "Garlic shrimp fried rice",
+   "protein": "seafood",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 32,
+    "carbs_g": 62,
+    "fat_g": 14
+   },
+   "ingredients": [
+    {
+     "item": "shrimp (frozen)",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "eggs",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "frozen peas",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r02",
+   "name": "Teriyaki chicken bowl",
+   "protein": "chicken",
+   "cuisine": "japanese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 35,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 610,
+    "protein_g": 40,
+    "carbs_g": 70,
+    "fat_g": 16
+   },
+   "ingredients": [
+    {
+     "item": "chicken thigh",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "broccoli",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "teriyaki sauce",
+     "qty_per_serving": 30,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "name": "Sheet-pan chicken & vegetables",
+   "protein": "chicken",
+   "cuisine": "american",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "oven"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 45,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 480,
+    "protein_g": 42,
+    "carbs_g": 40,
+    "fat_g": 14
+   },
+   "ingredients": [
+    {
+     "item": "chicken breast",
+     "qty_per_serving": 160,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "sweet potato",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "bell pepper",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "olive oil",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r04",
+   "name": "Beef & broccoli with rice",
+   "protein": "beef",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 590,
+    "protein_g": 38,
+    "carbs_g": 66,
+    "fat_g": 17
+   },
+   "ingredients": [
+    {
+     "item": "flank steak",
+     "qty_per_serving": 130,
+     "unit": "g",
+     "category": "beef_raw"
+    },
+    {
+     "item": "broccoli",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "oyster sauce",
+     "qty_per_serving": 20,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r05",
+   "name": "Salmon with roasted zucchini & quinoa",
+   "protein": "seafood",
+   "cuisine": "american",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "oven"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 38,
+    "carbs_g": 38,
+    "fat_g": 26
+   },
+   "ingredients": [
+    {
+     "item": "salmon fillet",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "fish_raw"
+    },
+    {
+     "item": "zucchini",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "lemon",
+     "qty_per_serving": 0.5,
+     "unit": "pcs",
+     "category": "fruit"
+    },
+    {
+     "item": "quinoa",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "olive oil",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r06",
+   "name": "Mapo tofu with rice",
+   "protein": "tofu",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "spicy"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 28,
+    "carbs_g": 64,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "firm tofu",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "tofu"
+    },
+    {
+     "item": "ground pork",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "doubanjiang",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ]
+  },
+  {
+   "id": "r07",
+   "name": "Turkey taco bowl",
+   "protein": "turkey",
+   "cuisine": "mexican",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl"
+   ],
+   "min_servings": 2,
+   "max_servings": 5,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 590,
+    "protein_g": 40,
+    "carbs_g": 62,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "ground turkey",
+     "qty_per_serving": 130,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "black beans (canned)",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "salsa",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "lettuce",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "cheddar",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "cheese"
+    }
+   ]
+  },
+  {
+   "id": "r08",
+   "name": "Chickpea spinach curry",
+   "protein": "vegetarian",
+   "cuisine": "indian",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "curry"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 35,
+   "leftover_days": 4,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 17,
+    "carbs_g": 76,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "chickpeas (canned)",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "coconut milk",
+     "qty_per_serving": 80,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "spinach",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "curry paste",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r09",
+   "name": "Pork bulgogi rice bowl",
+   "protein": "pork",
+   "cuisine": "korean",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl",
+    "spicy"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 620,
+    "protein_g": 34,
+    "carbs_g": 68,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "pork shoulder",
+     "qty_per_serving": 130,
+     "unit": "g",
+     "category": "pork_raw"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "gochujang",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "cucumber",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "name": "Egg fried rice with vegetables",
+   "protein": "eggs",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "rice"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 15,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 480,
+    "protein_g": 18,
+    "carbs_g": 70,
+    "fat_g": 14
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "frozen mixed vegetables",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 10,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r11",
+   "name": "Greek chicken wrap",
+   "protein": "chicken",
+   "cuisine": "mediterranean",
+   "meal_types": [
+    "lunch"
+   ],
+   "tags": [
+    "wrap"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 40,
+    "carbs_g": 44,
+    "fat_g": 16
+   },
+   "ingredients": [
+    {
+     "item": "chicken breast",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "tortilla",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "bread"
+    },
+    {
+     "item": "cucumber",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "tomato",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "greek yogurt",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "dairy"
+    }
+   ]
+  },
+  {
+   "id": "r12",
+   "name": "Tuna pasta salad",
+   "protein": "seafood",
+   "cuisine": "italian",
+   "meal_types": [
+    "lunch"
+   ],
+   "tags": [
+    "cold"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 15,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 30,
+    "carbs_g": 62,
+    "fat_g": 15
+   },
+   "ingredients": [
+    {
+     "item": "canned tuna",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "pasta",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "celery",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "mayonnaise",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "canned corn",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r13",
+   "name": "Lentil vegetable soup",
+   "protein": "vegetarian",
+   "cuisine": "mediterranean",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "soup"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 40,
+   "leftover_days": 4,
+   "nutrition_per_serving": {
+    "kcal": 380,
+    "protein_g": 20,
+    "carbs_g": 58,
+    "fat_g": 6
+   },
+   "ingredients": [
+    {
+     "item": "dried lentils",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "carrot",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "celery",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "canned tomatoes",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r14",
+   "name": "Chicken noodle soup",
+   "protein": "chicken",
+   "cuisine": "american",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "soup"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 45,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 400,
+    "protein_g": 32,
+    "carbs_g": 36,
+    "fat_g": 12
+   },
+   "ingredients": [
+    {
+     "item": "chicken thigh",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "egg noodles",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "carrot",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "celery",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "chicken broth",
+     "qty_per_serving": 300,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r15",
+   "name": "Spaghetti bolognese",
+   "protein": "beef",
+   "cuisine": "italian",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "pasta"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 40,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 680,
+    "protein_g": 36,
+    "carbs_g": 78,
+    "fat_g": 24
+   },
+   "ingredients": [
+    {
+     "item": "ground beef",
+     "qty_per_serving": 110,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "spaghetti",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "marinara sauce",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "parmesan",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "cheese"
+    }
+   ]
+  },
+  {
+   "id": "r16",
+   "name": "Shrimp tacos",
+   "protein": "seafood",
+   "cuisine": "mexican",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 25,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 500,
+    "protein_g": 30,
+    "carbs_g": 50,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "shrimp (frozen)",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "tortilla",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "bread"
+    },
+    {
+     "item": "cabbage",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "lime",
+     "qty_per_serving": 0.5,
+     "unit": "pcs",
+     "category": "fruit"
+    },
+    {
+     "item": "sour cream",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "dairy"
+    }
+   ]
+  },
+  {
+   "id": "r17",
+   "name": "Overnight oats with berries",
+   "protein": "vegetarian",
+   "cuisine": "american",
+   "meal_types": [
+    "breakfast"
+   ],
+   "tags": [
+    "cold"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 5,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 400,
+    "protein_g": 22,
+    "carbs_g": 56,
+    "fat_g": 10
+   },
+   "ingredients": [
+    {
+     "item": "rolled oats",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "milk",
+     "qty_per_serving": 150,
+     "unit": "ml",
+     "category": "dairy"
+    },
+    {
+     "item": "greek yogurt",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "dairy"
+    },
+    {
+     "item": "berries",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "fruit"
+    },
+    {
+     "item": "chia seeds",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r18",
+   "name": "Veggie omelette",
+   "protein": "eggs",
+   "cuisine": "american",
+   "meal_types": [
+    "breakfast",
+    "lunch"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 1,
+   "active_minutes": 15,
+   "leftover_days": 0,
+   "nutrition_per_serving": {
+    "kcal": 350,
+    "protein_g": 24,
+    "carbs_g": 6,
+    "fat_g": 25
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 3,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "spinach",
+     "qty_per_serving": 30,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "bell pepper",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "cheddar",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "cheese"
+    }
+   ]
+  },
+  {
+   "id": "r19",
+   "name": "Greek yogurt parfait",
+   "protein": "vegetarian",
+   "cuisine": "american",
+   "meal_types": [
+    "breakfast"
+   ],
+   "tags": [
+    "cold"
+   ],
+   "min_servings": 1,
+   "max_servings": 1,
+   "active_minutes": 5,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 380,
+    "protein_g": 24,
+    "carbs_g": 50,
+    "fat_g": 9
+   },
+   "ingredients": [
+    {
+     "item": "greek yogurt",
+     "qty_per_serving": 200,
+     "unit": "g",
+     "category": "dairy"
+    },
+    {
+     "item": "granola",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "berries",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "fruit"
+    }
+   ]
+  },
+  {
+   "id": "r20",
+   "name": "Baked cod with rice & green beans",
+   "protein": "seafood",
+   "cuisine": "american",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "oven"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 470,
+    "protein_g": 36,
+    "carbs_g": 58,
+    "fat_g": 10
+   },
+   "ingredients": [
+    {
+     "item": "cod fillet",
+     "qty_per_serving": 160,
+     "unit": "g",
+     "category": "fish_raw"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "green beans",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "butter",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "dairy"
+    }
+   ]
+  },
+  {
+   "id": "r21",
+   "name": "Chicken stir-fry noodles",
+   "protein": "chicken",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "noodles"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 590,
+    "protein_g": 40,
+    "carbs_g": 68,
+    "fat_g": 14
+   },
+   "ingredients": [
+    {
+     "item": "chicken breast",
+     "qty_per_serving": 130,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "noodles",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "bell pepper",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "cabbage",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "stir-fry sauce",
+     "qty_per_serving": 25,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r22",
+   "name": "Black bean quesadillas",
+   "protein": "vegetarian",
+   "cuisine": "mexican",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 20,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 610,
+    "protein_g": 26,
+    "carbs_g": 70,
+    "fat_g": 24
+   },
+   "ingredients": [
+    {
+     "item": "tortilla",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "bread"
+    },
+    {
+     "item": "black beans (canned)",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "cheddar",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "cheese"
+    },
+    {
+     "item": "canned corn",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "salsa",
+     "qty_per_serving": 30,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r23",
+   "name": "Tofu veggie bowl with peanut sauce",
+   "protein": "tofu",
+   "cuisine": "thai",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 30,
+   "leftover_days": 4,
+   "nutrition_per_serving": {
+    "kcal": 600,
+    "protein_g": 30,
+    "carbs_g": 64,
+    "fat_g": 24
+   },
+   "ingredients": [
+    {
+     "item": "firm tofu",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "tofu"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "carrot",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "edamame (frozen)",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "peanut butter",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r24",
+   "name": "Pork dumplings with bok choy",
+   "protein": "pork",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 15,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 22,
+    "carbs_g": 60,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "frozen pork dumplings",
+     "qty_per_serving": 250,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "bok choy",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r25",
+   "name": "Beef & bean chili",
+   "protein": "beef",
+   "cuisine": "american",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "stew"
+   ],
+   "min_servings": 3,
+   "max_servings": 8,
+   "active_minutes": 50,
+   "leftover_days": 4,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 36,
+    "carbs_g": 40,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "ground beef",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "kidney beans (canned)",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "canned tomatoes",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "bell pepper",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r26",
+   "name": "Lemon herb chicken & quinoa bowl",
+   "protein": "chicken",
+   "cuisine": "mediterranean",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl"
+   ],
+   "min_servings": 2,
+   "max_servings": 5,
+   "active_minutes": 35,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 540,
+    "protein_g": 44,
+    "carbs_g": 42,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "chicken breast",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "quinoa",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "cherry tomatoes",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "cucumber",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "feta",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "cheese"
+    },
+    {
+     "item": "lemon",
+     "qty_per_serving": 0.5,
+     "unit": "pcs",
+     "category": "fruit"
+    }
+   ]
+  },
+  {
+   "id": "r27",
+   "name": "Korean beef rice bowl",
+   "protein": "beef",
+   "cuisine": "korean",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 650,
+    "protein_g": 36,
+    "carbs_g": 64,
+    "fat_g": 26
+   },
+   "ingredients": [
+    {
+     "item": "ground beef",
+     "qty_per_serving": 110,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "spinach",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "eggs",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "soy sauce",
+     "qty_per_serving": 15,
+     "unit": "ml",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r28",
+   "name": "Pesto pasta with chicken",
+   "protein": "chicken",
+   "cuisine": "italian",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "pasta"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 680,
+    "protein_g": 42,
+    "carbs_g": 72,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "chicken breast",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "pasta",
+     "qty_per_serving": 90,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "pesto (jar)",
+     "qty_per_serving": 25,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "cherry tomatoes",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r29",
+   "name": "Shrimp & broccoli garlic noodles",
+   "protein": "seafood",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "noodles"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 20,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 32,
+    "carbs_g": 64,
+    "fat_g": 12
+   },
+   "ingredients": [
+    {
+     "item": "shrimp (frozen)",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "noodles",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "broccoli",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "garlic",
+     "qty_per_serving": 8,
+     "unit": "g",
+     "category": "vegetables"
+    }
+   ]
+  },
+  {
+   "id": "r30",
+   "name": "Chicken Caesar salad",
+   "protein": "chicken",
+   "cuisine": "american",
+   "meal_types": [
+    "lunch"
+   ],
+   "tags": [
+    "cold",
+    "salad"
+   ],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 20,
+   "leftover_days": 1,
+   "nutrition_per_serving": {
+    "kcal": 480,
+    "protein_g": 42,
+    "carbs_g": 18,
+    "fat_g": 26
+   },
+   "ingredients": [
+    {
+     "item": "chicken breast",
+     "qty_per_serving": 130,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "romaine",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "parmesan",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "cheese"
+    },
+    {
+     "item": "croutons",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "caesar dressing",
+     "qty_per_serving": 25,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r31",
+   "name": "Tomato & egg stir-fry with rice",
+   "protein": "eggs",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 15,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 540,
+    "protein_g": 22,
+    "carbs_g": 68,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 3,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "tomato",
+     "qty_per_serving": 150,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ]
+  },
+  {
+   "id": "r32",
+   "name": "Miso salmon rice bowl",
+   "protein": "seafood",
+   "cuisine": "japanese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 25,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 640,
+    "protein_g": 40,
+    "carbs_g": 64,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "salmon fillet",
+     "qty_per_serving": 140,
+     "unit": "g",
+     "category": "fish_raw"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "edamame (frozen)",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "cucumber",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "miso paste",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r33",
+   "name": "Turkey meatballs with marinara",
+   "protein": "turkey",
+   "cuisine": "italian",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "oven",
+    "pasta"
+   ],
+   "min_servings": 2,
+   "max_servings": 6,
+   "active_minutes": 40,
+   "leftover_days": 4,
+   "nutrition_per_serving": {
+    "kcal": 600,
+    "protein_g": 40,
+    "carbs_g": 64,
+    "fat_g": 18
+   },
+   "ingredients": [
+    {
+     "item": "ground turkey",
+     "qty_per_serving": 130,
+     "unit": "g",
+     "category": "ground_meat_raw"
+    },
+    {
+     "item": "breadcrumbs",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "marinara sauce",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "spaghetti",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "eggs",
+     "qty_per_serving": 0.25,
+     "unit": "pcs",
+     "category": "eggs"
+    }
+   ]
+  },
+  {
+   "id": "r34",
+   "name": "Coconut curry shrimp",
+   "protein": "seafood",
+   "cuisine": "thai",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "curry",
+    "spicy"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 610,
+    "protein_g": 30,
+    "carbs_g": 60,
+    "fat_g": 26
+   },
+   "ingredients": [
+    {
+     "item": "shrimp (frozen)",
+     "qty_per_serving": 130,
+     "unit": "g",
+     "category": "frozen"
+    },
+    {
+     "item": "coconut milk",
+     "qty_per_serving": 80,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "bell pepper",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "curry paste",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r35",
+   "name": "Tomato egg drop soup",
+   "protein": "eggs",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "soup"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 15,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 220,
+    "protein_g": 14,
+    "carbs_g": 12,
+    "fat_g": 12
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "tomato",
+     "qty_per_serving": 120,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "chicken broth",
+     "qty_per_serving": 300,
+     "unit": "ml",
+     "category": "pantry"
+    },
+    {
+     "item": "scallion",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "herbs"
+    }
+   ]
+  },
+  {
+   "id": "r36",
+   "name": "Hummus veggie wrap",
+   "protein": "vegetarian",
+   "cuisine": "mediterranean",
+   "meal_types": [
+    "lunch"
+   ],
+   "tags": [
+    "cold",
+    "wrap"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 10,
+   "leftover_days": 2,
+   "nutrition_per_serving": {
+    "kcal": 430,
+    "protein_g": 15,
+    "carbs_g": 48,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "tortilla",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "bread"
+    },
+    {
+     "item": "hummus",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "refrigerated"
+    },
+    {
+     "item": "cucumber",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "spinach",
+     "qty_per_serving": 30,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "feta",
+     "qty_per_serving": 20,
+     "unit": "g",
+     "category": "cheese"
+    }
+   ]
+  },
+  {
+   "id": "r37",
+   "name": "Bibimbap-style veggie bowl",
+   "protein": "eggs",
+   "cuisine": "korean",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl",
+    "spicy"
+   ],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 520,
+    "protein_g": 18,
+    "carbs_g": 78,
+    "fat_g": 14
+   },
+   "ingredients": [
+    {
+     "item": "rice",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "eggs",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "spinach",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "leafy_greens"
+    },
+    {
+     "item": "carrot",
+     "qty_per_serving": 50,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "zucchini",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "gochujang",
+     "qty_per_serving": 15,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r38",
+   "name": "Pork chops with mashed potatoes",
+   "protein": "pork",
+   "cuisine": "american",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 3,
+   "active_minutes": 40,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 640,
+    "protein_g": 42,
+    "carbs_g": 46,
+    "fat_g": 30
+   },
+   "ingredients": [
+    {
+     "item": "pork chop",
+     "qty_per_serving": 170,
+     "unit": "g",
+     "category": "pork_raw"
+    },
+    {
+     "item": "potato",
+     "qty_per_serving": 200,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "green beans",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "butter",
+     "qty_per_serving": 10,
+     "unit": "g",
+     "category": "dairy"
+    }
+   ]
+  },
+  {
+   "id": "r39",
+   "name": "Chicken fajita bowl",
+   "protein": "chicken",
+   "cuisine": "mexican",
+   "meal_types": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "bowl"
+   ],
+   "min_servings": 2,
+   "max_servings": 5,
+   "active_minutes": 30,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 42,
+    "carbs_g": 64,
+    "fat_g": 12
+   },
+   "ingredients": [
+    {
+     "item": "chicken breast",
+     "qty_per_serving": 140,
+     "unit": "g",
+     "category": "poultry_raw"
+    },
+    {
+     "item": "bell pepper",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "onion",
+     "qty_per_serving": 40,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "rice",
+     "qty_per_serving": 70,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "salsa",
+     "qty_per_serving": 30,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r40",
+   "name": "Cold sesame noodles with tofu",
+   "protein": "tofu",
+   "cuisine": "chinese",
+   "meal_types": [
+    "lunch"
+   ],
+   "tags": [
+    "cold",
+    "noodles"
+   ],
+   "min_servings": 1,
+   "max_servings": 4,
+   "active_minutes": 20,
+   "leftover_days": 3,
+   "nutrition_per_serving": {
+    "kcal": 560,
+    "protein_g": 24,
+    "carbs_g": 66,
+    "fat_g": 22
+   },
+   "ingredients": [
+    {
+     "item": "noodles",
+     "qty_per_serving": 80,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "firm tofu",
+     "qty_per_serving": 100,
+     "unit": "g",
+     "category": "tofu"
+    },
+    {
+     "item": "cucumber",
+     "qty_per_serving": 60,
+     "unit": "g",
+     "category": "vegetables"
+    },
+    {
+     "item": "sesame sauce",
+     "qty_per_serving": 30,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r41",
+   "name": "Peanut butter banana toast",
+   "protein": "vegetarian",
+   "cuisine": "american",
+   "meal_types": [
+    "breakfast"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 1,
+   "active_minutes": 5,
+   "leftover_days": 0,
+   "nutrition_per_serving": {
+    "kcal": 450,
+    "protein_g": 15,
+    "carbs_g": 58,
+    "fat_g": 19
+   },
+   "ingredients": [
+    {
+     "item": "bread",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "bread"
+    },
+    {
+     "item": "peanut butter",
+     "qty_per_serving": 30,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "banana",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "fruit"
+    }
+   ]
+  }
+ ]
+}

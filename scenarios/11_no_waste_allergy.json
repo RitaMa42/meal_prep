@@ -1,0 +1,31 @@
+{
+ "name": "11_no_waste_allergy",
+ "description": "Zero waste allowed, peanut and shrimp allergy, strict 2-day leftovers.",
+ "days": 4,
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  45,
+  45,
+  45,
+  45
+ ],
+ "shop_days": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "max_trips": 2,
+ "max_leftover_days": 2,
+ "max_wasted_servings": 0,
+ "exclude_ingredients": [
+  "peanut",
+  "shrimp"
+ ],
+ "min_protein_g": 55,
+ "min_kcal": 950,
+ "max_servings_per_recipe": 3
+}

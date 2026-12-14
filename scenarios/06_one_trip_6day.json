@@ -1,0 +1,24 @@
+{
+ "name": "06_one_trip_6day",
+ "description": "Only one grocery trip for 6 days: late meals need frozen/pantry/long-lasting items.",
+ "days": 6,
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  60,
+  60,
+  60,
+  60,
+  60,
+  60
+ ],
+ "shop_days": [
+  0
+ ],
+ "max_trips": 1,
+ "min_protein_g": 50,
+ "min_kcal": 900,
+ "max_servings_per_recipe": 4
+}

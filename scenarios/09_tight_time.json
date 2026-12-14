@@ -1,0 +1,25 @@
+{
+ "name": "09_tight_time",
+ "description": "Only 20 minutes of cooking per day (30 on Monday, when nothing is cooked yet).",
+ "days": 5,
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  30,
+  20,
+  20,
+  20,
+  20
+ ],
+ "shop_days": [
+  0,
+  2,
+  4
+ ],
+ "max_trips": 2,
+ "min_protein_g": 45,
+ "min_kcal": 900,
+ "max_servings_per_recipe": 4
+}

@@ -1,0 +1,87 @@
+scenario,planner,run,status,feasible,violations,by_kind,wasted_servings,trips,batches,seconds,nodes
+01_rita_week,csp,1,ok,True,0,{},0,2,4,0.0029,10
+01_rita_week,csp_mrv_fc,1,ok,True,0,{},0,2,4,0.0033,10
+01_rita_week,csp_mrv,1,ok,True,0,{},0,2,4,0.0012,22
+01_rita_week,csp_bt,1,ok,True,0,{},0,2,4,0.0029,22
+01_rita_week,greedy,1,ok,False,1,"{""too_many_trips"": 1}",0,3,4,0.001,10
+02_weekend_2day,csp,1,ok,True,0,{},0,1,2,0.0005,4
+02_weekend_2day,csp_mrv_fc,1,ok,True,0,{},0,1,2,0.0005,4
+02_weekend_2day,csp_mrv,1,ok,True,0,{},0,1,2,0.0004,6
+02_weekend_2day,csp_bt,1,ok,True,0,{},0,1,2,0.0004,7
+02_weekend_2day,greedy,1,ok,True,0,{},0,1,2,0.0003,4
+03_busy_week_7day,csp,1,ok,True,0,{},0,2,5,0.003,14
+03_busy_week_7day,csp_mrv_fc,1,ok,True,0,{},1,1,6,0.0038,14
+03_busy_week_7day,csp_mrv,1,ok,True,0,{},1,1,6,0.0014,30
+03_busy_week_7day,csp_bt,1,ok,True,0,{},0,2,5,0.0014,21
+03_busy_week_7day,greedy,1,ok,True,0,{},0,2,5,0.0013,14
+04_three_meals_7day,csp,1,ok,True,0,{},0,2,9,0.0076,21
+04_three_meals_7day,csp_mrv_fc,1,ok,True,0,{},0,2,8,0.0084,26
+04_three_meals_7day,csp_mrv,1,ok,True,0,{},0,2,8,0.0042,371
+04_three_meals_7day,csp_bt,1,ok,True,0,{},0,2,9,0.0023,53
+04_three_meals_7day,greedy,1,ok,True,0,{},0,2,9,0.0016,21
+05_vegetarian_5day,csp,1,ok,True,0,{},0,1,4,0.0011,11
+05_vegetarian_5day,csp_mrv_fc,1,ok,True,0,{},0,1,4,0.0011,11
+05_vegetarian_5day,csp_mrv,1,ok,True,0,{},1,1,4,0.0006,39
+05_vegetarian_5day,csp_bt,1,ok,True,0,{},0,1,4,0.0006,39
+05_vegetarian_5day,greedy,1,ok,False,3,"{""same_recipe_day"": 1, ""nutrition"": 1, ""too_many_trips"": 1}",1,2,4,0.0004,10
+06_one_trip_6day,csp,1,ok,True,0,{},0,1,4,0.0039,12
+06_one_trip_6day,csp_mrv_fc,1,ok,True,0,{},1,1,6,0.0038,12
+06_one_trip_6day,csp_mrv,1,ok,True,0,{},1,1,7,0.0017,29
+06_one_trip_6day,csp_bt,1,ok,True,0,{},0,1,4,0.0013,27
+06_one_trip_6day,greedy,1,ok,True,0,{},0,1,4,0.0012,12
+07_manual_pins,csp,1,ok,True,0,{},0,2,4,0.002,10
+07_manual_pins,csp_mrv_fc,1,ok,True,0,{},0,2,4,0.0024,10
+07_manual_pins,csp_mrv,1,ok,True,0,{},0,2,4,0.0008,12
+07_manual_pins,csp_bt,1,ok,True,0,{},0,2,4,0.0008,10
+07_manual_pins,greedy,1,ok,False,1,"{""too_many_trips"": 1}",0,3,4,0.0008,10
+08_seafood_craving,csp,1,ok,True,0,{},0,1,4,0.0016,10
+08_seafood_craving,csp_mrv_fc,1,ok,True,0,{},0,1,4,0.002,8
+08_seafood_craving,csp_mrv,1,ok,True,0,{},0,1,4,0.0008,20
+08_seafood_craving,csp_bt,1,ok,True,0,{},0,1,4,0.001,80
+08_seafood_craving,greedy,1,ok,False,1,"{""same_recipe_day"": 1}",0,2,3,0.0008,8
+09_tight_time,csp,1,ok,True,0,{},0,1,4,0.0012,16
+09_tight_time,csp_mrv_fc,1,ok,True,0,{},0,2,5,0.0016,18
+09_tight_time,csp_mrv,1,ok,True,0,{},0,2,5,0.0063,1089
+09_tight_time,csp_bt,1,ok,True,0,{},0,1,4,0.001,159
+09_tight_time,greedy,1,ok,False,2,"{""same_recipe_day"": 1, ""too_many_trips"": 1}",0,3,4,0.0006,10
+10_high_protein,csp,1,ok,True,0,{},0,2,4,0.0019,11
+10_high_protein,csp_mrv_fc,1,ok,True,0,{},0,2,4,0.0023,12
+10_high_protein,csp_mrv,1,ok,True,0,{},0,2,4,0.0013,26
+10_high_protein,csp_bt,1,ok,True,0,{},0,2,4,0.0015,24
+10_high_protein,greedy,1,ok,False,1,"{""too_many_trips"": 1}",0,3,4,0.0016,10
+11_no_waste_allergy,csp,1,ok,True,0,{},0,2,4,0.0018,8
+11_no_waste_allergy,csp_mrv_fc,1,ok,True,0,{},0,1,4,0.0019,28
+11_no_waste_allergy,csp_mrv,1,ok,True,0,{},0,1,4,0.0344,5599
+11_no_waste_allergy,csp_bt,1,ok,True,0,{},0,2,4,0.0009,13
+11_no_waste_allergy,greedy,1,ok,False,1,"{""too_many_trips"": 1}",0,3,4,0.0013,8
+12_infeasible,csp,1,no_solution,False,,{},,,,0.0002,0
+12_infeasible,csp_mrv_fc,1,no_solution,False,,{},,,,0.0002,0
+12_infeasible,csp_mrv,1,no_solution,False,,{},,,,0.0002,0
+12_infeasible,csp_bt,1,no_solution,False,,{},,,,0.0002,0
+12_infeasible,greedy,1,ok,False,3,"{""cook_time"": 3}",0,1,4,0.0003,6
+13_hard_full_week,csp,1,ok,True,0,{},0,3,11,0.0066,22
+13_hard_full_week,csp_mrv_fc,1,ok,True,0,{},0,3,11,0.0071,21
+13_hard_full_week,csp_mrv,1,ok,True,0,{},0,2,12,0.0027,102
+13_hard_full_week,csp_bt,1,ok,True,0,{},0,3,11,0.0024,52
+13_hard_full_week,greedy,1,ok,False,2,"{""too_many_trips"": 1, ""too_much_waste"": 1}",1,4,11,0.0016,21
+14_hard_no_car,csp,1,ok,True,0,{},0,1,4,0.0034,12
+14_hard_no_car,csp_mrv_fc,1,ok,True,0,{},0,1,6,0.0043,16
+14_hard_no_car,csp_mrv,1,ok,True,0,{},0,1,7,0.0706,8103
+14_hard_no_car,csp_bt,1,ok,True,0,{},0,1,4,0.0014,38
+14_hard_no_car,greedy,1,ok,True,0,{},0,1,4,0.0015,12
+01_rita_week,claude,1,ok,True,0,{},0,2,4,0,
+02_weekend_2day,claude,1,ok,True,0,{},0,1,2,0,
+03_busy_week_7day,claude,1,ok,True,0,{},0,2,6,0,
+04_three_meals_7day,claude,1,ok,True,0,{},0,2,8,0,
+05_vegetarian_5day,claude,1,ok,True,0,{},0,1,4,0,
+06_one_trip_6day,claude,1,ok,True,0,{},0,1,4,0,
+07_manual_pins,claude,1,ok,True,0,{},0,2,4,0,
+08_seafood_craving,claude,1,ok,True,0,{},0,1,4,0,
+09_tight_time,claude,1,ok,True,0,{},0,1,5,0,
+10_high_protein,claude,1,ok,True,0,{},0,2,4,0,
+11_no_waste_allergy,claude,1,ok,True,0,{},0,2,4,0,
+12_infeasible,claude,1,no_solution,False,,{},,,,0,
+13_hard_full_week,claude,1,ok,True,0,{},0,2,11,0,
+14_hard_no_car,claude,1,ok,True,0,{},0,1,4,0,
+13_hard_full_week,claude,2,ok,True,0,{},0,3,16,0,
+14_hard_no_car,claude,2,ok,True,0,{},0,1,8,0,

@@ -1,0 +1,25 @@
+{
+ "name": "10_high_protein",
+ "description": "Gym week: high daily protein target.",
+ "days": 5,
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  60,
+  60,
+  60,
+  60,
+  60
+ ],
+ "shop_days": [
+  0,
+  2,
+  4
+ ],
+ "max_trips": 2,
+ "min_protein_g": 82,
+ "min_kcal": 1000,
+ "max_servings_per_recipe": 4
+}

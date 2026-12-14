@@ -1,0 +1,30 @@
+{
+ "name": "04_three_meals_7day",
+ "description": "21 slots (breakfast, lunch, dinner) for a full week.",
+ "days": 7,
+ "meals": [
+  "breakfast",
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  60,
+  30,
+  30,
+  30,
+  30,
+  60,
+  90
+ ],
+ "shop_days": [
+  0,
+  3,
+  6
+ ],
+ "max_trips": 2,
+ "min_protein_g": 85,
+ "min_kcal": 1400,
+ "max_kcal": 2400,
+ "max_wasted_servings": 2,
+ "max_servings_per_recipe": 4
+}

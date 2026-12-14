@@ -1,0 +1,32 @@
+{
+ "name": "13_hard_full_week",
+ "description": "Hard: 21 slots, high protein with a calorie cap, zero waste, 2-day leftovers.",
+ "days": 7,
+ "meals": [
+  "breakfast",
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  60,
+  40,
+  40,
+  40,
+  40,
+  60,
+  60
+ ],
+ "shop_days": [
+  0,
+  2,
+  4,
+  6
+ ],
+ "max_trips": 3,
+ "max_leftover_days": 2,
+ "max_wasted_servings": 0,
+ "max_servings_per_recipe": 3,
+ "min_protein_g": 95,
+ "min_kcal": 1400,
+ "max_kcal": 1750
+}

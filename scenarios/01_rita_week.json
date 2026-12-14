@@ -1,0 +1,33 @@
+{
+ "name": "01_rita_week",
+ "description": "Rita's real school week (EDIT to match your schedule): rushed Tue/Thu, no car so few trips, no soup, prefers seafood.",
+ "days": 5,
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  60,
+  30,
+  60,
+  30,
+  90
+ ],
+ "shop_days": [
+  0,
+  2,
+  4
+ ],
+ "max_trips": 2,
+ "min_protein_g": 70,
+ "min_kcal": 1000,
+ "max_kcal": 1600,
+ "exclude_tags": [
+  "soup"
+ ],
+ "prefer_proteins": [
+  "seafood"
+ ],
+ "max_wasted_servings": 1,
+ "max_servings_per_recipe": 4
+}

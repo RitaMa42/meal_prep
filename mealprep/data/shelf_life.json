@@ -1,0 +1,22 @@
+{
+  "note": "Refrigerator storage limits (days) for raw ingredients, by category, used for the freshness constraint: an ingredient must be bought no more than this many days before it is cooked. Values follow the conservative end of USDA FoodKeeper ranges; 'pantry' items are assumed to be shelf-stable staples already at home (null = no limit, no shopping trip needed). VERIFY against FoodKeeper before citing in the report.",
+  "categories": {
+    "poultry_raw": 2,
+    "ground_meat_raw": 2,
+    "fish_raw": 2,
+    "beef_raw": 3,
+    "pork_raw": 3,
+    "tofu": 5,
+    "leafy_greens": 4,
+    "herbs": 5,
+    "fruit": 5,
+    "bread": 5,
+    "vegetables": 7,
+    "dairy": 7,
+    "refrigerated": 7,
+    "cheese": 21,
+    "eggs": 21,
+    "frozen": 90,
+    "pantry": null
+  }
+}

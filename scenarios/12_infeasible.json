@@ -1,0 +1,18 @@
+{
+ "name": "12_infeasible",
+ "description": "Impossible on purpose: 10 cooking minutes per day, no dinner recipe fits.",
+ "days": 3,
+ "meals": [
+  "lunch",
+  "dinner"
+ ],
+ "cook_minutes": [
+  10,
+  10,
+  10
+ ],
+ "shop_days": [
+  0
+ ],
+ "max_trips": 1
+}

@@ -1,0 +1,72 @@
+"""Stage 2: pick shopping days with the fewest trips, then list Shop/Cook/Eat actions.
+
+Variables: batches. Values: shopping days that keep the ingredients fresh.
+Constraint: at most k distinct shopping days, tried for k = lower bound .. max_trips.
+"""
+from __future__ import annotations
+
+from .csp import CSP, backtracking_search
+from .models import MEAL_ORDER, Plan, Scenario
+from .stage1_meals import min_trips
+
+
+class ShoppingCSP(CSP):
+    def __init__(self, windows: dict, max_trips: int):
+        self.k = max_trips
+        super().__init__(sorted(windows, key=lambda b: (b[1], b[0])), windows)
+
+    def consistent(self, assignment):
+        return len(set(assignment.values())) <= self.k
+
+    def value_checker(self, assignment):
+        used = set(assignment.values())
+        return lambda var, day: day in used or len(used) < self.k
+
+    def order_values(self, var, values, assignment):
+        used = set(assignment.values())
+        # reuse an existing trip first, then the latest (freshest) day
+        return sorted(values, key=lambda t: (t not in used, -t))
+
+
+def schedule_shopping(batches, scenario: Scenario, recipes: dict, shelf: dict,
+                      mrv=True, forward_checking=True):
+    """Return (batch -> shop_day, stats)."""
+    windows = {}
+    for b in batches:
+        w = scenario.shop_window(recipes[b[0]], b[1], shelf)
+        if w is None:
+            continue  # pantry-only batch
+        if not w:
+            return None, {"reason": f"no fresh shopping day for {b}"}
+        windows[b] = w
+    if not windows:
+        return {}, {"trips": 0, "nodes": 0}
+    lower = min_trips(list(windows.values()))
+    total_nodes = 0
+    for k in range(lower, scenario.max_trips + 1):
+        sol, stats = backtracking_search(ShoppingCSP(windows, k), mrv=mrv, forward_checking=forward_checking)
+        total_nodes += stats.nodes
+        if sol is not None:
+            return sol, {"trips": len(set(sol.values())), "nodes": total_nodes}
+    return None, {"reason": "trip limit too low", "nodes": total_nodes}
+
+
+def action_timeline(plan: Plan, scenario: Scenario, recipes: dict) -> dict:
+    """day -> ordered list of action strings."""
+    batches = plan.batches()
+    timeline = {d: [] for d in range(scenario.days)}
+    trips: dict = {}
+    for b, t in plan.shopping.items():
+        trips.setdefault(t, []).append(b)
+    for t, bs in sorted(trips.items()):
+        names = ", ".join(recipes[r].name for r, _ in sorted(bs, key=lambda b: (b[1], b[0])))
+        timeline[t].append(f"SHOP    for: {names}")
+    for (rid, c), slots in sorted(batches.items(), key=lambda kv: kv[0][1]):
+        r = recipes[rid]
+        n = max(len(slots), r.min_servings)
+        timeline[c].append(f"COOK    {r.name} x{n} serving{'s' if n > 1 else ''} ({r.active_minutes} min)")
+    for slot, (rid, c) in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
+        age = slot[0] - c
+        tag = "fresh" if age == 0 else f"leftover, day {age}"
+        timeline[slot[0]].append(f"EAT     {slot[1]:<9} {recipes[rid].name} ({tag})")
+    return timeline
