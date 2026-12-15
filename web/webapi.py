@@ -12,10 +12,12 @@ from mealprep.stage1_meals import MealSelectionCSP
 from mealprep.validator import plan_metrics, validate
 
 import lang
+import myrecipes
 from diagnose import _fits_time, allowed, explain
 from lang import t
 
 RECIPES = load_recipes()
+SITE_RECIPES = dict(RECIPES)  # the built-in book; RECIPES is the pool for the current request
 SHELF = load_shelf_life()
 FIELDS = set(Scenario.__dataclass_fields__)
 
@@ -65,8 +67,35 @@ def _from_fridge(item: str, origin: dict) -> str:
     return t("{c} (as {i})", "{c}（当{i}用）", c=lang.item(origin[item]), i=lang.item(item))
 
 
+def use_pool(raw: dict) -> None:
+    """Which recipes this request plans with: the site's ("site"), your own ("mine") or both (default).
+    RECIPES is changed in place so every helper that reads it sees the same pool."""
+    pool = raw.get("pool") or "both"
+    RECIPES.clear()
+    if pool != "mine":
+        RECIPES.update(SITE_RECIPES)
+    if pool != "site":
+        for d in raw.get("mine") or []:
+            try:
+                r = myrecipes.to_recipe(d)
+            except (KeyError, TypeError, ValueError):
+                continue  # a half-finished recipe is skipped, never breaks the plan
+            if r.ingredients:
+                RECIPES[r.id] = r
+
+
+def reset_pool() -> None:
+    RECIPES.clear()
+    RECIPES.update(SITE_RECIPES)
+
+
 def _scenario(raw: dict) -> Scenario:
     kw = {k: v for k, v in raw.items() if k in FIELDS}
+    # dish picks and swaps outside the chosen pool are dropped rather than failing the plan
+    if kw.get("must_include"):
+        kw["must_include"] = [r for r in kw["must_include"] if r in RECIPES]
+    if kw.get("pinned"):
+        kw["pinned"] = [p for p in kw["pinned"] if p.get("recipe_id") in RECIPES]
     # no store days ticked but trips allowed: any day can be a store day, the planner picks up to max_trips
     if "shop_days" in kw and not kw["shop_days"] and kw.get("max_trips", 0) > 0:
         kw["shop_days"] = list(range(kw.get("days", 7)))
@@ -224,6 +253,18 @@ def _variety_note(plan, sc: Scenario):
 def make_plan(scenario_json: str) -> str:
     raw = json.loads(scenario_json)
     lang.set(raw.get("lang"))
+    use_pool(raw)
+    try:
+        return _make_plan(raw)
+    finally:
+        reset_pool()
+
+
+def _make_plan(raw: dict) -> str:
+    if not RECIPES:
+        return json.dumps({"status": "error", "reason": [t(
+            "You have no recipes of your own yet. Add some in My recipes, or plan with the site's recipes too.",
+            "你还没有自己的菜谱。去“我的菜谱”加几道，或者也用网站的菜谱来排。")]})
     sc = _scenario(raw)
     try:
         plan = plan_meals(sc, RECIPES, SHELF, time_limit=8.0, node_limit=200_000)
@@ -501,6 +542,14 @@ def slot_options(request_json: str) -> str:
     req = json.loads(request_json)
     raw = req["scenario"]
     lang.set(raw.get("lang"))
+    use_pool(raw)
+    try:
+        return _slot_options(req, raw)
+    finally:
+        reset_pool()
+
+
+def _slot_options(req: dict, raw: dict) -> str:
     sc = _scenario(raw)
     slot = (int(req["day"]), req["meal"])
     current = {(int(c["day"]), c["meal"]): c["id"] for c in req.get("current", [])}
@@ -530,3 +579,17 @@ def slot_options(request_json: str) -> str:
     out.sort(key=lambda o: (not o["keeps"], o["name"].lower()))
     return json.dumps({"day": slot[0], "meal": slot[1], "options": out, "unchecked": skipped,
                        "keep_pins": keep})
+
+
+def my_recipe(request_json: str) -> str:
+    """The My recipes page: {"op": "catalog"} lists known ingredients; {"op": "estimate", "recipe": {...}}
+    gives nutrition per serving; {"op": "parse", "text": "..."} reads a pasted recipe into ingredient rows."""
+    req = json.loads(request_json)
+    lang.set(req.get("lang"))
+    op = req.get("op")
+    if op == "catalog":
+        return json.dumps(myrecipes.catalog(), ensure_ascii=False)
+    if op == "parse":
+        rows = myrecipes.parse(req.get("text", ""))
+        return json.dumps({"rows": rows}, ensure_ascii=False)
+    return json.dumps(myrecipes.estimate(req.get("recipe") or {}), ensure_ascii=False)

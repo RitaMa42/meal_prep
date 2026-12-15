@@ -41,12 +41,13 @@ python -m mealprep nl                   # score Claude alone vs. Claude translat
 mealprep_project/
 ├── README.md        this file
 ├── mealprep/        the code (one module per part of the system, listed below)
-│   └── data/        recipes.json and shelf_life.json
+│   └── data/        recipes.json, shelf_life.json, ingredients.json (nutrition per 100 g, for My recipes)
 ├── scenarios/       the 14 hand-written test scenarios
 ├── web/             the website's bridge to the planner (webapi.py) and plain-English
 │                    reasons plus suggested fixes when no week fits (diagnose.py)
 │                    English / Chinese text and names (lang.py, zh.json)
-├── supabase/        schema.sql: the profiles table and row-level security for synced accounts
+│                    your own recipes: nutrition estimate and paste-a-recipe reader (myrecipes.py)
+├── supabase/        schema.sql: synced profiles; community.sql: shared recipes and reports (row-level security)
 ├── tests/           unit tests, incl. 21 common no-plan weeks (python -m pytest -q)
 ├── nl_tests/        plain-language test: request, correct answer, Claude's answers
 └── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/);
