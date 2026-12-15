@@ -17,7 +17,8 @@ from diagnose import _fits_time, allowed, explain
 from lang import t
 
 RECIPES = load_recipes()
-SITE_RECIPES = dict(RECIPES)  # the built-in book; RECIPES is the pool for the current request
+SITE_RECIPES = dict(RECIPES)
+NO_LIMIT = 999  # minutes before a meal on a Cook day: as long as it takes  # the built-in book; RECIPES is the pool for the current request
 SHELF = load_shelf_life()
 FIELDS = set(Scenario.__dataclass_fields__)
 
@@ -370,6 +371,16 @@ def _relaxations(sc: Scenario):
             if sc.max_trips == 0:
                 ch["max_trips"] = pt["max_trips"] = 1
             out.append((t("Add {d} as a store day", "{d}也去超市", d=name(d)), ch, pt))
+    # A day with little time: turn it into a Cook day (no time limit), so it can batch-cook for the busy days.
+    if sc.cook_windows:
+        for d in days:
+            w = sc.cook_windows[d]
+            if all((w.get(m) or 0) >= NO_LIMIT for m in sc.meals):
+                continue
+            wins = [dict(x) for x in sc.cook_windows]
+            wins[d] = {m: NO_LIMIT for m in sc.meals}
+            out.append((t("Make {d} a Cook day", "把{d}设成做饭日", d=name(d)),
+                        {"cook_windows": wins, "cook_minutes": [sum(x.values()) for x in wins]}, {"cook_day": d}))
     # No time at all for some meals: a floor of cooking time before the main meal every day.
     meals = sorted(sc.meals, key=MEAL_ORDER.get)
     usable = [r.active_minutes for r in allowed(sc, RECIPES) if set(r.meal_types) & set(meals)]

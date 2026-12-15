@@ -456,7 +456,6 @@
   "Ready when you are.": "准备好了就开始吧。",
   "01 — Your week": "01 — 你的一周",
   "When can you <em>cook</em>?": "你什么时候能<em>做饭</em>？",
-  "Set the minutes you can cook before each meal, and tick the days you can get to a store!": "填好每顿饭前能做饭的分钟数，再勾上能去超市的日子！",
   "Week starts": "从哪天开始",
   "Number of days": "天数",
   "Meals to plan": "要安排的餐",
@@ -516,6 +515,7 @@
   "Warming up the kitchen…": "厨房预热中…",
   "peanut, mushroom": "花生、蘑菇",
   "salmon, curry, oats…": "三文鱼、咖喱、燕麦…",
-  "chicken, spinach, milk…": "鸡肉、菠菜、牛奶…"
+  "chicken, spinach, milk…": "鸡肉、菠菜、牛奶…",
+  "Tap each day to say how busy it is (hold it for exact minutes), and tick the days you can get to a store!": "点一下每天，选它有多忙（按住可以填具体分钟），再勾上能去超市的日子！"
  }
 }

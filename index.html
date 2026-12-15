@@ -322,6 +322,15 @@ details.buy>div{padding-top:4px}
 .avo.sw span{display:block;width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);margin:10px}
 .lnkb{font:500 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;min-height:36px}
 .lnkb.warn{color:var(--acc);border-color:var(--acc)}
+.days .pre{font:400 17px 'Bodoni Moda',serif;min-height:36px;border-bottom:1px solid var(--ink);padding:0 2px;white-space:nowrap;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.days .pre-off{color:var(--mute);border-bottom-color:var(--line)}.days .pre-busy{font-style:italic}.days .pre-cook{color:var(--acc);border-bottom-color:var(--acc)}
+.days .pre-custom{font:500 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.days .mins{font:400 18px 'Bodoni Moda',serif;color:var(--mute)}
+.bked .bkname{font-size:30px;margin-bottom:6px}
+.bked .amts li.own .nm::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:middle}
+.bksent{font:400 18px/2 'Bodoni Moda',serif;margin:14px 0 0}.bksent input{width:2.6em;font-size:18px;min-height:30px;text-align:center}
+.bked .toggles{padding:4px 0 8px}
+.paste.more{margin-top:16px}.paste.more .bkf{margin:10px 0}
 /* my recipes */
 .pool{margin:8px 0 4px}.pool .toggles{padding:4px 0 6px}.pool .toggles button{text-transform:none}
 .bktabs{padding:18px 0 6px}.bktabs button{text-transform:none}
@@ -329,7 +338,7 @@ details.buy>div{padding-top:4px}
 .bked .blk:first-child{border-top:0;padding-top:0}
 .bked .amts li{grid-template-columns:0 minmax(0,1fr) auto auto 30px}
 .bked .amts .nm small{display:block;font:500 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-.bked .ownx{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px 18px;font:400 13px Inter,sans-serif;color:var(--mute)}
+.bked .ownx{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font:400 13px Inter,sans-serif;color:var(--mute)}.bked .ownx b{font:400 17px 'Bodoni Moda',serif;color:var(--ink);margin-right:4px}
 .bked .ownx input{width:4em;font-size:16px;min-height:30px}.bked .ownx select{font-size:13px;min-height:30px}
 .bkadd{position:relative;padding:10px 0 2px}.bkadd .hits{margin-top:4px}
 .bkf{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:end}.bkf label{display:grid;gap:2px}.bkf small{font:400 13px Inter,sans-serif;color:var(--mute)}
@@ -486,7 +495,7 @@ details.buy>div{padding-top:4px}
     <div>
       <span class="num">01 — Your week</span>
       <h2 class="ttl">When can you <em>cook</em>?</h2>
-      <p class="hand note">Set the minutes you can cook before each meal, and tick the days you can get to a store!</p>
+      <p class="hand note">Tap each day to say how busy it is (hold it for exact minutes), and tick the days you can get to a store!</p>
     </div>
     <div>
       <div class="f">
@@ -670,7 +679,7 @@ const TAGS=['soup','spicy','curry','pasta','noodles','rice','salad','stew','wrap
 const PAGES=['start','week','targets','taste','dishes','review','plan','fridge','inside','me','recipes'];
 const STEPS=7,REVIEW=PAGES.indexOf('review'),PLAN=PAGES.indexOf('plan'),FRIDGE=PAGES.indexOf('fridge'),INSIDE=PAGES.indexOf('inside'),ME=PAGES.indexOf('me'),BOOK=PAGES.indexOf('recipes');
 const KEY='mealprep.week.v1',PKEY='mealprep.page.v1';
-const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:45,dinner:45},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:30,dinner:30}],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:[],prefer_cuisines:[],exclude_proteins:[],exclude_tags:[],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0,mine:[],pool:'both'};
+const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:999,lunch:999,dinner:999},{breakfast:10,lunch:20,dinner:30},{breakfast:10,lunch:20,dinner:30}],dayp:['normal','busy','normal','busy','cook','normal','normal'],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:[],prefer_cuisines:[],exclude_proteins:[],exclude_tags:[],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0,mine:[],pool:'both'};
 DEF.amounts={};DEF.frozen=[];DEF.famounts={};
 const AV={
  look:['woman','man','nonbinary'],
@@ -794,12 +803,40 @@ $('steps').innerHTML=PAGES.slice(0,STEPS).map((p,i)=>`<button type="button" data
 const dayName=i=>DAYS[(DAYS.indexOf(st.start_day)+i)%7];
 const dayLbl=i=>Wd(dayName(i));
 const planned=()=>MEALS.filter(m=>st.meals.includes(m));
+// Day presets (Rita, Dec 15): minutes you can cook before each meal. Cook day has no time limit.
+// Tap a day to cycle the presets; hold it (or right-click) for exact minutes.
+const NOLIMIT=999,PCYCLE=['off','busy','normal','cook'];
+const PRESETS={off:{breakfast:0,lunch:0,dinner:0},busy:{breakfast:5,lunch:10,dinner:15},normal:{breakfast:10,lunch:20,dinner:30},cook:{breakfast:NOLIMIT,lunch:NOLIMIT,dinner:NOLIMIT}};
+const PNAME=p=>({off:T('Off','不做饭'),busy:T('Busy','忙'),normal:T('Normal','正常'),cook:T('Cook day','做饭日'),custom:T('Custom','自定义')})[p];
+const fmtMin=v=>(+v||0)>=NOLIMIT?'∞':(+v||0);
+function presetOf(i){
+  const p=(st.dayp||[])[i];if(p)return p;
+  const w=st.cook_win[i]||{},ms=planned();
+  return PCYCLE.find(k=>ms.every(m=>(+w[m]||0)===PRESETS[k][m]))||'custom';
+}
+function setPreset(i,p){
+  st.dayp=Array.isArray(st.dayp)?st.dayp:[];st.dayp[i]=p;
+  if(p!=='custom')st.cook_win[i]={...PRESETS[p]};
+  st.cook_minutes=st.cook_win.map(w=>planned().reduce((n,m)=>n+(+w[m]||0),0));
+  save();renderWeek();
+}
 function renderWeek(){
   const ms=planned();
-  $('weekdays').style.gridTemplateColumns=`3.2em repeat(${ms.length||1},minmax(0,1fr)) auto`;
-  let h=`<span class="lbl h">${T('Day','日期')}</span>`+ms.map(m=>`<span class="lbl h">${m==='breakfast'?T('Bkfst','早餐'):Wd(m)}</span>`).join('')+`<span class="lbl h">${T('Store','超市')}</span>`;
-  for(let i=0;i<st.days;i++)h+=`<b>${dayLbl(i)}</b>`+ms.map(m=>`<span><input type="number" min="0" step="5" data-cw="${i}" data-m="${m}" value="${st.cook_win[i][m]??0}" aria-label="${FULL[dayName(i)]} minutes before ${m}"></span>`).join('')+`<label class="sq"><input type="checkbox" data-sh="${i}" ${st.shop[i]?'checked':''}>${T('shop','采购')}</label>`;
+  $('weekdays').style.gridTemplateColumns=`3.2em 6.6em repeat(${ms.length||1},minmax(0,1fr)) auto`;
+  let h=`<span class="lbl h">${T('Day','日期')}</span><span class="lbl h">${T('How busy','忙不忙')}</span>`+ms.map(m=>`<span class="lbl h">${m==='breakfast'?T('Bkfst','早餐'):Wd(m)}</span>`).join('')+`<span class="lbl h">${T('Store','超市')}</span>`;
+  for(let i=0;i<st.days;i++){const p=presetOf(i);
+    h+=`<b>${dayLbl(i)}</b><span><button type="button" class="pre pre-${p}" data-pre="${i}" title="${T('Tap to change. Hold for exact minutes.','点一下换一种，按住填具体分钟。')}" aria-label="${FULL[dayName(i)]}: ${PNAME(p)}">${PNAME(p)}</button></span>`
+      +ms.map(m=>p==='custom'?`<span><input type="number" min="0" step="5" data-cw="${i}" data-m="${m}" value="${st.cook_win[i][m]??0}" aria-label="${FULL[dayName(i)]} minutes before ${m}"></span>`:`<span class="mins">${fmtMin(st.cook_win[i][m])}</span>`).join('')
+      +`<label class="sq"><input type="checkbox" data-sh="${i}" ${st.shop[i]?'checked':''}>${T('shop','采购')}</label>`}
   $('weekdays').innerHTML=h;
+}
+{let held=null,longed=false;
+  const btn=e=>e.target.closest&&e.target.closest('[data-pre]');
+  document.addEventListener('pointerdown',e=>{const b=btn(e);if(!b)return;longed=false;clearTimeout(held);held=setTimeout(()=>{longed=true;setPreset(+b.dataset.pre,'custom');const f=document.querySelector(`[data-cw="${b.dataset.pre}"]`);if(f)f.focus()},550)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(held)));
+  document.addEventListener('contextmenu',e=>{const b=btn(e);if(!b)return;e.preventDefault();clearTimeout(held);longed=true;setPreset(+b.dataset.pre,'custom')});
+  document.addEventListener('click',e=>{const b=btn(e);if(!b)return;if(longed){longed=false;return}
+    const i=+b.dataset.pre,p=presetOf(i);setPreset(i,PCYCLE[(PCYCLE.indexOf(p)+1)%PCYCLE.length]);const nb=document.querySelector(`[data-pre="${i}"]`);if(nb)nb.focus()});
 }
 function fill(){
   $('startday').value=st.start_day;$('ndays').value=st.days;$('trips').value=st.max_trips;
@@ -940,7 +977,7 @@ function result(){
     const li=[...(d.shop.length||d.check?[`<li><details class="buy"><summary><span class="lbl">${T('Shop','采购')}</span><small>${T(`${d.shop.length} item${d.shop.length==1?'':'s'}`,`${d.shop.length} 样`)}</small></summary><div>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">${T('Check you have: ','确认家里有：')}${esc(LIST(d.check))}</small>`:''}</div></details></li>`]:[]),
       ...d.cook.map(k=>`<li class="k"><span class="lbl">${k.before?T('Cook before '+k.before,Wd(k.before)+'前做'):T('Cook','做')} · ${k.minutes} ${T('min','分钟')}</span>${esc(k.name)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">${T('optional: ','可选：')}${esc(LIST(k.optional))}</small>`:''}</li>`),
       ...d.eat.map(m=>`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${Wd(m.meal)}${swapped(di,m.meal)?T(' · your swap',' · 你换的'):''}<i>${T('swap','换')}</i></span>${esc(m.name)}${m.age?`<span class="old">${T('day '+m.age,'第 '+m.age+' 天')}</span>`:''}</button></li>`)];
-    return `<article class="wd"><h3>${esc(d.name)}<small>${used}/${d.budget} ${T('MIN','分钟')}</small></h3><ul>${li.join('')}</ul></article>`}).join('');
+    return `<article class="wd"><h3>${esc(d.name)}<small>${d.budget>=NOLIMIT?`${used} ${T('MIN','分钟')} · ${T('COOK DAY','做饭日')}`:`${used}/${d.budget} ${T('MIN','分钟')}`}</small></h3><ul>${li.join('')}</ul></article>`}).join('');
   const shop=r.shopping.map((t,ti)=>`<div class="trip"><h3>${esc(t.title)}</h3>${t.items.map((x,i)=>`<label><input type="checkbox"><span>${esc(x.item)}</span><span class="q">${esc(fmtQ(x.qty,x.unit))}</span></label>`).join('')}</div>`).join('');
   const pm=Math.max(st.min_protein_g||0,...r.nutrition.map(n=>n.protein_g))*1.15,km=Math.max(st.max_kcal||0,...r.nutrition.map(n=>n.kcal))*1.08;
   const bars=(k,max,goal,u)=>r.nutrition.map(n=>`<div class="nr"><b>${esc(n.name)}</b><span class="t"><i style="width:${n[k]/max*100}%"></i>${goal?`<s style="left:${goal/max*100}%"></s>`:''}</span><span>${n[k]}${u}</span></div>`).join('');
@@ -1103,7 +1140,8 @@ function applyPatch(pt){
     else if(k==='shop_day')st.shop[v]=true;
     else if(k==='add_have')for(const i of v){if(!st.have.includes(i))st.have.push(i)}
     else if(k==='cook_minutes')v.forEach((m,i)=>st.cook_minutes[i]=m);
-    else if(k==='cook_windows')v.forEach((w,i)=>Object.assign(st.cook_win[i],w));
+    else if(k==='cook_windows'){v.forEach((w,i)=>Object.assign(st.cook_win[i],w));st.dayp=[]}
+    else if(k==='cook_day'){st.dayp=Array.isArray(st.dayp)?st.dayp:[];st.dayp[v]='cook';st.cook_win[v]={...PRESETS.cook}}
     else st[k]=v;
   }
   save();fill();
@@ -1423,48 +1461,49 @@ const bkUnits=(it,row)=>{const k=ING[it];const base=k?k.unit:(row&&row.base)||'g
 const Unit=u=>zh()?({g:'克',kg:'千克',oz:'盎司',lb:'磅',ml:'毫升',l:'升',tsp:'茶匙',tbsp:'汤匙',cup:'杯',pcs:'个'}[u]||u):u;
 function est(r){if(!py)return null;try{return JSON.parse(py.globals.get('my_recipe')(JSON.stringify({op:'estimate',recipe:r,lang:zh()?'zh':'en'})))}catch(e){return null}}
 function nutBlock(e){
-  if(!e)return `<p class="hand note">${T('Working out the nutrition once the kitchen is warm…','厨房热好后就算营养…')}</p>`;
+  if(!e)return `<p class="lbl">${T('Nutrition shows once the kitchen is warm…','厨房热好后显示营养…')}</p>`;
   const b=(v,l)=>`<div><b>${v}</b><span class="lbl">${l}</span></div>`;
   return `<div class="stats bkn">${b(e.kcal,T('kcal','千卡'))}${b(Math.round(e.protein_g),T('g protein','克蛋白质'))}${b(Math.round(e.carbs_g),T('g carbs','克碳水'))}${b(Math.round(e.fat_g),T('g fat','克脂肪'))}</div>
-    <p class="lbl" style="margin-top:6px">${T('Per serving · a rough estimate','每份 · 粗略估计')}${e.unknown&&e.unknown.length?T(' · not counted: ',' · 没算进去：')+esc(LIST(e.unknown)):''}</p>`;
+    <p class="lbl" style="margin-top:6px">${T('per serving, roughly','每份，约')}${e.unknown&&e.unknown.length?T(' · without ',' · 不含')+esc(LIST(e.unknown)):''}</p>`;
 }
 function updateNut(){const el=$('bkNut');if(el&&bkEdit)el.innerHTML=nutBlock(est(bkEdit))}
-function bkRows(){
-  return bkEdit.ingredients.map((i,k)=>{const known=!!ING[i.item];
-    return `<li${known?'':' class="own"'}><span></span><span class="nm">${esc(ingName(i.item))}${known?'':`<small>${T('your own ingredient','你自己的食材')}</small>`}</span>
-      <input type="number" min="0" step="any" value="${i.qty}" data-bi="${k}" data-f="qty" aria-label="Amount of ${esc(i.item)}">
-      <select data-bi="${k}" data-f="unit" aria-label="Unit">${bkUnits(i.item,i).map(u=>`<option value="${u}" ${i.unit===u?'selected':''}>${Unit(u)}</option>`).join('')}</select>
-      <button type="button" class="x" data-birm="${k}" aria-label="Remove">×</button>
-      ${known?'':`<div class="ownx"><label>${T('Kept as','存放')} <select data-bi="${k}" data-f="cat">${Object.keys(SHELF).map(c=>`<option value="${c}" ${i.cat===c?'selected':''}>${esc(catName(c))}</option>`).join('')}</select></label>
-        <label>${T('kcal / 100 g','千卡 / 100 克')} <input type="number" min="0" step="any" value="${(i.n||[])[0]??''}" data-bi="${k}" data-f="n0"></label>
-        <label>${T('protein g / 100 g','蛋白质 克 / 100 克')} <input type="number" min="0" step="any" value="${(i.n||[])[1]??''}" data-bi="${k}" data-f="n1"></label></div>`}</li>`}).join('')
-    ||`<li class="empty">${T('No ingredients yet. Search below, or paste a recipe.','还没有食材。在下面搜索，或者粘贴一份菜谱。')}</li>`;
-}
 const CATZH={poultry_raw:'生禽肉',ground_meat_raw:'肉末',fish_raw:'生鱼虾',beef_raw:'生牛肉',pork_raw:'生猪肉',lamb_raw:'生羊肉',tofu:'豆腐',leafy_greens:'绿叶菜',herbs:'香草',fruit:'水果',bread:'面包',vegetables:'蔬菜',dairy:'奶制品',refrigerated:'冷藏食品',cheese:'奶酪',eggs:'蛋',frozen:'冷冻',pantry:'常温储存',seasoning:'调味料'};
 const catName=c=>zh()?(CATZH[c]||c):c.replace(/_raw$/,' (raw)').replace(/_/g,' ');
+function bkRows(){
+  return bkEdit.ingredients.map((i,k)=>`<li${ING[i.item]?'':' class="own"'}><span></span><span class="nm">${esc(ingName(i.item))}</span>
+      <input type="number" min="0" step="any" value="${i.qty}" data-bi="${k}" data-f="qty" aria-label="Amount of ${esc(i.item)}">
+      <select data-bi="${k}" data-f="unit" aria-label="Unit">${bkUnits(i.item,i).map(u=>`<option value="${u}" ${i.unit===u?'selected':''}>${Unit(u)}</option>`).join('')}</select>
+      <button type="button" class="x" data-birm="${k}" aria-label="Remove">×</button></li>`).join('');
+}
+// the cook's own ingredients: where they're kept and, if known, their nutrition (tucked under "More")
+function bkOwn(){
+  const own=bkEdit.ingredients.map((i,k)=>[i,k]).filter(([i])=>!ING[i.item]);
+  return own.map(([i,k])=>`<div class="ownx"><b>${esc(i.item)}</b>
+    <select data-bi="${k}" data-f="cat" aria-label="Kept as">${Object.keys(SHELF).map(c=>`<option value="${c}" ${i.cat===c?'selected':''}>${esc(catName(c))}</option>`).join('')}</select>
+    <label><input type="number" min="0" step="any" value="${(i.n||[])[0]??''}" data-bi="${k}" data-f="n0"> ${T('kcal','千卡')}</label>
+    <label><input type="number" min="0" step="any" value="${(i.n||[])[1]??''}" data-bi="${k}" data-f="n1"> ${T('g protein','克蛋白质')}</label><small>${T('per 100 g','每 100 克')}</small></div>`).join('');
+}
 function bkEditor(){
   const m=bkEdit,saved=mine().some(x=>x.id===m.id);
-  const tg=(k,v,l,on)=>`<button type="button" data-bt="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
-  return `<div class="blk"><span class="lbl">${T('Dish name','菜名')}</span><input type="text" id="bkName" maxlength="80" value="${esc(m.name)}" placeholder="${T("Mum's braised pork",'妈妈的红烧肉')}" aria-label="Dish name" data-own></div>
-    <div class="blk"><div class="blkh"><span class="lbl">${T('Ingredients','食材')}</span><span class="lbl" id="bkFor">${forN(m.makes)}</span></div><ul class="amts bking" id="bkRows">${bkRows()}</ul>
-      <div class="bkadd"><input type="text" id="bkQ" value="${esc(bkAdd)}" placeholder="${T('Add an ingredient: chicken, rice, 鸡蛋…','加食材：鸡肉、米饭、eggs…')}" aria-label="Add an ingredient" autocomplete="off" data-own><ul class="hits" id="bkSug"></ul></div>
-      <details class="paste"><summary>${T('Or paste a recipe','或者粘贴一份菜谱')}</summary><textarea id="bkPaste" rows="6" placeholder="${T('500 g pork belly\n2 tbsp soy sauce\n鸡蛋两个','五花肉 500克\n生抽 2勺\n2 eggs')}" aria-label="Paste a recipe" data-own></textarea>
-        <p class="hand note">${T('One ingredient a line. English or Chinese, any order.','一行一样食材，中英文都行，顺序随意。')}</p><button type="button" class="lnkb" id="bkRead">${T('Read it&nbsp;&nbsp;→','读一下&nbsp;&nbsp;→')}</button></details></div>
-    <div class="blk bkf">
-      <label><span class="lbl">${T('Makes','做几份')}</span><input type="number" min="1" max="20" value="${m.makes}" data-bf="makes"> <small>${T('servings','份')}</small></label>
-      <label><span class="lbl">${T('Hands-on time','动手时间')}</span><input type="number" min="1" max="600" value="${m.minutes}" data-bf="minutes"> <small>${T('min','分钟')}</small></label>
-      <label><span class="lbl">${T('Leftovers keep','剩菜能放')}</span><input type="number" min="0" max="7" value="${m.keeps}" data-bf="keeps"> <small>${T('days','天')}</small></label></div>
-    <div class="blk"><span class="lbl">${T('Good for','适合')}</span><div class="toggles">${MEALS.map(x=>tg('meals',x,Wd(x),m.meals.includes(x))).join('')}</div></div>
-    <div class="blk bkf"><label><span class="lbl">${T('Cuisine','菜系')}</span><select data-bf="cuisine">${CUISINES.map(c=>`<option value="${c}" ${m.cuisine===c?'selected':''}>${esc(Wd(c))}</option>`).join('')}</select></label>
-      <label><span class="lbl">${T('Main protein','主要蛋白质')}</span><select data-bf="protein"><option value="auto" ${m.protein==='auto'?'selected':''}>${T('work it out','自动判断')}</option>${PROTS.map(p=>`<option value="${p}" ${m.protein===p?'selected':''}>${esc(Wd(p))}</option>`).join('')}</select></label></div>
-    <div class="blk"><span class="lbl">${T('Nutrition','营养')}</span><div id="bkNut">${nutBlock(est(m))}</div></div>
-    <div class="blk"><span class="lbl">${T('Notes (optional)','备注（可选）')}</span><textarea id="bkNotes" rows="3" maxlength="2000" aria-label="Notes" data-own placeholder="${T('Steps, tips, where it came from…','步骤、小窍门、出处…')}">${esc(m.notes||'')}</textarea></div>
-    <div class="acts bkacts"><button type="button" id="bkSave">${T('Save to my book','存进我的菜谱')}</button>
-      ${saved?`<button type="button" id="bkShare">${m.shared?T('Unshare','取消分享'):T('Share to the Prep community','分享到 Prep 社区')}</button><button type="button" id="bkDel">${bkArm?T('Tap again to delete','再点一次删除'):T('Delete','删除')}</button>`:''}
+  const tg=(v,l,on)=>`<button type="button" data-bt="meals" data-v="${v}" aria-pressed="${on}">${l}</button>`;
+  const n=(f,v,min,max)=>`<input type="number" min="${min}" max="${max}" value="${v}" data-bf="${f}" aria-label="${f}">`;
+  return `<input type="text" class="bkname" id="bkName" maxlength="80" value="${esc(m.name)}" placeholder="${T('Name your dish','菜名')}" aria-label="Dish name" data-own>
+    <ul class="amts bking" id="bkRows">${bkRows()}</ul>
+    <div class="bkadd"><input type="text" id="bkQ" value="${esc(bkAdd)}" placeholder="${T('+ Add an ingredient','+ 加一样食材')}" aria-label="Add an ingredient" autocomplete="off" data-own><ul class="hits" id="bkSug"></ul></div>
+    <details class="paste"${m.ingredients.length?'':' open'}><summary>${T('Paste a recipe','粘贴菜谱')}</summary><textarea id="bkPaste" rows="5" placeholder="${T('500 g pork belly\n2 tbsp soy sauce','五花肉 500克\n生抽 2勺')}" aria-label="Paste a recipe" data-own></textarea><button type="button" class="lnkb" id="bkRead">${T('Read it&nbsp;&nbsp;→','读取&nbsp;&nbsp;→')}</button></details>
+    <p class="bksent">${T(`Makes ${n('makes',m.makes,1,20)} servings, ${n('minutes',m.minutes,1,600)} min hands-on, keeps ${n('keeps',m.keeps,0,7)} days.`,`做 ${n('makes',m.makes,1,20)} 份，动手 ${n('minutes',m.minutes,1,600)} 分钟，能放 ${n('keeps',m.keeps,0,7)} 天。`)}</p>
+    <div class="toggles">${MEALS.map(x=>tg(x,Wd(x),m.meals.includes(x))).join('')}</div>
+    <div id="bkNut">${nutBlock(est(m))}</div>
+    <details class="paste more"><summary>${T('More','更多')}</summary>
+      ${bkOwn()}
+      <div class="bkf"><select data-bf="cuisine" aria-label="Cuisine">${CUISINES.map(c=>`<option value="${c}" ${m.cuisine===c?'selected':''}>${esc(Wd(c))}</option>`).join('')}</select>
+        <select data-bf="protein" aria-label="Main protein"><option value="auto" ${m.protein==='auto'?'selected':''}>${T('protein: auto','蛋白质：自动')}</option>${PROTS.map(p=>`<option value="${p}" ${m.protein===p?'selected':''}>${esc(Wd(p))}</option>`).join('')}</select></div>
+      <textarea id="bkNotes" rows="3" maxlength="2000" aria-label="Notes" data-own placeholder="${T('Notes','备注')}">${esc(m.notes||'')}</textarea></details>
+    <div class="acts bkacts"><button type="button" id="bkSave">${T('Save','保存')}</button>
+      ${saved?`<button type="button" id="bkShare">${m.shared?T('Unshare','取消分享'):T('Share','分享')}</button><button type="button" id="bkDel">${bkArm?T('Sure?','确定？'):T('Delete','删除')}</button>`:''}
       <button type="button" id="bkCancel">${T('Close','关闭')}</button></div>
     <p class="msg" id="bkMsg">${esc(bkMsg)}</p>`;
 }
-const forN=n=>T(`for ${n} serving${n==1?'':'s'}`,`${n} 份的量`);
 function bkViewer(){
   const c=bkView,r=c.recipe||{},mineRow=user&&c.user_id===user.id,had=mine().some(m=>m.from===c.id||m.shared===c.id);
   return `<span class="lbl">${T('From the Prep community','来自 Prep 社区')}</span><h3 class="bkh">${esc(r.name||'')}</h3><p class="lbl">${T('by ','作者 ')}${esc(c.author||T('someone','某人'))} · ${r.makes} ${T('servings','份')} · ${r.minutes} ${T('min','分钟')} · ${esc(LIST((r.meals||[]).map(Wd)))}</p>
@@ -1487,7 +1526,7 @@ function renderBook(){
       <ul class="hits bkl">${comm==null?`<li class="empty">${esc(commMsg||T('Loading…','加载中…'))}</li>`:rows.map(c=>{const r=c.recipe||{};return `<li${bkView&&bkView.id===c.id?' class="on"':''}><span>${esc(c.name)}<small>${T('by ','作者 ')}${esc(c.author||T('someone','某人'))}${r.est?` · ${r.est.kcal} ${T('kcal','千卡')} · ${Math.round(r.est.protein_g)} ${T('g protein','克蛋白质')}`:''}</small></span><button type="button" data-cview="${esc(c.id)}">${T('Look','看看')}</button></li>`}).join('')||`<li class="empty">${T('No shared recipes yet. Share one of yours from My book.','还没有人分享。从“我的菜谱”分享一道吧。')}</li>`}</ul>
       <p class="hand note">${user?T('Share your own from My book.','从“我的菜谱”分享你自己的菜。'):T('Sign in on your profile page to share yours.','在用户页登录后就能分享你的菜。')}</p>`;
   }
-  const right=bkEdit?bkEditor():bkView?bkViewer():`<p class="hand note bkhint">${bkTab==='mine'?T('Pick a dish to edit, or start a new one. Your recipes are planned just like ours.','选一道菜来改，或者新建一道。你的菜会和网站的菜一样被排进计划。'):T('Tap Look to see a dish, then add it to your book.','点“看看”查看一道菜，再把它加到你的菜谱。')}</p>`;
+  const right=bkEdit?bkEditor():bkView?bkViewer():`<p class="hand note bkhint">${bkTab==='mine'?T('Pick a dish, or start a new one.','选一道菜，或者新建一道。'):T('Tap Look to see a dish.','点“看看”查看一道菜。')}</p>`;
   el.innerHTML=`<div class="grid"><div><span class="num">${T('My recipes','我的菜谱')}</span><h2 class="ttl">${T('Your own <em>recipes</em>.','你自己的<em>菜谱</em>。')}</h2><p class="hand note">${T("Add what you cook. We'll work out the nutrition.",'加上你会做的菜，营养我们来算。')}</p>${tabs}${list}</div><div class="bld bked">${right}</div></div>`;
   if(bkEdit)renderSug();
 }
@@ -1495,8 +1534,8 @@ function renderSug(){
   const el=$('bkSug');if(!el)return;const q=bkAdd.trim().toLowerCase();
   if(!q){el.innerHTML='';return}
   const hits=Object.keys(ING).filter(k=>k.includes(q)||((ZH.item||{})[k]||'').includes(bkAdd.trim())).sort((a,b)=>(a.startsWith(q)?0:1)-(b.startsWith(q)?0:1)||a.length-b.length).slice(0,6);
-  el.innerHTML=hits.map(k=>`<li><span>${esc(ingName(k))}${zh()?'':`<small>${esc(catName(ING[k].cat))}</small>`}</span><button type="button" data-badd="${esc(k)}">${T('Add +','添加 +')}</button></li>`).join('')
-    +(Object.keys(ING).includes(q)?'':`<li><span>${T(`“${esc(bkAdd.trim())}”`,`“${esc(bkAdd.trim())}”`)}<small>${T('not in our list: add it as your own','不在列表里：作为你自己的食材加上')}</small></span><button type="button" data-badd="" data-own-item="1">${T('Add +','添加 +')}</button></li>`);
+  el.innerHTML=hits.map(k=>`<li><span>${esc(ingName(k))}</span><button type="button" data-badd="${esc(k)}">${T('Add +','添加 +')}</button></li>`).join('')
+    +(Object.keys(ING).includes(q)?'':`<li><span>${T(`“${esc(bkAdd.trim())}”`,`“${esc(bkAdd.trim())}”`)}<small>${T('new ingredient','新食材')}</small></span><button type="button" data-badd="" data-own-item="1">${T('Add +','添加 +')}</button></li>`);
 }
 function addIng(item,own){
   item=clip(item,60).trim();if(!item)return;
@@ -1540,7 +1579,7 @@ document.addEventListener('click',async e=>{
     const rows=JSON.parse(py.globals.get('my_recipe')(JSON.stringify({op:'parse',text:txt,lang:zh()?'zh':'en'}))).rows;
     for(const r of rows){const k=ING[r.item];const row={item:r.item,qty:r.qty,unit:bkUnits(r.item,{base:'g'}).includes(r.unit)?r.unit:(k?k.unit:'g')};if(!k){row.cat='pantry';row.base=['ml','tsp','tbsp','cup','l'].includes(r.unit)?'ml':'g';row.unit=bkUnits(r.item,row).includes(r.unit)?r.unit:row.base}bkEdit.ingredients.push(row)}
     const odd=rows.filter(r=>!r.known).map(r=>r.item);
-    bkMsg=rows.length?T(`Read ${rows.length} ingredient${rows.length==1?'':'s'}.`,`读到 ${rows.length} 样食材。`)+(odd.length?T(` Not in our list, so added as your own: ${odd.join(', ')}.`,` 这些不在列表里，作为你自己的食材加上了：${odd.join('、')}。`):'')+T(' Check the amounts.',' 检查一下用量。'):T('No ingredients found. Try one per line, like "200 g chicken breast".','没读到食材。试试一行一样，比如“鸡胸肉 200克”。');
+    bkMsg=rows.length?T(`Added ${rows.length}.`,`加了 ${rows.length} 样。`)+(odd.length?T(` New to us: ${odd.join(', ')}.`,` 新食材：${odd.join('、')}。`):'')+'':T('Nothing found. Try one ingredient a line.','没读到。试试一行一样食材。');
     renderBook();return}
   if(t.id==='bkSave'){
     const m=cleanRecipe(bkEdit);
@@ -1549,7 +1588,7 @@ document.addEventListener('click',async e=>{
     if(!m.meals.length)m.meals=['lunch','dinner'];
     m.est=est(m)||m.est;if(m.est)delete m.est.unknown;
     st.mine=mine().filter(x=>x.id!==m.id).concat([m]);save();refreshBook();updateShared(m);
-    bkEdit=JSON.parse(JSON.stringify(m));bkMsg=T('Saved. It can now turn up in your plans.','存好了。它现在可以出现在你的计划里。');renderBook();return}
+    bkEdit=JSON.parse(JSON.stringify(m));bkMsg=T('Saved.','已保存。');renderBook();return}
   if(t.id==='bkDel'){if(!bkArm){bkArm=true;renderBook();return}
     const m=mine().find(x=>x.id===bkEdit.id);if(m&&m.shared&&user)unshareRecipe(m);
     st.mine=mine().filter(x=>x.id!==bkEdit.id);st.picks=st.picks.filter(p=>p.id!==bkEdit.id);save();refreshBook();bkEdit=null;bkArm=false;bkMsg='';renderBook();return}
@@ -1568,7 +1607,7 @@ document.addEventListener('input',e=>{
   if(t.id==='bkName'){bkEdit.name=t.value;return}
   if(t.id==='bkNotes'){bkEdit.notes=t.value;return}
   if(t.id==='bkQ'){bkAdd=t.value;renderSug();return}
-  if(t.dataset.bf){bkEdit[t.dataset.bf]=t.tagName==='SELECT'?t.value:+t.value;if(t.dataset.bf==='makes'&&$('bkFor'))$('bkFor').textContent=forN(+t.value||1);updateNut();return}
+  if(t.dataset.bf){bkEdit[t.dataset.bf]=t.tagName==='SELECT'?t.value:+t.value;updateNut();return}
   if(t.dataset.bi!=null){const row=bkEdit.ingredients[+t.dataset.bi],f=t.dataset.f;
     if(f==='qty')row.qty=+t.value;else if(f==='unit')row.unit=t.value;else if(f==='cat')row.cat=t.value;
     else{row.n=row.n||[0,0,0,0];row.n[+f.slice(1)]=+t.value}

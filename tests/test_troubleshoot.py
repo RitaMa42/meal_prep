@@ -60,6 +60,11 @@ def apply(week: dict, patch: dict) -> dict:
             week["pinned"] = [p for p in week.get("pinned", []) if p["recipe_id"] not in v]
         elif k == "shop_day":
             week["shop_days"] = sorted(set(week["shop_days"]) | {v})
+        elif k == "cook_day":  # the page sets that day to the Cook day preset: no time limit
+            wins = [dict(w) for w in week["cook_windows"]]
+            wins[v] = {m: 999 for m in week["meals"]}
+            week["cook_windows"] = wins
+            week["cook_minutes"] = [sum(int(x or 0) for x in w.values()) for w in wins]
         elif k == "cook_windows":
             week["cook_windows"] = v
             week["cook_minutes"] = [sum(int(x or 0) for x in w.values()) for w in v]
