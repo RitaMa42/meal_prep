@@ -49,7 +49,7 @@ main{min-height:100%;padding:var(--hd) clamp(16px,4vw,48px) 96px}
 @media(prefers-reduced-motion:reduce){.page.on{animation:none}#bar i{transition:none}}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,96px);align-items:start}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:821px){.step .grid>div:first-child,.page[data-name=inside] .grid>div:first-child,.page[data-name=me] .grid>div:first-child{position:sticky;top:var(--hd);min-height:calc(100vh - var(--hd) - 96px);display:flex;flex-direction:column;justify-content:center}}
+@media(min-width:821px){.step .grid>div:first-child,.page[data-name=me] .grid>div:first-child{position:sticky;top:var(--hd);min-height:calc(100vh - var(--hd) - 96px);display:flex;flex-direction:column;justify-content:center}}
 .ttl{font-size:clamp(40px,6vw,76px);letter-spacing:-.01em}
 .ttl em{font-style:italic}
 .intro{max-width:30em;margin:18px 0 0;color:var(--mute)}
@@ -268,6 +268,8 @@ details.buy>div{padding-top:4px}
 .amts .x{font-size:20px;color:var(--mute);min-height:36px}
 .amts .x:hover{color:var(--acc)}
 .inlinks{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
+.inw{width:100%;max-width:860px;margin:0 auto;align-self:start}
+.inw>.inlinks{margin:8px 0 22px;justify-content:space-between}
 
 /* profiles */
 .profs{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -537,8 +539,7 @@ details.buy>div{padding-top:4px}
     <div>
       <span class="num">Your kitchen</span>
       <h2 class="ttl">Open the <em>fridge</em>.</h2>
-      <p class="intro">Tap the freezer or the fridge door to see what's inside. What you keep here belongs to this profile and is used for every plan.</p>
-      <p class="hand note" id="frNote"></p>
+      <p class="intro">Tap the freezer or the fridge door to see what's inside!</p>
     </div>
     <div class="frw">
       <div class="frg" id="frg">
@@ -581,18 +582,11 @@ details.buy>div{padding-top:4px}
 
 <!-- inside: pick what's in the freezer or fridge -->
 <section class="page" id="p8" data-name="inside">
-  <div class="grid">
-    <div>
-      <span class="num" id="inN">The fridge</span>
-      <h2 class="ttl" id="inT">What's in the <em>fridge</em>?</h2>
-      <p class="intro">Tap what you have and say how much. The planner uses it up first, and only skips a store trip when there's enough for the dish.</p>
-      <p class="hand note">No amount? It counts as plenty. Pantry staples like rice and soy sauce are assumed.</p>
-      <div class="inlinks"><button type="button" class="lnkb" data-go="7">← The fridge</button><button type="button" class="lnkb" id="other">Open the freezer →</button></div>
-    </div>
-    <div>
-      <div class="blk"><div class="blkh"><span class="lbl" id="inC">In here</span><button type="button" class="clear" data-clear>Clear</button></div><ul class="amts" id="inList"></ul></div>
-      <div class="blk"><span class="lbl">Add</span><div style="padding:6px 0 4px"><input id="iq" type="text" placeholder="chicken, spinach, milk…" aria-label="Search ingredients" data-own></div><div id="inGrid"></div></div>
-    </div>
+  <div class="inw">
+    <div class="inlinks"><button type="button" class="lnkb" data-go="7">← The fridge</button><button type="button" class="lnkb" id="other">Open the freezer →</button></div>
+    <div class="blk"><div class="blkh"><span class="lbl" id="inC">In here</span><button type="button" class="clear" data-clear>Clear</button></div><ul class="amts" id="inList"></ul>
+      <p class="hand note" style="margin-top:10px">No amount? It counts as plenty.</p></div>
+    <div class="blk"><span class="lbl">Add</span><div style="padding:6px 0 4px"><input id="iq" type="text" placeholder="chicken, spinach, milk…" aria-label="Search ingredients" data-own></div><div id="inGrid"></div></div>
   </div>
 </section>
 
@@ -602,7 +596,6 @@ details.buy>div{padding-top:4px}
     <div>
       <span class="num">Profiles</span>
       <h2 class="ttl">Who's <em>cooking</em>?</h2>
-      <p class="intro">Each profile keeps its own fridge, tastes and week, so nobody has to fill it in again.</p>
       <ul class="profs" id="profs"></ul>
       <button type="button" class="lnkb addp" id="addp">+ Add a profile</button>
       <div class="blk sync" id="sync"></div>
@@ -629,7 +622,7 @@ const PAGES=['start','week','targets','taste','dishes','review','plan','fridge',
 const STEPS=7,REVIEW=PAGES.indexOf('review'),PLAN=PAGES.indexOf('plan'),FRIDGE=PAGES.indexOf('fridge'),INSIDE=PAGES.indexOf('inside'),ME=PAGES.indexOf('me');
 const KEY='mealprep.week.v1',PKEY='mealprep.page.v1';
 const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:45,dinner:45},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:30,dinner:30}],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:['seafood'],prefer_cuisines:[],exclude_proteins:[],exclude_tags:['soup'],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0};
-DEF.amounts={};
+DEF.amounts={};DEF.frozen=[];DEF.famounts={};
 const AV={
  look:['woman','man','nonbinary'],
  face:['round','oval','square'],
@@ -647,6 +640,7 @@ function avatar(a,size){
     square:'M19.8 27.6c-.2-7.4 4.9-12.6 12.3-12.6 7.6 0 12.5 5.1 12.3 12.4v3.6c0 7.8-5 13.4-12.4 13.4-7.3 0-12.2-5.6-12.2-13.3z'}[a.face];
   const ears='M20.2 29.4c-2.6-1.2-4 .6-3.5 2.8.4 1.8 1.8 3.1 3.6 2.7M43.9 29.4c2.6-1.2 4 .6 3.5 2.8-.4 1.8-1.8 3.1-3.6 2.7';
   const body='M10.5 64c.8-8.2 7.6-13.4 16.4-14.6M37.2 49.4c8.8 1.2 15.6 6.4 16.4 14.6M28.4 43.6l-.3 6.4c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4l-.3-6.4';
+  const torso='M28.4 43.4l-.3 6.2c-8.4 1-16.8 5.6-17.6 14.4h43.2c-.8-8.8-9.2-13.4-17.6-14.4l-.3-6.2z';
   // hair: [back (behind head), front (over head)]
   const H={
    short:['','M19.8 28.2c-1.4-9.6 4.6-15.6 12.6-15.6 8.2 0 13.6 6.2 12 15.2-1.6-4.2-4.4-6.6-8.8-7.2-3.4-.4-6-1.6-7.8-3.6-1.6 3.4-4.8 6.6-8 11.2z'],
@@ -682,7 +676,7 @@ function avatar(a,size){
   const bg=washC?`<path d="M8 34c0-15 10-26 25-26 14 0 24 11 23 26-1 14-11 24-24 24C18 58 8 48 8 34z" style="fill:${washC};stroke:none" filter="url(#washs)" opacity=".85"/>`:'';
   return `<svg class="av" viewBox="0 0 64 64" width="${size||64}" height="${size||64}" aria-hidden="true">${bg}<g filter="url(#inks)">`+
    (H[0]?`<path class="f" d="${H[0]}"/>`:'')+
-   `<path class="b" d="${body}"/><path class="b" d="${ears}"/><path class="h" d="${head}"/>${blush}`+
+   `<path class="h" d="${torso}" style="stroke:none"/><path d="${body}"/><path class="b" d="${ears}"/><path class="h" d="${head}"/>${blush}`+
    (H[1]?`<path class="f" d="${H[1]}"/>`:'')+buzz+
    `<path d="${brows} ${eyes} ${lash} ${nose} ${mouth}"/>${dots.map(([x,y,r])=>`<circle class="f" cx="${x}" cy="${y}" r="${r}"/>`).join('')}${ring}${fillMouth}${ex}</g></svg>`;
 }
@@ -691,7 +685,10 @@ const PROF='mealprep.profiles.v1';
 const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)});
 function norm(d){const st={...JSON.parse(JSON.stringify(DEF)),...(d||{})};
   if(!Array.isArray(st.cook_win)||st.cook_win.length<7)st.cook_win=st.cook_minutes.map(t=>({breakfast:10,lunch:Math.floor((t||0)/2),dinner:(t||0)-Math.floor((t||0)/2)}));
-  if(!st.amounts||typeof st.amounts!=='object')st.amounts={};return st}
+  if(!st.amounts||typeof st.amounts!=='object')st.amounts={};
+  if(!Array.isArray(st.frozen)){st.frozen=st.have.filter(i=>/frozen/.test(i));st.have=st.have.filter(i=>!/frozen/.test(i));st.famounts={}}
+  for(const i of st.frozen)if(st.amounts[i]&&!st.famounts[i]){st.famounts[i]=st.amounts[i];delete st.amounts[i]}
+  if(!st.famounts||typeof st.famounts!=='object')st.famounts={};return st}
 let PS=null;try{PS=JSON.parse(localStorage.getItem(PROF)||'null')}catch(e){}
 if(!PS||!Array.isArray(PS.list)||!PS.list.length){let old={};try{old=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const id=uid();PS={active:id,list:[{id,name:'Me',avatar:{...AVDEF},data:old,updated_at:new Date(0).toISOString()}]}}
@@ -753,7 +750,7 @@ function scenario(){
     exclude_proteins:st.exclude_proteins,exclude_tags:st.exclude_tags,exclude_ingredients:st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean),
     must_include:st.picks.filter(p=>p.day==null).map(p=>p.id),
     pinned:pins(),
-    have_ingredients:st.have,have_amounts:amountsBase(),max_leftover_days:st.max_leftover_days,max_wasted_servings:st.max_wasted_servings,
+    have_ingredients:haveAll(),have_amounts:amountsBase(),max_leftover_days:st.max_leftover_days,max_wasted_servings:st.max_wasted_servings,
     max_servings_per_recipe:st.max_servings_per_recipe,max_same_recipe_per_day:st.max_same_recipe_per_day,seed:st.seed};
 }
 
@@ -771,7 +768,7 @@ function review(){
     ['Love',list([...st.prefer_proteins,...st.prefer_cuisines]),3],
     ['Skip',list([...st.exclude_proteins,...st.exclude_tags,...st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean)]),3],
     ['Dishes',list(st.picks.map(p=>recName(p.id)+(p.day!=null?` (${dayName(p.day)} ${p.meal})`:''))),4],
-    ['Fridge',list(st.have.map(i=>i+amtText(i))),FRIDGE]];
+    ['Fridge',list(st.have.map(i=>base(i)+amtText(i,'fridge'))),FRIDGE],['Freezer',list(st.frozen.map(i=>base(i)+amtText(i,'freezer'))),FRIDGE]];
   $('rv').innerHTML=rows.map(([k,v,p])=>`<div><dt class="lbl">${k}</dt><dd>${esc(v)}</dd><button type="button" data-go="${p}">Edit</button></div>`).join('');
 }
 
@@ -975,8 +972,8 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('[data-rmpick]');
   if(x){st.picks.splice(+x.dataset.rmpick,1);save();renderHits();renderPicks();return}
   const f=e.target.closest('[data-food]');
-  if(f){const v=f.dataset.food,i=st.have.indexOf(v);if(i<0){st.have.push(v);st.amounts[v]=st.amounts[v]||{q:'',u:unitsFor(v)[0]}}else{st.have.splice(i,1);delete st.amounts[v]}save();renderInside();return}
-  if(e.target.closest('[data-clear]')){const fz=side==='freezer';st.have.filter(i=>isFrozen(i)===fz).forEach(i=>delete st.amounts[i]);st.have=st.have.filter(i=>isFrozen(i)!==fz);save();renderInside()}
+  if(f){const v=f.dataset.food,b=box(side),i=b.list.indexOf(v);if(i<0){b.list.push(v);b.amt[v]=b.amt[v]||{q:'',u:unitsFor(v)[0]}}else{b.list.splice(i,1);delete b.amt[v]}save();renderInside();return}
+  if(e.target.closest('[data-clear]')){const b=box(side);st[b.key]=[];st[b.akey]={};save();renderInside()}
 });
 $('picks').addEventListener('change',e=>{
   const li=e.target.closest('li'),p=st.picks[+li.dataset.j],k=e.target.dataset.pk;
@@ -1166,12 +1163,14 @@ document.addEventListener('click',async e=>{
 /* ---------- the fridge page: a drawing with two doors ---------- */
 const UNIT={},CAT={};
 function indexItems(){for(const r of RECIPES)for(const g of r.ingredients)if(SHELF[g.category]!=null){UNIT[g.item]=g.unit;CAT[g.item]=g.category}}
-const isFrozen=i=>CAT[i]?CAT[i]==='frozen':/frozen/.test(i);
 let side='fridge';try{side=localStorage.getItem('mealprep.side')||'fridge'}catch(e){}
+// the fridge is st.have + st.amounts; the freezer is st.frozen + st.famounts. Same ingredients, either side or both.
+const box=s=>s==='freezer'?{list:st.frozen,amt:st.famounts,key:'frozen',akey:'famounts'}:{list:st.have,amt:st.amounts,key:'have',akey:'amounts'};
+const base=i=>i.replace(/\s*\(frozen\)/,'').replace(/^frozen\s+/,'');
+const shown=(i,s)=>s==='freezer'?`${base(i)} (frozen)`:base(i);
 function renderFridgeArt(){
-  const f=st.have.filter(isFrozen).length,r=st.have.length-f;
+  const f=st.frozen.length,r=st.have.length;
   $('frlF').textContent=`Freezer · ${f}`;$('frlR').textContent=`Fridge · ${r}`;
-  $('frNote').textContent=st.have.length?`${st.have.length} thing${st.have.length==1?'':'s'} inside for ${prof().name}.`:'Empty for now.';
   document.querySelectorAll('.door').forEach(d=>d.classList.remove('open'));
 }
 function openDoor(which){
@@ -1182,49 +1181,60 @@ function openDoor(which){
   d.classList.add('open');setTimeout(()=>show(INSIDE,true),520);
 }
 document.addEventListener('click',e=>{const d=e.target.closest('[data-door]');if(d){openDoor(d.dataset.door);return}
-  if(e.target.closest('#other')){side=side==='freezer'?'fridge':'freezer';try{localStorage.setItem('mealprep.side',side)}catch(e){};renderInside();scrollTo(0,0)}});
+  if(e.target.closest('#other')){side=side==='freezer'?'fridge':'freezer';try{localStorage.setItem('mealprep.side',side)}catch(e){};$('iq').value='';renderInside();$('count').textContent=side==='freezer'?'Freezer':'Fridge';scrollTo(0,0)}});
 
 /* ---------- inside: what's there, and how much ---------- */
 const LB=453.592;
 const unitsFor=i=>(UNIT[i]||'g')==='g'?['g','lb']:[UNIT[i]];
-function amountsBase(){const o={};for(const i of st.have){const a=st.amounts[i];if(a&&a.q!==''&&a.q!=null&&!isNaN(+a.q)&&+a.q>=0)o[i]=a.u==='lb'?+a.q*LB:+a.q}return o}
-const amtText=i=>{const a=st.amounts[i];return a&&a.q!==''&&a.q!=null?` ${a.q} ${a.u||UNIT[i]||''}`:''};
+const qty=a=>a&&a.q!==''&&a.q!=null&&!isNaN(+a.q)&&+a.q>=0?(a.u==='lb'?+a.q*LB:+a.q):null;
+function amountsBase(){  // both sides together; an item with no amount on either side counts as plenty
+  const o={};
+  for(const i of new Set([...st.have,...st.frozen])){
+    const parts=[st.have.includes(i)?qty(st.amounts[i]):0,st.frozen.includes(i)?qty(st.famounts[i]):0];
+    if(parts.every(x=>x!=null))o[i]=parts[0]+parts[1];
+  }
+  return o}
+const haveAll=()=>[...new Set([...st.have,...st.frozen])];
+const amtText=(i,s)=>{const a=box(s).amt[i];return a&&a.q!==''&&a.q!=null?` ${a.q} ${a.u||UNIT[i]||''}`:''};
 function renderInside(){
-  const fz=side==='freezer';
-  $('inN').textContent=fz?'The freezer':'The fridge';
-  $('inT').innerHTML=fz?'What\'s in the <em>freezer</em>?':'What\'s in the <em>fridge</em>?';
+  const fz=side==='freezer',b=box(side);
   $('other').textContent=fz?'Open the fridge →':'Open the freezer →';
   if(!RECIPES.length){$('inList').innerHTML='<li class="empty">Loading…</li>';$('inGrid').innerHTML='';return}
-  const mine=st.have.filter(i=>isFrozen(i)===fz);
-  $('inC').textContent=`In the ${fz?'freezer':'fridge'} · ${mine.length}`;
-  $('inList').innerHTML=mine.length?mine.map(i=>{const a=st.amounts[i]||{q:'',u:unitsFor(i)[0]},us=unitsFor(i);
-    return `<li><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span class="nm">${esc(i.replace(' (frozen)',''))}</span>
-      <input type="number" min="0" step="any" inputmode="decimal" placeholder="how much" value="${esc(a.q??'')}" data-amt="${esc(i)}" aria-label="How much ${esc(i)}" data-own>
+  $('inC').textContent=`In the ${fz?'freezer':'fridge'} · ${b.list.length}`;
+  $('inList').innerHTML=b.list.length?b.list.map(i=>{const a=b.amt[i]||{q:'',u:unitsFor(i)[0]},us=unitsFor(i);
+    return `<li><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span class="nm">${esc(shown(i,side))}</span>
+      <input type="number" min="0" step="any" inputmode="decimal" placeholder="amount" value="${esc(a.q??'')}" data-amt="${esc(i)}" aria-label="How much ${esc(shown(i,side))}" data-own>
       ${us.length>1?`<select data-unit="${esc(i)}" aria-label="Unit for ${esc(i)}" data-own>${us.map(u=>`<option${(a.u||us[0])===u?' selected':''}>${u}</option>`).join('')}</select>`:`<span class="u">${us[0]}</span>`}
-      <button type="button" class="x" data-food="${esc(i)}" aria-label="Remove ${esc(i)}">×</button></li>`}).join(''):'<li class="empty">Nothing in here yet. Tap items below.</li>';
+      <button type="button" class="x" data-food="${esc(i)}" aria-label="Remove ${esc(shown(i,side))}">×</button></li>`}).join(''):`<li class="empty">Nothing in the ${fz?'freezer':'fridge'} yet. Tap items below.</li>`;
   renderInGrid();
 }
 function renderInGrid(){
-  const fz=side==='freezer',q=($('iq').value||'').trim().toLowerCase(),have=new Set(st.have);
-  const items=Object.keys(CAT).filter(i=>isFrozen(i)===fz&&(!q||i.toLowerCase().includes(q)));
+  const q=($('iq').value||'').trim().toLowerCase(),have=new Set(box(side).list);
+  const items=Object.keys(CAT).filter(i=>!q||shown(i,side).toLowerCase().includes(q));
   $('inGrid').innerHTML=GROUPS.map(([title,cats])=>{
-    const its=items.filter(i=>cats.includes(CAT[i])).sort();if(!its.length)return'';
-    return `<div class="blk"><span class="lbl">${title}</span><div class="fridge">${its.map(i=>`<button type="button" class="food" data-food="${esc(i)}" aria-pressed="${have.has(i)}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span>${esc(i.replace(' (frozen)',''))}</span></button>`).join('')}</div></div>`}).join('')
+    const its=items.filter(i=>cats.includes(CAT[i])).sort((a,b)=>base(a).localeCompare(base(b)));if(!its.length)return'';
+    return `<div class="blk"><span class="lbl">${title}</span><div class="fridge">${its.map(i=>`<button type="button" class="food" data-food="${esc(i)}" aria-pressed="${have.has(i)}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span>${esc(base(i))}</span></button>`).join('')}</div></div>`}).join('')
     ||`<p class="empty">Nothing matches “${esc(q)}”.</p>`;
 }
 $('iq').addEventListener('input',renderInGrid);
-document.addEventListener('input',e=>{const a=e.target.closest('[data-amt]');if(a){const i=a.dataset.amt;st.amounts[i]={...(st.amounts[i]||{u:unitsFor(i)[0]}),q:a.value===''?'':+a.value};save()}});
-document.addEventListener('change',e=>{const u=e.target.closest('[data-unit]');if(u){const i=u.dataset.unit,a=st.amounts[i]||{q:''};
-  a.u=u.value;st.amounts[i]=a;save();renderInside()}});
+document.addEventListener('input',e=>{const a=e.target.closest('[data-amt]');if(a){const i=a.dataset.amt,m=box(side).amt;m[i]={...(m[i]||{u:unitsFor(i)[0]}),q:a.value===''?'':+a.value};save()}});
+document.addEventListener('change',e=>{const u=e.target.closest('[data-unit]');if(u){const i=u.dataset.unit,m=box(side).amt,a=m[i]||{q:''};
+  a.u=u.value;m[i]=a;save();renderInside()}});
 
-/* ---------- after a plan: take what it uses out of the fridge ---------- */
+/* ---------- after a plan: take what it uses out of the fridge (fridge first, then the freezer) ---------- */
 function useFridge(){
   const left=(last&&last.fridge&&last.fridge.left)||{};
   for(const [k,v] of Object.entries(left)){
-    const item=st.have.find(h=>h.toLowerCase()===k);if(!item)continue;
-    const a=st.amounts[item]||{u:unitsFor(item)[0]};
-    if(v<=(a.u==='pcs'?.05:0.5)){st.have=st.have.filter(h=>h!==item);delete st.amounts[item]}
-    else{a.q=a.u==='lb'?Math.round(v/LB*100)/100:a.u==='pcs'?Math.round(v*10)/10:Math.round(v);st.amounts[item]=a}
+    const item=haveAll().find(h=>h.toLowerCase()===k);if(!item)continue;
+    const inF=st.have.includes(item)?qty(st.amounts[item]):0,inZ=st.frozen.includes(item)?qty(st.famounts[item]):0;
+    let used=Math.max(0,(inF||0)+(inZ||0)-v);
+    for(const s of ['fridge','freezer']){
+      const b=box(s);if(!b.list.includes(item))continue;
+      const a=b.amt[item]||{u:unitsFor(item)[0]},have=qty(a)||0,take=Math.min(have,used);used-=take;
+      const rest=have-take;
+      if(rest<=(a.u==='pcs'?.05:0.5)){st[b.key]=st[b.key].filter(h=>h!==item);delete st[b.akey][item]}
+      else{a.q=a.u==='lb'?Math.round(rest/LB*100)/100:a.u==='pcs'?Math.round(rest*10)/10:Math.round(rest);st[b.akey][item]=a}
+    }
   }
   last.fridge.applied=true;save();
 }
