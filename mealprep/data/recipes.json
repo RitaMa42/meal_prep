@@ -6114,6 +6114,92 @@
     }
    ],
    "source": "https://www.themealdb.com/meal/53253"
+  },
+  {
+   "id": "r97",
+   "name": "Fried eggs and toast",
+   "protein": "eggs",
+   "cuisine": "american",
+   "meal_types": [
+    "breakfast"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 8,
+   "leftover_days": 0,
+   "nutrition_per_serving": {
+    "kcal": 330,
+    "protein_g": 16,
+    "carbs_g": 20,
+    "fat_g": 20
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "bread",
+     "qty_per_serving": 1,
+     "unit": "pcs",
+     "category": "bread"
+    },
+    {
+     "item": "butter",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "dairy"
+    },
+    {
+     "item": "salt",
+     "qty_per_serving": 1,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "black pepper",
+     "qty_per_serving": 0.5,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
+  },
+  {
+   "id": "r98",
+   "name": "Boiled eggs",
+   "protein": "eggs",
+   "cuisine": "other",
+   "meal_types": [
+    "breakfast"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 6,
+   "active_minutes": 12,
+   "leftover_days": 4,
+   "nutrition_per_serving": {
+    "kcal": 155,
+    "protein_g": 13,
+    "carbs_g": 1,
+    "fat_g": 11
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "salt",
+     "qty_per_serving": 1,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
   }
  ]
 }
