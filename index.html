@@ -221,7 +221,9 @@ details.buy>div{padding-top:4px}
 .wd li{padding:7px 0;border-top:1px solid var(--hair);font-size:14.5px;line-height:1.35}
 .wd li .lbl{display:block;margin-bottom:2px}
 .wd li.k{font-weight:600}
-.wd li.k .lbl{color:var(--acc)}
+/* hand-drawn highlighter strokes: light red marks each cook, yellow marks a shopping day */
+.wd .lbl.hl{display:block;width:fit-content;color:var(--ink);padding:1px 7px 1px 5px;margin-left:-5px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'><path d='M2 9.5C1 6 4 3.6 9 3.8c14 .5 30-1.2 46-.6 14 .4 28-.6 40 .4 3 .3 4.6 2.6 4 5.6-.5 3.4-1 6.2-4.6 6.8-12 1.6-27 .4-41 .9-15 .5-31 1.6-44-.1C5.6 16.4 2.6 13.6 2 9.5z' fill='%23b23a26' fill-opacity='.2'/><path d='M6 6.2c20-1 50-.8 86 .2' stroke='%23b23a26' stroke-opacity='.12' stroke-width='2' fill='none'/></svg>") center/100% 100% no-repeat}
+.wd .lbl.hl.buy{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'><path d='M2 9.5C1 6 4 3.6 9 3.8c14 .5 30-1.2 46-.6 14 .4 28-.6 40 .4 3 .3 4.6 2.6 4 5.6-.5 3.4-1 6.2-4.6 6.8-12 1.6-27 .4-41 .9-15 .5-31 1.6-44-.1C5.6 16.4 2.6 13.6 2 9.5z' fill='%23e8c440' fill-opacity='.45'/><path d='M6 6.2c20-1 50-.8 86 .2' stroke='%23e8c440' stroke-opacity='.25' stroke-width='2' fill='none'/></svg>")}
 .wd .old{font-family:Caveat,cursive;font-size:18px;color:var(--mute);margin-left:4px}
 .shop{columns:3 240px;column-gap:40px}
 .trip{break-inside:avoid;margin:10px 0 22px}
@@ -254,12 +256,12 @@ details.buy>div{padding-top:4px}
 :root{--hd:112px}
 .hr{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .me{display:flex;gap:10px;align-items:center}
-.ib{display:grid;place-items:center;width:42px;height:42px;border-bottom:1px solid transparent;color:var(--ink)}
+.ib{display:grid;place-items:end center;width:42px;height:42px;padding-bottom:3px;border-bottom:1px solid transparent;color:var(--ink)}
 .ib[aria-current=page]{border-bottom-color:var(--ink)}
 /* the three header buttons draw at one size: each icon's viewBox is cropped to its drawing, lines stay 1.2px like the avatar */
 .ib svg.ic{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.2px;stroke-linecap:round;stroke-linejoin:round}
 .ib svg.ic path{vector-effect:non-scaling-stroke}
-.ib .av{width:40px;height:40px;stroke-width:1.9}
+.ib .av{width:36px;height:36px;stroke-width:2}
 .av{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .av .f{fill:var(--ink)}.av .h,.av .b{fill:var(--bg)}
 .sync-dot{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:2px;vertical-align:top}
@@ -383,7 +385,7 @@ details.buy>div{padding-top:4px}
 <header>
   <a class="mark" href="#start" aria-label="Prep, home">Prep<span class="dot">.</span></a>
   <div class="hr">
-    <div class="me"><button type="button" class="ib" id="frBtn" data-go="7" aria-label="Your fridge"><svg class="ic" viewBox="1.6 1.8 21 21" aria-hidden="true"><path d="M5.6 4.2c0-.9.5-1.4 1.4-1.4h10c.9 0 1.4.5 1.4 1.4v15.8c0 .9-.5 1.4-1.4 1.4H7c-.9 0-1.4-.5-1.4-1.4zM12 2.8v18.6M9.8 9v3.4M14.2 9v3.4M7.6 21.4v1M16.4 21.4v1"/></svg></button><button type="button" class="ib" id="bkBtn" data-go="10" aria-label="My recipes" title="My recipes"><svg class="ic" viewBox="2.3 2.5 19.4 19.4" aria-hidden="true"><path d="M12 6.4c-2.3-1.7-5.1-2.1-8.2-1.7l.2 13.9c3-.5 5.8-.1 8 1.7 2.3-1.8 5.1-2.2 8.1-1.7l-.1-13.9c-3-.4-5.8 0-8 1.7zM12 6.4v13.9M6.2 8.8c1.4-.1 2.7.2 3.8.7M6.2 11.8c1.4-.1 2.7.2 3.8.7M14 9.4c1.1-.5 2.4-.8 3.8-.7"/></svg></button><button type="button" class="ib" id="meBtn" data-go="9" aria-label="Profile"></button></div>
+    <div class="me"><button type="button" class="ib" id="frBtn" data-go="7" aria-label="Your fridge"><svg class="ic" viewBox="1.6 1.8 21 21" aria-hidden="true"><path d="M5.6 4.2c0-.9.5-1.4 1.4-1.4h10c.9 0 1.4.5 1.4 1.4v15.8c0 .9-.5 1.4-1.4 1.4H7c-.9 0-1.4-.5-1.4-1.4zM12 2.8v18.6M9.8 9v3.4M14.2 9v3.4M7.6 21.4v1M16.4 21.4v1"/></svg></button><button type="button" class="ib" id="bkBtn" data-go="10" aria-label="My recipes" title="My recipes"><svg class="ic" viewBox="2.3 1.4 19.4 19.4" aria-hidden="true"><path d="M12 6.4c-2.3-1.7-5.1-2.1-8.2-1.7l.2 13.9c3-.5 5.8-.1 8 1.7 2.3-1.8 5.1-2.2 8.1-1.7l-.1-13.9c-3-.4-5.8 0-8 1.7zM12 6.4v13.9M6.2 8.8c1.4-.1 2.7.2 3.8.7M6.2 11.8c1.4-.1 2.7.2 3.8.7M14 9.4c1.1-.5 2.4-.8 3.8-.7"/></svg></button><button type="button" class="ib" id="meBtn" data-go="9" aria-label="Profile"></button></div>
     <nav id="steps" aria-label="Pages"></nav>
   </div>
 </header>
@@ -1000,8 +1002,8 @@ function result(){
   const c=r.check,ok=!c.violations.length,cooks=r.days.reduce((n,d)=>n+d.cook.length,0);
   const wk=r.days.map((d,di)=>{
     const used=d.cook.reduce((n,k)=>n+k.minutes,0);
-    const li=[...(d.shop.length||d.check?[`<li><details class="buy"><summary><span class="lbl">${T('Shop','采购')}</span><small>${T(`${d.shop.length} item${d.shop.length==1?'':'s'}`,`${d.shop.length} 样`)}</small></summary><div>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">${T('Check you have: ','确认家里有：')}${esc(LIST(d.check))}</small>`:''}</div></details></li>`]:[]),
-      ...d.cook.map(k=>`<li class="k"><span class="lbl">${k.before?T('Cook before '+k.before,Wd(k.before)+'前做'):T('Cook','做')} · ${k.minutes} ${T('min','分钟')}</span>${esc(k.name)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">${T('optional: ','可选：')}${esc(LIST(k.optional))}</small>`:''}</li>`),
+    const li=[...(d.shop.length||d.check?[`<li><details class="buy"><summary><span class="lbl hl buy">${T('Shop','采购')}</span><small>${T(`${d.shop.length} item${d.shop.length==1?'':'s'}`,`${d.shop.length} 样`)}</small></summary><div>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">${T('Check you have: ','确认家里有：')}${esc(LIST(d.check))}</small>`:''}</div></details></li>`]:[]),
+      ...d.cook.map(k=>`<li class="k"><span class="lbl hl">${T('Cook','做')} · ${k.minutes} ${T('min','分钟')}</span>${esc(k.name)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">${T('optional: ','可选：')}${esc(LIST(k.optional))}</small>`:''}</li>`),
       ...d.eat.map(m=>v?`<li><span class="lbl">${Wd(m.meal)}</span>${esc(m.name)}${m.age?`<span class="old">${T('day '+m.age,'第 '+m.age+' 天')}</span>`:''}</li>`:`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${Wd(m.meal)}${swapped(di,m.meal)?T(' · your swap',' · 你换的'):''}<i>${T('swap','换')}</i></span>${esc(m.name)}${m.age?`<span class="old">${T('day '+m.age,'第 '+m.age+' 天')}</span>`:''}</button></li>`)];
     return `<article class="wd"><h3>${esc(d.name)}<small>${d.budget>=NOLIMIT?`${used} ${T('MIN','分钟')} · ${T('COOK DAY','做饭日')}`:`${used}/${d.budget} ${T('MIN','分钟')}`}</small></h3><ul>${li.join('')}</ul></article>`}).join('');
   const shop=r.shopping.map((t,ti)=>`<div class="trip"><h3>${esc(t.title)}</h3>${t.items.map((x,i)=>`<label><input type="checkbox"><span>${esc(x.item)}</span><span class="q">${esc(fmtQ(x.qty,x.unit))}</span></label>`).join('')}</div>`).join('');
@@ -1221,7 +1223,7 @@ const avDraw=avatar;
 function renderHeader(){
   const p=prof();
   // the header draws the blank person like the fridge and book: same ink, size and line
-  $('meBtn').innerHTML=p.avatar&&p.avatar.blank?'<svg class="ic" viewBox="6.6 13.9 51 51" aria-hidden="true"><path d="M32.2 15.4c6.4 0 10.8 5 10.6 11.6-.2 7.4-4.8 13-10.6 13s-10.6-5.6-10.8-13c-.2-6.6 4.4-11.6 10.8-11.6z"/><path d="M11 63c1.2-9.6 9.4-15.4 21.2-15.4S52 53.4 53.2 63"/></svg>':avDraw(p.avatar,40);
+  $('meBtn').innerHTML=p.avatar&&p.avatar.blank?'<svg class="ic" viewBox="6.6 12.6 51 51" aria-hidden="true"><path d="M32.2 15.4c6.4 0 10.8 5 10.6 11.6-.2 7.4-4.8 13-10.6 13s-10.6-5.6-10.8-13c-.2-6.6 4.4-11.6 10.8-11.6z"/><path d="M11 63c1.2-9.6 9.4-15.4 21.2-15.4S52 53.4 53.2 63"/></svg>':avDraw(p.avatar,36);
   $('meBtn').setAttribute('aria-label',`Profile: ${p.name}`);
   $('meBtn').toggleAttribute('aria-current',cur===ME);if(cur===ME)$('meBtn').setAttribute('aria-current','page');
   $('bkBtn').toggleAttribute('aria-current',cur===BOOK);if(cur===BOOK)$('bkBtn').setAttribute('aria-current','page');$('bkBtn').setAttribute('aria-label',T('My recipes','我的菜谱'));$('bkBtn').title=T('My recipes','我的菜谱');
