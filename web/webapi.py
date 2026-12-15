@@ -306,3 +306,44 @@ def alternatives(sc: Scenario, fixes=(), want: int = 3, budget: float = 10.0, no
             seen_pairs.add((a_kind, b_kind))
             found.append(_summary(f"{a_label}, and {b_label[0].lower() + b_label[1:]}", {**a_patch, **b_patch}, plan))
     return found
+
+
+def slot_options(request_json: str) -> str:
+    """Every dish that can take one meal's place and still give a valid week.
+
+    request: {"scenario": {...}, "day": 0, "meal": "lunch", "current": [{"day", "meal", "id"}, ...]}
+    Each choice is tried first with the rest of the current week fixed ("keeps": true), and only if
+    that fails with the rest of the week re-planned around it ("keeps": false). Dishes that can't give
+    a valid week either way are left out.
+    """
+    req = json.loads(request_json)
+    raw = req["scenario"]
+    sc = Scenario(**{k: v for k, v in raw.items() if k in FIELDS})
+    slot = (int(req["day"]), req["meal"])
+    current = {(int(c["day"]), c["meal"]): c["id"] for c in req.get("current", [])}
+    base = [p for p in sc.pinned if (p["day"], p["meal"]) != slot]
+    taken = {(p["day"], p["meal"]) for p in base}
+    keep = base + [{"day": d, "meal": m, "recipe_id": rid} for (d, m), rid in current.items()
+                   if (d, m) != slot and (d, m) not in taken]
+    csp = MealSelectionCSP(replace(sc, must_include=[], pinned=base), RECIPES, SHELF)
+    ids = sorted({v[0] for v in csp.domains.get(slot, [])} - {current.get(slot)},
+                 key=lambda r: (RECIPES[r].name.lower()))
+    t0, budget = time.perf_counter(), float(req.get("budget", 12.0))
+    out, skipped = [], 0
+    for rid in ids:
+        pin = {"day": slot[0], "meal": slot[1], "recipe_id": rid}
+        plan = _try(replace(sc, pinned=keep + [pin]), {}, 2_000)
+        keeps = plan is not None
+        if not keeps:
+            if time.perf_counter() - t0 > budget:
+                skipped += 1
+                continue
+            plan = _try(replace(sc, pinned=base + [pin]), {}, 4_000)
+        if plan is None:
+            continue
+        r = RECIPES[rid]
+        out.append({"id": rid, "name": r.name, "zh": r.name_zh, "minutes": r.active_minutes, "kcal": r.kcal,
+                    "protein_g": r.protein_g, "protein": r.protein, "keeps": keeps})
+    out.sort(key=lambda o: (not o["keeps"], o["name"].lower()))
+    return json.dumps({"day": slot[0], "meal": slot[1], "options": out, "unchecked": skipped,
+                       "keep_pins": keep})

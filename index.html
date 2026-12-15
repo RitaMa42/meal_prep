@@ -96,6 +96,18 @@ figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:12px;al
 }
 
 .buy .it{display:block;font-size:14px;line-height:1.45}
+.wd button.eat{display:block;width:100%;text-align:left;font:inherit;line-height:1.35;padding:0;cursor:pointer}
+.wd button.eat .lbl i{font-style:normal;float:right;opacity:0;transition:opacity .2s;color:var(--acc)}
+.wd button.eat:hover .lbl i,.wd button.eat:focus-visible .lbl i,.wd button.eat.sel .lbl i{opacity:1}
+.wd button.eat.sel{text-decoration:underline;text-underline-offset:4px}
+.swaphint{margin:0 0 10px}
+.swapbox{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;max-width:760px}
+.swapbox .sh{display:flex;justify-content:space-between;align-items:center}
+.swapbox .sh .num{margin:0}
+.swapbox .x{font-size:22px;min-width:36px;min-height:36px}
+.swapbox .lbl{margin-top:18px}
+.swapbox .alts{list-style:none;padding:0;margin:6px 0 0;border-top:1px solid var(--line)}
+.swapbox input[type=search]{width:100%;margin-top:12px}
 .zh{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;font-size:.82em;color:var(--mute);margin-left:.35em;font-style:normal}
 .opt{display:block;font:400 12px Inter,sans-serif;color:var(--mute);margin-top:2px}
 /* fields */
@@ -519,7 +531,7 @@ function scenario(){
     min_protein_g:st.min_protein_g,min_kcal:st.min_kcal,max_kcal:st.max_kcal,prefer_proteins:st.prefer_proteins,prefer_cuisines:st.prefer_cuisines,
     exclude_proteins:st.exclude_proteins,exclude_tags:st.exclude_tags,exclude_ingredients:st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean),
     must_include:st.picks.filter(p=>p.day==null).map(p=>p.id),
-    pinned:st.picks.filter(p=>p.day!=null&&p.day<st.days&&st.meals.includes(p.meal)).map(p=>({day:p.day,meal:p.meal,recipe_id:p.id})),
+    pinned:pins(),
     have_ingredients:st.have,max_leftover_days:st.max_leftover_days,max_wasted_servings:st.max_wasted_servings,
     max_servings_per_recipe:st.max_servings_per_recipe,max_same_recipe_per_day:st.max_same_recipe_per_day,seed:st.seed};
 }
@@ -580,12 +592,19 @@ document.querySelector('main').addEventListener('input',e=>{if(e.target.matches(
 document.querySelector('main').addEventListener('change',e=>{read();if(e.target.id==='ndays'||e.target.id==='startday'||e.target.closest('#meals'))renderWeek()});
 
 /* planning */
-function plan(){
+function pins(extra){
+  const ok=p=>p.day!=null&&p.day<st.days&&st.meals.includes(p.meal),out=new Map();
+  for(const p of st.picks.filter(ok))out.set(p.day+p.meal,{day:p.day,meal:p.meal,recipe_id:p.id});
+  for(const p of (st.swaps||[]).filter(ok))out.set(p.day+p.meal,{day:p.day,meal:p.meal,recipe_id:p.id});
+  for(const p of Array.isArray(extra)?extra:[])out.set(p.day+p.meal,p);
+  return [...out.values()];
+}
+function plan(extra){
   if(!py)return;
   if(!st.meals.length){last={status:'error',reason:['Pick at least one meal to plan on page 01.']};result();show(PLAN,true);return}
   $('go').disabled=true;$('go').innerHTML='Planning…';
   setTimeout(()=>{
-    try{last=JSON.parse(py.globals.get('make_plan')(JSON.stringify(scenario())))}catch(err){last={status:'error',reason:[String(err.message||err).split('\n').filter(Boolean).pop()]}}
+    try{const sc=scenario();if(Array.isArray(extra))sc.pinned=pins(extra);last=JSON.parse(py.globals.get('make_plan')(JSON.stringify(sc)))}catch(err){last={status:'error',reason:[String(err.message||err).split('\n').filter(Boolean).pop()]}}
     $('go').disabled=false;$('go').innerHTML='Make my plan&nbsp;&nbsp;→';
     result();show(PLAN,true);
   },40);
@@ -600,11 +619,11 @@ function result(){
     return;
   }
   const c=r.check,ok=!c.violations.length,cooks=r.days.reduce((n,d)=>n+d.cook.length,0);
-  const wk=r.days.map(d=>{
+  const wk=r.days.map((d,di)=>{
     const used=d.cook.reduce((n,k)=>n+k.minutes,0);
     const li=[...(d.shop.length||d.check?[`<li class="buy"><span class="lbl">Shop</span>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">Check you have: ${esc(d.check.join(', '))}</small>`:''}</li>`]:[]),
       ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook${k.before?' before '+k.before:''} · ${k.minutes} min</span>${esc(k.name)}${zh(k.zh)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">optional: ${esc(k.optional.join(', '))}</small>`:''}</li>`),
-      ...d.eat.map(m=>`<li><span class="lbl">${m.meal}</span>${esc(m.name)}${zh(m.zh)}${m.age?`<span class="old">day ${m.age}</span>`:''}</li>`)];
+      ...d.eat.map(m=>`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${m.meal}${swapped(di,m.meal)?' · your swap':''}<i>swap</i></span>${esc(m.name)}${zh(m.zh)}${m.age?`<span class="old">day ${m.age}</span>`:''}</button></li>`)];
     return `<article class="wd"><h3>${esc(d.name)}<small>${used}/${d.budget} MIN</small></h3><ul>${li.join('')}</ul></article>`}).join('');
   const shop=r.shopping.map((t,ti)=>`<div class="trip"><h3>${esc(t.title)}</h3>${t.items.map((x,i)=>`<label><input type="checkbox"><span>${esc(x.item)}</span><span class="q">${esc(fmtQ(x.qty,x.unit))}</span></label>`).join('')}</div>`).join('');
   const pm=Math.max(st.min_protein_g||0,...r.nutrition.map(n=>n.protein_g))*1.15,km=Math.max(st.max_kcal||0,...r.nutrition.map(n=>n.kcal))*1.08;
@@ -612,12 +631,13 @@ function result(){
   o.innerHTML=`<div class="rh"><div><span class="num">07 — Your plan</span><h2 class="ttl">The week, <em>planned</em>.</h2></div>
     <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="vw">Week</button><button type="button" role="tab" aria-selected="false" data-v="vs">Shopping</button><button type="button" role="tab" aria-selected="false" data-v="vn">Nutrition</button></div></div>
     <div class="stats"><div><b>${ok?'All rules met':c.violations.length+' issues'}</b><span class="lbl">checked by the validator</span></div><div><b>${two(c.trips)}</b><span class="lbl">grocery trips</span></div><div><b>${two(cooks)}</b><span class="lbl">times cooking</span></div><div><b>${two(c.wasted)}</b><span class="lbl">wasted servings</span></div></div>
-    <div class="view on" id="vw"><div class="wk">${wk}</div></div>
+    <div class="view on" id="vw"><p class="hand swaphint">Don't fancy a meal? Tap it for other dishes that fit.</p><div class="wk">${wk}</div><div id="swap"></div></div>
     <div class="view" id="vs"><div class="shop">${shop}</div></div>
     <div class="view" id="vn"><div class="nut"><div><p class="lbl">Protein · line is your goal</p>${bars('protein_g',pm,st.min_protein_g,' g')}</div><div><p class="lbl">Calories · line is your cap</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">Nutrition per serving is a rough estimate.</p></div>
-    <div class="acts"><button type="button" id="again">Another plan</button><button type="button" data-go="1">Edit my week</button><button type="button" data-go="5">Edit my fridge</button></div>
+    <div class="acts"><button type="button" id="again">Another plan</button>${(st.swaps||[]).length?`<button type="button" id="unswap">Undo my swaps (${st.swaps.length})</button>`:''}<button type="button" data-go="1">Edit my week</button><button type="button" data-go="5">Edit my fridge</button></div>
     <p class="lbl" style="margin-top:18px">Planned in ${c.seconds}s · ${c.nodes} search steps</p>`;
   $('again').addEventListener('click',()=>{st.seed=(st.seed||0)+1;save();plan()});
+  if($('unswap'))$('unswap').addEventListener('click',()=>{st.swaps=[];save();plan()});
   ok||o.insertAdjacentHTML('beforeend',`<ul class="fail">${c.violations.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`);
 }
 
@@ -755,8 +775,8 @@ $('dq').addEventListener('input',renderHits);
 
 function applyPatch(pt){
   for(const [k,v] of Object.entries(pt)){
-    if(k==='drop_pick')st.picks=st.picks.filter(p=>p.id!==v);
-    else if(k==='drop_picks')st.picks=st.picks.filter(p=>!v.includes(p.id));
+    if(k==='drop_pick'){st.picks=st.picks.filter(p=>p.id!==v);st.swaps=(st.swaps||[]).filter(p=>p.id!==v)}
+    else if(k==='drop_picks'){st.picks=st.picks.filter(p=>!v.includes(p.id));st.swaps=(st.swaps||[]).filter(p=>!v.includes(p.id))}
     else if(k==='shop_day')st.shop[v]=true;
     else if(k==='cook_minutes')v.forEach((m,i)=>st.cook_minutes[i]=m);
     else if(k==='cook_windows')v.forEach((w,i)=>Object.assign(st.cook_win[i],w));
@@ -764,6 +784,46 @@ function applyPatch(pt){
   }
   save();fill();
 }
+// Swap one meal: list every dish that still gives a valid week
+const swapped=(d,m)=>(st.swaps||[]).some(p=>p.day===d&&p.meal===m);
+let swapRes=null;
+function openSwap(day,meal){
+  const box=$('swap'),dn=last.days[day].name;
+  document.querySelectorAll('.eat').forEach(b=>b.classList.toggle('sel',+b.dataset.swap===day&&b.dataset.meal===meal));
+  box.innerHTML=`<div class="swapbox"><div class="sh"><span class="num">${esc(dn)} ${meal}</span><button type="button" class="x" id="swapx" aria-label="Close">×</button></div><p class="intro">Finding every dish that fits here…</p></div>`;
+  scrollTo({top:box.getBoundingClientRect().top+scrollY-90});
+  setTimeout(()=>{
+    const current=last.days.flatMap((d,i)=>d.eat.map(e=>({day:i,meal:e.meal,id:e.id})));
+    try{swapRes=JSON.parse(py.globals.get('slot_options')(JSON.stringify({scenario:scenario(),day,meal,current})))}catch(err){swapRes={options:[],error:String(err.message||err)}}
+    renderSwap(dn,meal,'');
+    scrollTo({top:$('swap').getBoundingClientRect().top+scrollY-90});
+  },40);
+}
+function renderSwap(dn,meal,q){
+  const o=swapRes,box=$('swap');if(!o)return;
+  const opts=o.options.filter(x=>!q||(x.name+' '+(x.zh||'')+' '+x.protein).toLowerCase().includes(q));
+  const row=x=>`<li><span>${esc(x.name)}${zh(x.zh)}<small>${esc(x.protein)} · ${x.minutes} min · ${Math.round(x.kcal)} kcal · ${Math.round(x.protein_g)} g protein</small></span><button type="button" data-pickswap="${esc(x.id)}" data-keeps="${x.keeps?1:0}">Swap in&nbsp;&nbsp;→</button></li>`;
+  const keep=opts.filter(x=>x.keeps),move=opts.filter(x=>!x.keeps);
+  box.innerHTML=`<div class="swapbox"><div class="sh"><span class="num">${esc(dn)} ${meal} · ${o.options.length} dish${o.options.length==1?'':'es'} fit</span><button type="button" class="x" id="swapx" aria-label="Close">×</button></div>
+    ${o.options.length>8?`<input id="swapq" type="search" placeholder="Search these dishes" value="${esc(q)}" aria-label="Search dishes for this meal">`:''}
+    ${o.options.length?'':`<p class="intro">${o.error?esc(o.error):'No other dish fits this meal with the rest of your rules.'}</p>`}
+    ${keep.length?`<p class="lbl">Keeps the rest of your week</p><ul class="alts">${keep.map(row).join('')}</ul>`:''}
+    ${move.length?`<p class="lbl">Fits, but other meals move around it</p><ul class="alts">${move.map(row).join('')}</ul>`:''}
+    ${o.unchecked?`<p class="hand">${o.unchecked} more weren't checked in time.</p>`:''}</div>`;
+  const qi=$('swapq');if(qi){qi.addEventListener('input',()=>{const v=qi.value.toLowerCase();renderSwap(dn,meal,v);const n=$('swapq');n.focus();n.setSelectionRange(v.length,v.length)})}
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-swap]');if(s&&last&&last.status==='ok'){openSwap(+s.dataset.swap,s.dataset.meal);return}
+  if(e.target.closest('#swapx')){$('swap').innerHTML='';document.querySelectorAll('.eat.sel').forEach(b=>b.classList.remove('sel'));return}
+  const p=e.target.closest('[data-pickswap]');
+  if(p&&swapRes){
+    const day=swapRes.day,meal=swapRes.meal,id=p.dataset.pickswap;
+    st.swaps=(st.swaps||[]).filter(x=>!(x.day===day&&x.meal===meal)).concat([{day,meal,id}]);save();
+    p.textContent='Planning…';
+    const keep=p.dataset.keeps==='1'?swapRes.keep_pins.concat([{day,meal,recipe_id:id}]):null;
+    plan(keep);
+  }
+});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(b&&last&&last.alternatives){b.textContent='Planning…';applyPatch(last.alternatives[+b.dataset.alt].patch);plan()}});
 /* boot */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -779,7 +839,7 @@ async function boot(){
   const all=[...FILES.map(f=>[SRC.pkg+f+'.py',`/app/mealprep/${f}.py`]),[SRC.pkg+'data/recipes.json','/app/mealprep/data/recipes.json'],[SRC.pkg+'data/shelf_life.json','/app/mealprep/data/shelf_life.json'],[SRC.api,'/app/webapi.py'],['web/diagnose.py','/app/diagnose.py']];
   const txt=await Promise.all(all.map(([s])=>get(s)));
   all.forEach(([,d],i)=>FS.writeFile(d,txt[i]));
-  py.runPython("import sys; sys.path.insert(0,'/app'); from webapi import make_plan");
+  py.runPython("import sys; sys.path.insert(0,'/app'); from webapi import make_plan, slot_options");
   $('go').disabled=false;$('load').textContent='Ready';
 }
 const fail=()=>{if(!py||$('go').disabled)$('load').textContent='The planner could not load here. Check your connection and reload.'};

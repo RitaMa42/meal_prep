@@ -46,3 +46,25 @@ def test_several_dish_picks_get_a_plan_without_them():
                 exclude_tags=["soup", "noodles"])
     assert out["status"] == "no_solution"
     assert any(a["patch"].get("drop_picks") for a in out["alternatives"]) or len(out["alternatives"]) >= 1
+
+
+def test_swap_choices_all_give_a_valid_week():
+    """Every dish offered for a meal really works there, and the dish already there isn't offered."""
+    week = {k: v for k, v in WEEK.items() if k != "must_include"}
+    week["shop_days"] = [0, 2, 6]
+    plan = json.loads(webapi.make_plan(json.dumps(week)))
+    assert plan["status"] == "ok"
+    current = [{"day": d, "meal": e["meal"], "id": e["id"]} for d, day in enumerate(plan["days"]) for e in day["eat"]]
+    there = next(c["id"] for c in current if c["day"] == 1 and c["meal"] == "dinner")
+    out = json.loads(webapi.slot_options(json.dumps({"scenario": week, "day": 1, "meal": "dinner",
+                                                     "current": current})))
+    assert out["options"] and there not in {o["id"] for o in out["options"]}
+    for o in out["options"][:6] + out["options"][-3:]:
+        pin = {"day": 1, "meal": "dinner", "recipe_id": o["id"]}
+        pins = out["keep_pins"] + [pin] if o["keeps"] else [pin]
+        swapped = json.loads(webapi.make_plan(json.dumps({**week, "pinned": pins})))
+        assert swapped["status"] == "ok", o["name"]
+        assert next(e["id"] for e in swapped["days"][1]["eat"] if e["meal"] == "dinner") == o["id"]
+        if o["keeps"]:  # the rest of the week is unchanged
+            assert [e["id"] for d in swapped["days"] for e in d["eat"]] == \
+                   [o["id"] if (c["day"], c["meal"]) == (1, "dinner") else c["id"] for c in current]
