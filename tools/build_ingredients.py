@@ -37,11 +37,17 @@ FIX = {
     "pork belly": (518, 9.3, 0, 53), "pork loin": (172, 21, 0, 9), "pork tenderloin": (120, 21, 0, 3.5),
     "lamb leg": (230, 18, 0, 17), "lamb shoulder": (264, 17, 0, 21), "lamb chops": (282, 17, 0, 23),
     "rack of lamb": (300, 16, 0, 26), "lamb shank": (200, 19, 0, 13), "ground lamb": (282, 16.6, 0, 23.4),
+    "yellow bean paste": (150, 12, 15, 5),
     "whole chicken": (215, 18.6, 0, 15), "chicken tenders": (120, 22.5, 0, 2.6), "turkey breast": (114, 23.7, 0, 1.5),
 }
 # grams in one piece, for items counted in pieces (and to let "2 tomatoes" work for items weighed in grams)
 EACH = {"eggs": 50, "century eggs": 60, "lemon": 60, "lime": 45, "tortilla": 45, "bread": 35, "banana": 120,
-        "pita bread": 60, "bell pepper": 150, "green pepper": 150, "zucchini": 200, "potato": 200}
+        "pita bread": 60, "bell pepper": 150, "green pepper": 150, "zucchini": 200, "potato": 200,
+        # so a recipe can say "1 broccoli", "2 bok choy", "a bunch of cilantro", "1 steak", "a block of tofu"
+        "bok choy": 100, "broccoli": 300, "cabbage": 900, "lettuce": 300, "romaine": 300, "chinese broccoli": 250,
+        "choy sum": 250, "spinach": 250, "lotus root": 300, "firm tofu": 400, "ginger": 30, "cilantro": 30,
+        "parsley": 30, "basil": 20, "mint": 20, "thai basil": 20, "ribeye": 300, "tenderloin": 200,
+        "turkey breast": 500, "squid": 150, "pork chop": 180, "sirloin steak": 250, "strip steak": 280}
 # common foods no recipe uses yet: (category, unit)
 EXTRA = {
     "shallot": ("seasoning", "g"), "red onion": ("seasoning", "g"), "couscous": ("pantry", "g"),
@@ -51,6 +57,7 @@ EXTRA = {
     "white fish": ("fish_raw", "g"), "tuna": ("fish_raw", "g"), "yogurt": ("dairy", "g"), "mozzarella": ("cheese", "g"),
     "basmati rice": ("pantry", "g"), "avocado": ("vegetables", "g"), "apple": ("fruit", "g"),
     "almonds": ("pantry", "g"), "cashews": ("pantry", "g"), "ketchup": ("pantry", "g"), "sesame oil": ("pantry", "ml"),
+    "yellow bean paste": ("pantry", "g"),
 }
 MEAT_CUTS = {
     "poultry_raw": ["chicken breast", "chicken thigh", "chicken drumsticks", "chicken wings", "whole chicken",
@@ -95,7 +102,7 @@ def build() -> dict:
         v["n"] = [round(x, 1) for x in n]
         m = N.match_food(k)
         each = EACH.get(k) or (N.PIECE_G.get(m) if m else None)
-        if each and k not in ("cabbage", "lettuce"):
+        if each:
             v["each"] = each
     if missing:
         raise SystemExit(f"no nutrition for: {missing}")

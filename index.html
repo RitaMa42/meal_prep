@@ -327,10 +327,17 @@ details.buy>div{padding-top:4px}
 .days .pre-custom{font:500 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .days .mins{font:400 18px 'Bodoni Moda',serif;color:var(--mute)}
 .bked .bkname{font-size:30px;margin-bottom:6px}
+.bked .amts input:disabled{visibility:hidden}
 .bked .amts li.own .nm::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:middle}
 .bksent{font:400 18px/2 'Bodoni Moda',serif;margin:14px 0 0}.bksent input{width:2.6em;font-size:18px;min-height:30px;text-align:center}
 .bked .toggles{padding:4px 0 8px}
-.paste.more{margin-top:16px}.paste.more .bkf{margin:10px 0}
+.paste.more{margin-top:12px}.bked .bknote{margin-top:16px}.paste.more .bkf{margin:10px 0}
+/* the week in the kitchen */
+.homeacts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}.homeacts:not(:has(button:not([hidden]))){display:none}
+@media(max-width:820px){#p0 .homeacts{justify-content:center}}
+.kcard:empty{display:none}.kcard{margin-top:22px;max-width:30em;border-top:1px solid var(--line);padding-top:12px}
+.kcard .hand{font-size:21px;line-height:1.35;color:var(--ink)}.kcard .row{display:flex;gap:22px;margin-top:6px}.kcard .mute{color:var(--mute)}
+@media(max-width:820px){#p0 .kcard{margin-left:auto;margin-right:auto}}
 /* my recipes */
 .pool{margin:8px 0 4px}.pool .toggles{padding:4px 0 6px}.pool .toggles button{text-transform:none}
 .bktabs{padding:18px 0 6px}.bktabs button{text-transform:none}
@@ -380,6 +387,8 @@ details.buy>div{padding-top:4px}
   <div class="grid hero-grid">
     <div>
       <h1 class="hero">Cook less.<br><em>Eat well</em><br>all week.</h1>
+      <div class="homeacts"><button type="button" class="lnkb" id="sameWk" hidden></button><button type="button" class="lnkb" id="todayWk" data-fromtoday hidden></button></div>
+      <div class="kcard" data-kcard></div>
     </div>
     <figure class="sketch s-hero">
       <svg viewBox="0 0 300 300" role="img" aria-label="Ink sketch of a bowl of rice with chopsticks and a small cup">
@@ -595,6 +604,7 @@ details.buy>div{padding-top:4px}
       <span class="num">Your kitchen</span>
       <h2 class="ttl">Open the <em>fridge</em>.</h2>
       <p class="intro">Tap the freezer or the fridge door to see what's inside!</p>
+      <div class="kcard" data-kcard></div>
     </div>
     <div class="frw">
       <div class="frg" id="frg">
@@ -763,7 +773,7 @@ const two=n=>String(n).padStart(2,'0');
 const SRC={pkg:'mealprep/',api:'web/webapi.py'};
 let py=null,last=null,cur=-1,RECIPES=[],SHELF={};
 // my recipes page state
-let ING={},BASE=[],bkTab='mine',bkEdit=null,bkView=null,bkMsg='',bkAdd='',comm=null,commMsg='',commQ='',bkArm=false;
+let sameWait=false,ING={},BASE=[],bkTab='mine',bkEdit=null,bkView=null,bkMsg='',bkAdd='',comm=null,commMsg='',commQ='',bkArm=false;
 const MEALORD={breakfast:0,lunch:1,dinner:2};
 
 /* language: English, or Chinese when the profile has st.lang==='zh'. Words come from web/zh.json */
@@ -774,12 +784,12 @@ const Wd=w=>zh()&&ZH.word&&ZH.word[w]||w;
 const It=i=>zh()&&ZH.item&&ZH.item[i]||i;
 const Un=u=>zh()?({g:'克',lb:'磅',pcs:'个',ml:'毫升'}[u]||u):u;
 const LIST=a=>a.length?a.join(T(', ','、')):'—';
-const DYN=new Set(['load','go','next','count','frlF','frlR','other','inC']);
+const DYN=new Set(['load','go','next','count','frlF','frlR','other','inC','sameWk','todayWk']);
 function swapStatic(){
   if(!ZH.ui)return;
   if(!STATIC){STATIC=[];const INL=new Set(['EM','BR','B','I','STRONG','A','SMALL']);
     for(const el of document.querySelectorAll('header *,main *,footer *')){
-      if(el.closest('svg,select,.toggles,#meals,#rv,#res,#hits,#picks,#inGrid,#inList,#profs,#bld,#sync,#weekdays,#steps,#bk,#poolSel')||DYN.has(el.id))continue;
+      if(el.closest('svg,select,.toggles,#meals,#rv,#res,#hits,#picks,#inGrid,#inList,#profs,#bld,#sync,#weekdays,#steps,#bk,#poolSel,[data-kcard]')||DYN.has(el.id))continue;
       if(el.placeholder&&ZH.ui[el.placeholder])STATIC.push([el,el.placeholder,1]);
       if([...el.children].some(k=>!INL.has(k.tagName)))continue;
       const h=el.innerHTML.trim();if(ZH.ui[h])STATIC.push([el,h,0])}}
@@ -792,7 +802,7 @@ const GOTXT=()=>T('Make my plan&nbsp;&nbsp;→','生成我的计划&nbsp;&nbsp;�
 /* build controls */
 function buildControls(){
 $('startday').innerHTML=DAYS.map(d=>`<option value="${d}">${Wd(FULL[d])}</option>`).join('');
-$('ndays').innerHTML=[2,3,4,5,6,7].map(n=>`<option value="${n}">${n}</option>`).join('');
+$('ndays').innerHTML=[1,2,3,4,5,6,7].map(n=>`<option value="${n}">${n}</option>`).join('');
 $('meals').innerHTML=MEALS.map(m=>`<label class="sq"><input type="checkbox" value="${m}">${Wd(m)}</label>`).join('');
 const tg=(el,list,key)=>{$(el).innerHTML=list.map(v=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="false">${Wd(v)}</button>`).join('')};
 tg('prefP',PROTS,'prefer_proteins');tg('prefC',CUIS,'prefer_cuisines');tg('skipP',PROTS,'exclude_proteins');tg('skipT',TAGS,'exclude_tags');
@@ -902,6 +912,7 @@ function show(i,push){
   if(i===REVIEW)review();
   if(i===4){renderHits();renderPicks()}
   if(i===FRIDGE)renderFridgeArt();
+  if(i===0||i===FRIDGE){renderSame();renderKitchen()}
   if(i===INSIDE){$('iq').value='';renderInside()}
   if(i===ME){delArm=false;renderMe()}
   if(i===BOOK){bkArm=false;if(bkTab==='community'&&comm==null)loadCommunity();else renderBook()}
@@ -955,11 +966,12 @@ function plan(extra){
   setTimeout(()=>{
     try{const sc=scenario();if(Array.isArray(extra))sc.pinned=pins(extra);last=JSON.parse(py.globals.get('make_plan')(JSON.stringify(sc)))}catch(err){last={status:'error',reason:[String(err.message||err).split('\n').filter(Boolean).pop()]}}
     $('go').disabled=false;$('go').innerHTML=GOTXT();
+    if(last&&last.status==='ok'){keepWeek(last);save()}sameWait=false;
     result();show(PLAN,true);
   },40);
 }
 // a fresh plan from Review starts over; "Another plan" steers away from the dishes just shown
-const fresh=()=>{st.avoid=[];save();plan()};
+const fresh=()=>{st.avoid=[];st.lastBase=snapWeek();save();plan()};
 $('go').addEventListener('click',fresh);
 // seasonings never block a plan; a note on the calendar reminds you to check for them
 const sticky=s=>(s||[]).length?`<aside class="sticky" aria-label="${T('Seasonings to check','要检查的调味料')}"><b>${T('Psst!','悄悄提醒！')}</b><p>${T("This plan works without these, but your food will taste a little sad. Check you have:",'没有它们也能照做，但味道会差一截哦。看看家里有没有：')}</p><ul>${s.map(x=>`<li>${esc(x.item)}<small>${esc(fmtQ(x.qty,x.unit))}</small></li>`).join('')}</ul><p>${T('Out of something? Grab it on your next trip.','缺了哪样，下次去超市顺手带上。')}</p></aside>`:'';
@@ -987,7 +999,7 @@ function result(){
     <div class="view on" id="vw"><p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p><div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}${r.variety?`<p class="hand note">${esc(r.variety)}</p>`:''}<div id="swap"></div></div>
     <div class="view" id="vs"><div class="shop">${shop}</div></div>
     <div class="view" id="vn"><div class="nut"><div><p class="lbl">${T('Protein · line is your goal','蛋白质 · 竖线是你的目标')}</p>${bars('protein_g',pm,st.min_protein_g,T(' g',' 克'))}</div><div><p class="lbl">${T('Calories · line is your cap','热量 · 竖线是你的上限')}</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">${T('Nutrition per serving is a rough estimate.','每份的营养只是粗略估计。')}</p></div>
-    <div class="acts"><button type="button" id="again">${T('Another plan','换一个计划')}</button>${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="1">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>
+    <div class="acts"><button type="button" id="again">${T('Another plan','换一个计划')}</button>${canReplan()?`<button type="button" id="fromToday" data-fromtoday>${T('Plan from today','从今天重新排')}</button>`:''}${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="1">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>
     <p class="lbl" style="margin-top:18px">${T(`Planned in ${c.seconds}s · ${c.nodes} search steps`,`用时 ${c.seconds} 秒 · 搜索 ${c.nodes} 步`)}</p>`;
   $('again').addEventListener('click',()=>{st.avoid=[...new Set(r.days.flatMap(d=>d.cook.map(k=>k.id)))];st.seed=(st.seed||0)+1;save();plan()});
   if($('unswap'))$('unswap').addEventListener('click',()=>{st.swaps=[];save();plan()});
@@ -1114,6 +1126,7 @@ async function loadData(){
   if(zh())applyLang();
   indexItems();
   if(cur===4){renderHits();renderPicks()}if(cur===INSIDE)renderInside();if(cur===FRIDGE)renderFridgeArt();if(cur===REVIEW)review();if(cur===BOOK)renderBook();
+  renderKitchen();
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-add]');
@@ -1391,7 +1404,7 @@ document.addEventListener('change',e=>{const u=e.target.closest('[data-unit]');i
   a.u=u.value;m[i]=a;save();renderInside()}});
 
 /* ---------- after a plan: take what it uses out of the fridge (fridge first, then the freezer) ---------- */
-function useFridge(){
+function useFridge(){if(last&&last.ledger&&st.week){applyThrough(st.week.days-1);last.fridge.applied=true;save();return}
   const left=(last&&last.fridge&&last.fridge.left)||{};
   for(const [k,v] of Object.entries(left)){
     const item=haveAll().find(h=>h.toLowerCase()===k);if(!item)continue;
@@ -1432,7 +1445,7 @@ else if(AUTH){authMsg='That sign-in link did not work: '+AUTH.error_description.
 else{try{if(localStorage.getItem(SB.token))cloud().catch(()=>{})}catch(e){}}
 /* ---------- my recipes: your own book, nutrition worked out from the ingredients, and the Prep community ---------- */
 const CUISINES=['chinese','japanese','korean','thai','vietnamese','indian','mediterranean','italian','mexican','american','other'];
-const UNITS=['g','kg','oz','lb','ml','l','tsp','tbsp','cup','pcs'];
+const UNITS=['g','kg','oz','lb','ml','l','tsp','tbsp','cup','pcs','taste'];
 const bkId=()=>'m_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const blankRecipe=()=>({id:bkId(),name:'',meals:['lunch','dinner'],minutes:30,makes:2,keeps:2,cuisine:'other',protein:'auto',ingredients:[],notes:''});
 const clip=(v,n)=>String(v==null?'':v).slice(0,n);
@@ -1457,8 +1470,8 @@ function inPool(r){return st.pool==='mine'?!!r.mine:st.pool==='site'?!r.mine:tru
 const ingName=i=>zh()&&ZH.item&&ZH.item[i]||i;
 const bkUnits=(it,row)=>{const k=ING[it];const base=k?k.unit:(row&&row.base)||'g';
   const u=base==='pcs'?['pcs','g']:base==='ml'?['ml','l','tsp','tbsp','cup']:['g','kg','oz','lb'];
-  if(k&&k.each&&base!=='pcs')u.push('pcs');if(base==='g'&&(!k||['pantry','seasoning'].includes(k.cat)))u.push('tsp','tbsp','cup');return u};
-const Unit=u=>zh()?({g:'克',kg:'千克',oz:'盎司',lb:'磅',ml:'毫升',l:'升',tsp:'茶匙',tbsp:'汤匙',cup:'杯',pcs:'个'}[u]||u):u;
+  if(k&&k.each&&base!=='pcs')u.unshift('pcs');if(base==='g'&&(!k||['pantry','seasoning'].includes(k.cat)))u.push('tsp','tbsp','cup');u.push('taste');return u};
+const Unit=u=>zh()?({g:'克',kg:'千克',oz:'盎司',lb:'磅',ml:'毫升',l:'升',tsp:'茶匙',tbsp:'汤匙',cup:'杯',pcs:'个',taste:'适量'}[u]||u):({taste:'to taste'}[u]||u);
 function est(r){if(!py)return null;try{return JSON.parse(py.globals.get('my_recipe')(JSON.stringify({op:'estimate',recipe:r,lang:zh()?'zh':'en'})))}catch(e){return null}}
 function nutBlock(e){
   if(!e)return `<p class="lbl">${T('Nutrition shows once the kitchen is warm…','厨房热好后显示营养…')}</p>`;
@@ -1471,7 +1484,7 @@ const CATZH={poultry_raw:'生禽肉',ground_meat_raw:'肉末',fish_raw:'生鱼�
 const catName=c=>zh()?(CATZH[c]||c):c.replace(/_raw$/,' (raw)').replace(/_/g,' ');
 function bkRows(){
   return bkEdit.ingredients.map((i,k)=>`<li${ING[i.item]?'':' class="own"'}><span></span><span class="nm">${esc(ingName(i.item))}</span>
-      <input type="number" min="0" step="any" value="${i.qty}" data-bi="${k}" data-f="qty" aria-label="Amount of ${esc(i.item)}">
+      <input type="number" min="0" step="any" value="${i.unit==='taste'?'':i.qty}" data-bi="${k}" data-f="qty" aria-label="Amount of ${esc(i.item)}"${i.unit==='taste'?' disabled':''}>
       <select data-bi="${k}" data-f="unit" aria-label="Unit">${bkUnits(i.item,i).map(u=>`<option value="${u}" ${i.unit===u?'selected':''}>${Unit(u)}</option>`).join('')}</select>
       <button type="button" class="x" data-birm="${k}" aria-label="Remove">×</button></li>`).join('');
 }
@@ -1494,11 +1507,12 @@ function bkEditor(){
     <p class="bksent">${T(`Makes ${n('makes',m.makes,1,20)} servings, ${n('minutes',m.minutes,1,600)} min hands-on, keeps ${n('keeps',m.keeps,0,7)} days.`,`做 ${n('makes',m.makes,1,20)} 份，动手 ${n('minutes',m.minutes,1,600)} 分钟，能放 ${n('keeps',m.keeps,0,7)} 天。`)}</p>
     <div class="toggles">${MEALS.map(x=>tg(x,Wd(x),m.meals.includes(x))).join('')}</div>
     <div id="bkNut">${nutBlock(est(m))}</div>
+    <textarea id="bkNotes" class="bknote" rows="4" maxlength="2000" aria-label="Notes" data-own placeholder="${T('Notes: steps, tips…','备注：步骤、小窍门…')}">${esc(m.notes||'')}</textarea>
     <details class="paste more"><summary>${T('More','更多')}</summary>
       ${bkOwn()}
       <div class="bkf"><select data-bf="cuisine" aria-label="Cuisine">${CUISINES.map(c=>`<option value="${c}" ${m.cuisine===c?'selected':''}>${esc(Wd(c))}</option>`).join('')}</select>
         <select data-bf="protein" aria-label="Main protein"><option value="auto" ${m.protein==='auto'?'selected':''}>${T('protein: auto','蛋白质：自动')}</option>${PROTS.map(p=>`<option value="${p}" ${m.protein===p?'selected':''}>${esc(Wd(p))}</option>`).join('')}</select></div>
-      <textarea id="bkNotes" rows="3" maxlength="2000" aria-label="Notes" data-own placeholder="${T('Notes','备注')}">${esc(m.notes||'')}</textarea></details>
+</details>
     <div class="acts bkacts"><button type="button" id="bkSave">${T('Save','保存')}</button>
       ${saved?`<button type="button" id="bkShare">${m.shared?T('Unshare','取消分享'):T('Share','分享')}</button><button type="button" id="bkDel">${bkArm?T('Sure?','确定？'):T('Delete','删除')}</button>`:''}
       <button type="button" id="bkCancel">${T('Close','关闭')}</button></div>
@@ -1508,7 +1522,7 @@ function bkViewer(){
   const c=bkView,r=c.recipe||{},mineRow=user&&c.user_id===user.id,had=mine().some(m=>m.from===c.id||m.shared===c.id);
   return `<span class="lbl">${T('From the Prep community','来自 Prep 社区')}</span><h3 class="bkh">${esc(r.name||'')}</h3><p class="lbl">${T('by ','作者 ')}${esc(c.author||T('someone','某人'))} · ${r.makes} ${T('servings','份')} · ${r.minutes} ${T('min','分钟')} · ${esc(LIST((r.meals||[]).map(Wd)))}</p>
     ${nutBlock(r.est?{...r.est,unknown:[]}:null)}
-    <ul class="amts">${(r.ingredients||[]).map(i=>`<li><span></span><span class="nm">${esc(ingName(i.item))}</span><span class="u">${esc(String(+i.qty))} ${esc(Unit(i.unit))}</span><span></span><span></span></li>`).join('')}</ul>
+    <ul class="amts">${(r.ingredients||[]).map(i=>`<li><span></span><span class="nm">${esc(ingName(i.item))}</span><span class="u">${i.unit==='taste'?esc(Unit('taste')):`${esc(String(+i.qty))} ${esc(Unit(i.unit))}`}</span><span></span><span></span></li>`).join('')}</ul>
     ${r.notes?`<p class="bknotes">${esc(r.notes)}</p>`:''}
     <div class="acts bkacts">${had?`<button type="button" disabled>${T('In my book ✓','已在我的菜谱 ✓')}</button>`:`<button type="button" data-cadd="${esc(c.id)}">${T('Add to my book','加到我的菜谱')}</button>`}
       ${user&&!mineRow?`<button type="button" data-crep="${esc(c.id)}">${T('Report','举报')}</button>`:''}<button type="button" id="bkCancel">${T('Close','关闭')}</button></div><p class="msg" id="bkMsg">${esc(bkMsg)}</p>`;
@@ -1539,8 +1553,9 @@ function renderSug(){
 }
 function addIng(item,own){
   item=clip(item,60).trim();if(!item)return;
-  const k=ING[item],unit=k?(k.unit==='pcs'?'pcs':k.unit):'g';
-  const row={item,qty:unit==='pcs'?1:unit==='ml'?15:100,unit};
+  const k=ING[item],cond=k&&['pantry','seasoning'].includes(k.cat)&&k.unit!=='pcs';
+  const unit=!k?'g':cond?'taste':(k.unit==='pcs'||k.each)?'pcs':k.unit;
+  const row={item,qty:unit==='pcs'?1:unit==='taste'?0:unit==='ml'?15:100,unit};
   if(!k){row.cat='pantry';row.base='g'}
   bkEdit.ingredients.push(row);bkAdd='';bkMsg='';renderBook();const q=$('bkQ');if(q)q.focus();
 }
@@ -1584,7 +1599,7 @@ document.addEventListener('click',async e=>{
   if(t.id==='bkSave'){
     const m=cleanRecipe(bkEdit);
     if(!m.name){bkMsg=T('Give the dish a name first.','先给这道菜起个名字。');renderBook();return}
-    if(!m.ingredients.some(i=>i.qty>0)){bkMsg=T('Add at least one ingredient with an amount.','至少加一样有用量的食材。');renderBook();return}
+    if(!m.ingredients.length){bkMsg=T('Add at least one ingredient.','至少加一样食材。');renderBook();return}
     if(!m.meals.length)m.meals=['lunch','dinner'];
     m.est=est(m)||m.est;if(m.est)delete m.est.unknown;
     st.mine=mine().filter(x=>x.id!==m.id).concat([m]);save();refreshBook();updateShared(m);
@@ -1609,7 +1624,7 @@ document.addEventListener('input',e=>{
   if(t.id==='bkQ'){bkAdd=t.value;renderSug();return}
   if(t.dataset.bf){bkEdit[t.dataset.bf]=t.tagName==='SELECT'?t.value:+t.value;updateNut();return}
   if(t.dataset.bi!=null){const row=bkEdit.ingredients[+t.dataset.bi],f=t.dataset.f;
-    if(f==='qty')row.qty=+t.value;else if(f==='unit')row.unit=t.value;else if(f==='cat')row.cat=t.value;
+    if(f==='qty')row.qty=+t.value;else if(f==='unit'){row.unit=t.value;const q=t.parentNode.querySelector('[data-f="qty"]');if(q){q.disabled=t.value==='taste';if(t.value==='taste')q.value='';else if(!row.qty){row.qty=t.value==='pcs'?1:100;q.value=row.qty}}}else if(f==='cat')row.cat=t.value;
     else{row.n=row.n||[0,0,0,0];row.n[+f.slice(1)]=+t.value}
     updateNut()}
 });
@@ -1622,6 +1637,90 @@ function renderPool(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pool]');if(!b)return;st.pool=b.dataset.pool;save();renderPool()});
 
+/* ---------- the week in the kitchen: the fridge keeps up as the days pass ---------- */
+// After a plan, the page remembers what each day buys and cooks. When days have passed it offers
+// to update the fridge (bought food in, cooked food out); you confirm or skip.
+function ymd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function today0(){const d=new Date();d.setHours(0,0,0,0);return d}
+function weekStart(){const t=today0(),js=(t.getDay()+6)%7;t.setDate(t.getDate()+((DAYS.indexOf(st.start_day)-js+7)%7));return ymd(t)}
+function daysSince(from){return Math.round((today0()-new Date(from+'T00:00:00'))/864e5)}
+const WEEKKEYS=['start_day','days','meals','cook_win','cook_minutes','shop','dayp','max_trips','picks'];
+const snapWeek=()=>JSON.parse(JSON.stringify(Object.fromEntries(WEEKKEYS.map(k=>[k,st[k]]))));
+function keepWeek(r){
+  if(!r||r.status!=='ok'||!r.ledger)return;
+  const from=weekStart(),old=st.week&&st.week.from===from?st.week:null;
+  st.week={from,days:r.days.length,ledger:r.ledger,done:old?old.done:-1,startName:r.days[0].name};
+  st.lastIds=[...new Set(r.days.flatMap(d=>d.cook.map(k=>k.id)))];
+}
+function pendingDays(){
+  const w=st.week;if(!w||!w.ledger)return [];
+  const upto=Math.min(daysSince(w.from),w.days)-1,out=[];
+  for(let d=w.done+1;d<=upto;d++)out.push(d);return out;
+}
+function putIn(item,q,unit,frozen){
+  if(!(q>0))return;
+  const inF=st.have.includes(item),inZ=st.frozen.includes(item);
+  const b=box(inF?'fridge':inZ?'freezer':frozen?'freezer':'fridge');
+  if(!b.list.includes(item)){b.list.push(item);b.amt[item]={q:unit==='pcs'?Math.round(q*10)/10:Math.round(q),u:unit==='g'?'g':unit};return}
+  const a=b.amt[item];if(qty(a)==null)return;  // "plenty" stays plenty
+  const tot=qty(a)+q;a.q=a.u==='lb'?Math.round(tot/LB*100)/100:a.u==='pcs'?Math.round(tot*10)/10:Math.round(tot);b.amt[item]=a;
+}
+function takeOut(item,used){
+  item=haveAll().find(h=>h.toLowerCase()===item.toLowerCase());if(!item)return;
+  for(const s of ['fridge','freezer']){
+    const b=box(s);if(!b.list.includes(item)||used<=0)continue;
+    const a=b.amt[item];if(qty(a)==null)return;  // no amount: we can't tell, so it stays
+    const have=qty(a),take=Math.min(have,used);used-=take;const rest=have-take;
+    if(rest<=(a.u==='pcs'?.05:0.5)){st[b.key]=st[b.key].filter(h=>h!==item);delete st[b.akey][item]}
+    else{a.q=a.u==='lb'?Math.round(rest/LB*100)/100:a.u==='pcs'?Math.round(rest*10)/10:Math.round(rest);st[b.akey][item]=a}
+  }
+}
+function applyThrough(upto){
+  const w=st.week;if(!w)return;
+  for(let d=w.done+1;d<=Math.min(upto,w.days-1);d++){const day=w.ledger[d]||{buy:[],use:[]};
+    day.buy.forEach(x=>putIn(x.item,x.qty,x.unit,x.frozen));day.use.forEach(x=>takeOut(x.item,x.qty))}
+  w.done=Math.max(w.done,Math.min(upto,w.days-1));save();
+}
+function renderKitchen(){
+  const ds=pendingDays(),w=st.week;
+  document.querySelectorAll('[data-kcard]').forEach(el=>{
+    if(!ds.length){el.innerHTML='';return}
+    const cooked=[...new Set(ds.flatMap(d=>(w.ledger[d].cook||[])))].map(recName),bought=ds.reduce((n,d)=>n+w.ledger[d].buy.length,0);
+    const span=ds.length>1?T(`${dayLbl(ds[0])} to ${dayLbl(ds[ds.length-1])}`,`${dayLbl(ds[0])}到${dayLbl(ds[ds.length-1])}`):dayLbl(ds[0]);
+    const and=a=>zh()?(a.length>1?a.slice(0,-1).join('、')+'和'+a[a.length-1]:a.join('')):(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join(''));
+    el.innerHTML=`<p class="hand">${T(`${span}, going by your plan, you cooked ${and(cooked)}${bought?` and bought ${bought} thing${bought==1?'':'s'}`:''}.`,`${span}，按计划你做了${and(cooked)}${bought?`，买了 ${bought} 样东西`:''}。`)}</p>
+      <div class="row"><button type="button" class="lnkb" data-kyes>${T('Update my fridge','更新我的冰箱')}</button><button type="button" class="lnkb mute" data-kno>${T('Skip','跳过')}</button></div>`});
+}
+// "Plan from today": the rest of this week, from today, with the fridge brought up to yesterday
+function canReplan(){const w=st.week;if(!w)return false;const k=daysSince(w.from);return k>=1&&k<w.days}
+function planFromToday(){
+  const w=st.week,k=daysSince(w.from);if(!(k>=1&&k<w.days))return;
+  applyThrough(k-1);
+  const rot=a=>Array.isArray(a)?a.slice(k).concat(a.slice(0,k)):a;
+  st.start_day=DAYS[(DAYS.indexOf(st.start_day)+k)%7];st.days=w.days-k;
+  st.cook_win=rot(st.cook_win);st.cook_minutes=rot(st.cook_minutes);st.shop=rot(st.shop);if(Array.isArray(st.dayp))st.dayp=rot(st.dayp);
+  st.picks=st.picks.map(p=>p.day==null?p:{...p,day:p.day-k}).filter(p=>p.day==null||p.day>=0);
+  st.swaps=[];st.avoid=[];st.week=null;save();fill();
+  if(py)plan();else{sameWait=true;renderSame()}
+}
+// "Same as last week": the week's settings as they were at the last fresh plan, new dishes
+function sameAsLast(){
+  if(st.lastBase)Object.assign(st,JSON.parse(JSON.stringify(st.lastBase)));
+  st.avoid=st.lastIds||[];st.seed=(st.seed||0)+1;st.swaps=[];save();fill();
+  if(py)plan();else{sameWait=true;renderSame()}
+}
+function renderSame(){
+  const b=$('sameWk');if(!b)return;b.hidden=!(st.lastIds&&st.lastIds.length);
+  b.innerHTML=sameWait?T('Warming up the kitchen…','厨房预热中…'):T('Same as last week&nbsp;&nbsp;→','和上周一样&nbsp;&nbsp;→');
+  const t=$('todayWk');if(t){t.hidden=!canReplan()||sameWait;t.innerHTML=T('Plan from today&nbsp;&nbsp;→','从今天重新排&nbsp;&nbsp;→')}
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-kyes]')){applyThrough(pendingDays().pop());renderKitchen();if(cur===INSIDE)renderInside();if(cur===FRIDGE)renderFridgeArt();return}
+  if(e.target.closest('[data-kno]')){const ds=pendingDays();if(ds.length){st.week.done=ds[ds.length-1];save()}renderKitchen();return}
+  if(e.target.closest('#sameWk')){sameAsLast();return}
+  if(e.target.closest('[data-fromtoday]')){planFromToday();return}
+});
+
 const FILES=['__init__','models','csp','stage1_meals','stage2_shopping','planner','validator','report'];
 async function boot(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js';s.onload=ok;s.onerror=()=>no(new Error('could not reach the Python runtime'));document.head.appendChild(s)});
@@ -1632,7 +1731,7 @@ async function boot(){
   const txt=await Promise.all(all.map(([s])=>get(s)));
   all.forEach(([,d],i)=>FS.writeFile(d,txt[i]));
   py.runPython("import sys; sys.path.insert(0,'/app'); from webapi import make_plan, slot_options, my_recipe");
-  $('go').disabled=false;setLoad('ready');syncNext();if(cur===BOOK&&bkEdit)updateNut();
+  $('go').disabled=false;setLoad('ready');syncNext();if(cur===BOOK&&bkEdit)updateNut();if(sameWait)plan();
 }
 const fail=()=>{if(!py||$('go').disabled)setLoad('fail')};
 setTimeout(fail,30000);

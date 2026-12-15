@@ -27,7 +27,7 @@ ING: dict = json.loads(_DATA.read_text())["items"]
 
 MASS = {"g": 1, "kg": 1000, "oz": 28.35, "lb": 453.6}
 VOLUME = {"ml": 1, "l": 1000, "tsp": 5, "tbsp": 15, "cup": 240}
-UNITS = list(MASS) + list(VOLUME) + ["pcs"]
+UNITS = list(MASS) + list(VOLUME) + ["pcs", "taste"]
 MEALS = ("breakfast", "lunch", "dinner")
 PROTEIN_OF = {"poultry_raw": "chicken", "beef_raw": "beef", "pork_raw": "pork", "lamb_raw": "lamb",
               "fish_raw": "seafood", "tofu": "tofu", "eggs": "eggs"}
@@ -47,6 +47,8 @@ def to_base(item: str, qty: float, unit: str, row: dict | None = None) -> float:
     k = info(item, row)
     base, each = k["unit"], k.get("each") or 50
     unit = (unit or base).lower()
+    if unit == "taste":  # "to taste": a teaspoon or so for the whole dish
+        return 5 / each if base == "pcs" else 5
     if unit == "pcs":
         return qty if base == "pcs" else qty * each
     per = MASS.get(unit) or VOLUME.get(unit) or 1
@@ -111,7 +113,7 @@ def to_recipe(d: dict) -> Recipe:
     for row in d.get("ingredients") or []:
         item = (row.get("item") or "").strip()
         qty = float(row.get("qty") or 0)
-        if not item or qty <= 0:
+        if not item or (qty <= 0 and row.get("unit") != "taste"):
             continue
         k = info(item, row)
         ings.append(Ingredient(item, round(to_base(item, qty, row.get("unit"), row) / makes, 2), k["unit"], k["cat"]))
@@ -217,22 +219,28 @@ def parse_line(line: str) -> dict | None:
             unit = _UNIT_WORDS.get(word)
             rest = (s[:m.start()] + " " + s[m.end():]).strip()
     rest = re.sub(r"\(.*?\)|（.*?）|,.*$|，.*$", "", rest).strip(" ,;:-x×") or rest
+    taste = qty is None and bool(re.search(r"to taste|as needed|适量|少许|一点", s))
+    rest = re.sub(r"\b(to taste|as needed)\b|适量|少许|一点", "", rest).strip(" ,;:-") or rest
     item, sure = match(rest)
     plain = re.sub(_DESCRIBE, " ", rest.lower()).strip()
     if item and not sure and len(item) * 2 < len(re.sub(r"\s+", " ", plain)) and not re.search(r"[\u4e00-\u9fff]", rest):
         item = None  # "my secret chilli oil" is the cook's own, not plain "oil"
-    if item is None and qty is None:
+    if item is None and qty is None and not taste:
         return None
     k = ING.get(item, {})
-    if word in ("clove", "cloves", "slice", "slices") and k.get("unit") != "pcs" and not k.get("each"):
+    if word in ("clove", "cloves", "slice", "slices") and k.get("unit") != "pcs":
         unit, qty = "g", (qty or 1) * 5  # a clove of garlic, a slice of ginger
     elif unit == "can":
         unit, qty = (k.get("unit") if k.get("unit") in ("g", "ml") else "g"), (qty or 1) * 400  # a standard can
     elif unit == "cup" and k.get("unit") == "g":
         unit, qty = "g", (qty or 1) * next((g for w, g in _CUP_G.items() if w in (item or "")), 240)
+    if qty is None and (taste or k.get("cat") in ("pantry", "seasoning", None)):
+        unit, qty = "taste", 0  # "soy sauce", "salt to taste", "葱 适量"
+    if qty is None:  # "tomato", "2nd line: chicken" with no amount: one of it, or 100 g
+        qty = 1 if (k.get("unit") == "pcs" or k.get("each")) else 100
     if unit is None:
-        unit = "pcs" if qty is not None and (k.get("unit") == "pcs" or k.get("each")) else k.get("unit", "g")
-    return {"item": item or rest, "qty": round(qty, 2) if qty is not None else 1, "unit": unit,
+        unit = "pcs" if (k.get("unit") == "pcs" or k.get("each")) else k.get("unit", "g")
+    return {"item": item or rest, "qty": round(qty, 2) if qty is not None else 1, "unit": unit,  # taste: qty 0
             "known": item is not None, "sure": sure, "line": line.strip()}
 
 

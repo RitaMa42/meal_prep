@@ -5,7 +5,7 @@ import json
 import time
 from dataclasses import replace
 
-from mealprep.models import MEAL_ORDER, Scenario, batch_window, load_recipes, load_shelf_life
+from mealprep.models import MEAL_ORDER, Scenario, batch_servings, batch_window, load_recipes, load_shelf_life
 from mealprep.planner import plan_meals
 from mealprep.report import fridge_after, nutrition_by_day, shopping_list
 from mealprep.stage1_meals import MealSelectionCSP
@@ -230,6 +230,31 @@ def _fridge_first(plan, sc: Scenario):
     return plan, sc
 
 
+def _ledger(plan, sc: Scenario, sl: dict, origin: dict, mine: list) -> list:
+    """Day by day, what goes into the fridge (that day's shopping) and what comes out (that day's cooking),
+    so the page can keep the fridge up to date as the week goes by. Only fresh and frozen food: pantry
+    staples and seasonings aren't tracked. A recipe meat cooked from a cut in your fridge comes out of that cut."""
+    days = [{"buy": [], "use": []} for _ in range(sc.days)]
+    cat = {}
+    for r in RECIPES.values():
+        for i in r.ingredients:
+            cat.setdefault(i.item, i.category)
+    for tr in range(sc.days):
+        for (i, u), q in sorted(sl.get(tr, {}).items()):
+            if SHELF.get(cat.get(i)) is not None:
+                days[tr]["buy"].append({"item": i, "qty": round(q, 1), "unit": u, "frozen": cat.get(i) == "frozen"})
+    for b, n in batch_servings(plan.batches(), RECIPES).items():
+        use = {}
+        for i in RECIPES[b[0]].ingredients:
+            if SHELF.get(i.category) is None:
+                continue
+            name = i.item if i.item in mine else origin.get(i.item, i.item)
+            use[(name, i.unit)] = use.get((name, i.unit), 0) + i.qty_per_serving * n
+        days[b[1]]["use"] += [{"item": k, "qty": round(q, 1), "unit": u} for (k, u), q in sorted(use.items())]
+        days[b[1]].setdefault("cook", []).append(b[0])
+    return days
+
+
 def _variety_note(plan, sc: Scenario):
     """The planner spreads dishes out on its own; when a week still cooks the same few dishes,
     the pool of dishes that fit is small. Say so, and what would widen it."""
@@ -329,6 +354,7 @@ def _make_plan(raw: dict) -> str:
         "status": "ok", "days": days, "shopping": shop, "nutrition": nutrition,
         "season": [{"item": lang.item(i), "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl.get("season", {}).items())],
         "fridge": {"left": {k: round(v, 2) for k, v in fridge_after(plan, sc, RECIPES, SHELF).items()}},
+        "ledger": _ledger(plan, sc, sl, origin, mine),
         "check": {"violations": [str(x) for x in validate(plan, sc, RECIPES, SHELF)],
                   "wasted": m["wasted_servings"], "trips": m["trips"], "batches": m["batches"],
                   "seconds": round(plan.stats.get("seconds", 0), 3), "nodes": plan.stats.get("nodes")},

@@ -159,3 +159,17 @@ def test_a_tiny_dish_pool_says_so_and_how_to_widen_it():
     out = json.loads(webapi.make_plan(json.dumps(small)))
     assert out["status"] == "ok" and len(set(_cooked(out))) * 2 <= len(_cooked(out))
     assert "grocery trip" in out["variety"] and "fridge" in out["variety"]
+
+
+def test_ledger_lists_each_days_shopping_and_cooking():
+    week = {**RITA_VARIETY, "have_ingredients": RITA_VARIETY["have_ingredients"] + ["ribeye"],
+            "have_amounts": {"eggs": 10, "ribeye": 400}}
+    out = json.loads(webapi.make_plan(json.dumps(week)))
+    led = out["ledger"]
+    assert len(led) == len(out["days"])
+    for d, day in zip(led, out["days"]):
+        assert sorted(d.get("cook", [])) == sorted(k["id"] for k in day["cook"])
+        assert bool(d["buy"]) == bool(day["shop"])  # fresh food bought that day
+    used = {u["item"] for d in led for u in d["use"]}
+    assert "eggs" in used
+    assert not any(u["item"] in ("salt", "soy sauce", "garlic") for d in led for u in d["use"])  # pantry and seasonings aren't tracked
