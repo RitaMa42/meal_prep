@@ -139,6 +139,9 @@ select{text-align:right;padding-right:4px;cursor:pointer}
 .toggles button{font:400 19px 'Bodoni Moda',serif;color:var(--mute);min-height:40px;text-transform:lowercase}
 .toggles button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .toggles.skip button[aria-pressed=true]{text-decoration:line-through;text-decoration-color:var(--acc)}
+html[lang|=zh] em{font-style:normal}
+html[lang|=zh] .hand{font-size:19px}
+.toggles button[data-lang]{text-transform:none}
 .blk{padding:14px 0 4px;border-top:1px solid var(--line)}
 .blk+.blk{margin-top:6px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
@@ -708,21 +711,48 @@ const SRC={pkg:'mealprep/',api:'web/webapi.py'};
 let py=null,last=null,cur=-1,RECIPES=[],SHELF={};
 const MEALORD={breakfast:0,lunch:1,dinner:2};
 
+/* language: English, or Chinese when the profile has st.lang==='zh'. Words come from web/zh.json */
+let ZH={},STATIC=null,lastExtra=null,loadState='warm';
+const zh=()=>st.lang==='zh';
+const T=(en,cn)=>zh()?cn:en;
+const Wd=w=>zh()&&ZH.word&&ZH.word[w]||w;
+const It=i=>zh()&&ZH.item&&ZH.item[i]||i;
+const Un=u=>zh()?({g:'克',lb:'磅',pcs:'个',ml:'毫升'}[u]||u):u;
+const LIST=a=>a.length?a.join(T(', ','、')):'—';
+const DYN=new Set(['load','go','next','count','frlF','frlR','other','inC']);
+function swapStatic(){
+  if(!ZH.ui)return;
+  if(!STATIC){STATIC=[];const INL=new Set(['EM','BR','B','I','STRONG','A','SMALL']);
+    for(const el of document.querySelectorAll('header *,main *,footer *')){
+      if(el.closest('svg,select,.toggles,#meals,#rv,#res,#hits,#picks,#inGrid,#inList,#profs,#bld,#sync,#weekdays,#steps')||DYN.has(el.id))continue;
+      if(el.placeholder&&ZH.ui[el.placeholder])STATIC.push([el,el.placeholder,1]);
+      if([...el.children].some(k=>!INL.has(k.tagName)))continue;
+      const h=el.innerHTML.trim();if(ZH.ui[h])STATIC.push([el,h,0])}}
+  for(const [el,h,ph] of STATIC){const v=zh()?ZH.ui[h]:h;if(ph)el.placeholder=v;else el.innerHTML=v}
+}
+const LOADTXT={warm:['Warming up the kitchen…','厨房预热中…'],ready:['Ready','准备好了'],fail:['The planner could not load here. Check your connection and reload.','规划器没能加载。请检查网络后刷新页面。']};
+function setLoad(k){loadState=k;$('load').textContent=T(...LOADTXT[k])}
+const GOTXT=()=>T('Make my plan&nbsp;&nbsp;→','生成我的计划&nbsp;&nbsp;→');
+
 /* build controls */
-$('startday').innerHTML=DAYS.map(d=>`<option value="${d}">${FULL[d]}</option>`).join('');
+function buildControls(){
+$('startday').innerHTML=DAYS.map(d=>`<option value="${d}">${Wd(FULL[d])}</option>`).join('');
 $('ndays').innerHTML=[2,3,4,5,6,7].map(n=>`<option value="${n}">${n}</option>`).join('');
-$('meals').innerHTML=MEALS.map(m=>`<label class="sq"><input type="checkbox" value="${m}">${m}</label>`).join('');
-const tg=(el,list,key)=>{$(el).innerHTML=list.map(v=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')};
+$('meals').innerHTML=MEALS.map(m=>`<label class="sq"><input type="checkbox" value="${m}">${Wd(m)}</label>`).join('');
+const tg=(el,list,key)=>{$(el).innerHTML=list.map(v=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="false">${Wd(v)}</button>`).join('')};
 tg('prefP',PROTS,'prefer_proteins');tg('prefC',CUIS,'prefer_cuisines');tg('skipP',PROTS,'exclude_proteins');tg('skipT',TAGS,'exclude_tags');
+}
+buildControls();
 $('steps').innerHTML=PAGES.slice(0,STEPS).map((p,i)=>`<button type="button" data-go="${i}" aria-label="Page ${i}">${two(i)}</button>`).join('');
 
 const dayName=i=>DAYS[(DAYS.indexOf(st.start_day)+i)%7];
+const dayLbl=i=>Wd(dayName(i));
 const planned=()=>MEALS.filter(m=>st.meals.includes(m));
 function renderWeek(){
   const ms=planned();
   $('weekdays').style.gridTemplateColumns=`3.2em repeat(${ms.length||1},minmax(0,1fr)) auto`;
-  let h='<span class="lbl h">Day</span>'+ms.map(m=>`<span class="lbl h">${m==='breakfast'?'Bkfst':m}</span>`).join('')+'<span class="lbl h">Store</span>';
-  for(let i=0;i<st.days;i++)h+=`<b>${dayName(i)}</b>`+ms.map(m=>`<span><input type="number" min="0" step="5" data-cw="${i}" data-m="${m}" value="${st.cook_win[i][m]??0}" aria-label="${FULL[dayName(i)]} minutes before ${m}"></span>`).join('')+`<label class="sq"><input type="checkbox" data-sh="${i}" ${st.shop[i]?'checked':''}>shop</label>`;
+  let h=`<span class="lbl h">${T('Day','日期')}</span>`+ms.map(m=>`<span class="lbl h">${m==='breakfast'?T('Bkfst','早餐'):Wd(m)}</span>`).join('')+`<span class="lbl h">${T('Store','超市')}</span>`;
+  for(let i=0;i<st.days;i++)h+=`<b>${dayLbl(i)}</b>`+ms.map(m=>`<span><input type="number" min="0" step="5" data-cw="${i}" data-m="${m}" value="${st.cook_win[i][m]??0}" aria-label="${FULL[dayName(i)]} minutes before ${m}"></span>`).join('')+`<label class="sq"><input type="checkbox" data-sh="${i}" ${st.shop[i]?'checked':''}>${T('shop','采购')}</label>`;
   $('weekdays').innerHTML=h;
 }
 function fill(){
@@ -757,25 +787,26 @@ function scenario(){
     must_include:st.picks.filter(p=>p.day==null).map(p=>p.id),
     pinned:pins(),
     have_ingredients:haveAll(),have_amounts:amountsBase(),max_leftover_days:st.max_leftover_days,max_wasted_servings:st.max_wasted_servings,
-    max_servings_per_recipe:st.max_servings_per_recipe,max_same_recipe_per_day:st.max_same_recipe_per_day,seed:st.seed};
+    max_servings_per_recipe:st.max_servings_per_recipe,max_same_recipe_per_day:st.max_same_recipe_per_day,seed:st.seed,lang:zh()?'zh':'en'};
 }
 
 /* review */
 function review(){
-  const list=a=>a.length?a.join(', '):'—';
-  const shopDays=st.shop.slice(0,st.days).map((s,i)=>s?dayName(i):null).filter(Boolean);
-  const cook=Array.from({length:st.days},(_,i)=>`${dayName(i)} `+planned().map(m=>st.cook_win[i][m]||0).join('/')).join(' · ');
+  const list=LIST;
+  const shopDays=st.shop.slice(0,st.days).map((s,i)=>s?dayLbl(i):null).filter(Boolean);
+  const cook=Array.from({length:st.days},(_,i)=>`${dayLbl(i)} `+planned().map(m=>st.cook_win[i][m]||0).join('/')).join(' · ');
+  const meals=planned().map(Wd);
   const rows=[
-    ['Week',`${st.days} days from ${FULL[st.start_day]}, ${list(st.meals)}`,1],
-    ['Cooking',cook+' min ('+planned().map(m=>m).join(' / ')+')',1],
-    ['Shopping',`${list(shopDays)}; at most ${st.max_trips} trip${st.max_trips==1?'':'s'}`,1],
-    ['Each day',`${st.min_protein_g} g protein or more, ${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} kcal`,2],
-    ['Rules',`leftovers within ${st.max_leftover_days} days, waste ≤ ${st.max_wasted_servings}${st.max_servings_per_recipe?', one dish ≤ '+st.max_servings_per_recipe+' servings':''}`,2],
-    ['Love',list([...st.prefer_proteins,...st.prefer_cuisines]),3],
-    ['Skip',list([...st.exclude_proteins,...st.exclude_tags,...st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean)]),3],
-    ['Dishes',list(st.picks.map(p=>recName(p.id)+(p.day!=null?` (${dayName(p.day)} ${p.meal})`:''))),4],
-    ['Fridge',list(st.have.map(i=>base(i)+amtText(i,'fridge'))),FRIDGE],['Freezer',list(st.frozen.map(i=>base(i)+amtText(i,'freezer'))),FRIDGE]];
-  $('rv').innerHTML=rows.map(([k,v,p])=>`<div><dt class="lbl">${k}</dt><dd>${esc(v)}</dd><button type="button" data-go="${p}">Edit</button></div>`).join('');
+    [T('Week','一周'),T(`${st.days} days from ${FULL[st.start_day]}, ${list(meals)}`,`从${Wd(FULL[st.start_day])}起 ${st.days} 天，${list(meals)}`),1],
+    [T('Cooking','做饭'),cook+T(' min (',' 分钟（')+meals.join(' / ')+T(')','）'),1],
+    [T('Shopping','采购'),T(`${list(shopDays)}; at most ${st.max_trips} trip${st.max_trips==1?'':'s'}`,`${list(shopDays)}；最多 ${st.max_trips} 次`),1],
+    [T('Each day','每天'),T(`${st.min_protein_g} g protein or more, ${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} kcal`,`蛋白质至少 ${st.min_protein_g} 克，${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} 千卡`),2],
+    [T('Rules','规则'),T(`leftovers within ${st.max_leftover_days} days, waste ≤ ${st.max_wasted_servings}${st.max_servings_per_recipe?', one dish ≤ '+st.max_servings_per_recipe+' servings':''}`,`剩菜 ${st.max_leftover_days} 天内吃完，浪费 ≤ ${st.max_wasted_servings} 份${st.max_servings_per_recipe?'，一道菜 ≤ '+st.max_servings_per_recipe+' 份':''}`),2],
+    [T('Love','爱吃'),list([...st.prefer_proteins,...st.prefer_cuisines].map(Wd)),3],
+    [T('Skip','不吃'),list([...st.exclude_proteins,...st.exclude_tags].map(Wd).concat(st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean))),3],
+    [T('Dishes','菜'),list(st.picks.map(p=>recName(p.id)+(p.day!=null?T(` (${dayLbl(p.day)} ${p.meal})`,`（${dayLbl(p.day)}${Wd(p.meal)}）`):''))),4],
+    [T('Fridge','冷藏室'),list(st.have.map(i=>baseN(i)+amtText(i,'fridge'))),FRIDGE],[T('Freezer','冷冻室'),list(st.frozen.map(i=>baseN(i)+amtText(i,'freezer'))),FRIDGE]];
+  $('rv').innerHTML=rows.map(([k,v,p])=>`<div><dt class="lbl">${k}</dt><dd>${esc(v)}</dd><button type="button" data-go="${p}">${T('Edit','修改')}</button></div>`).join('');
 }
 
 /* navigation */
@@ -790,18 +821,19 @@ function show(i,push){
   if(i===INSIDE){$('iq').value='';renderInside()}
   if(i===ME){delArm=false;renderMe()}
   if(i<STEPS){ret=i;$('bar').firstElementChild.style.width=(i/(STEPS-1)*100)+'%'}
-  $('count').textContent=i<STEPS?`${two(i)} / ${two(STEPS-1)}`:{fridge:'Fridge',inside:side==='freezer'?'Freezer':'Fridge',me:'Profiles'}[PAGES[i]];
+  setCount();
   document.querySelectorAll('#steps button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.disabled=j===PLAN&&!last});
   renderHeader();
   $('prev').disabled=i===0;
   $('next').disabled=i>REVIEW;
-  $('next').innerHTML=i===0?'Start&nbsp;&nbsp;→':'Next&nbsp;&nbsp;→';
+  $('next').innerHTML=i===0?T('Start&nbsp;&nbsp;→','开始&nbsp;&nbsp;→'):T('Next&nbsp;&nbsp;→','下一步&nbsp;&nbsp;→');
   syncNext();
     if(location.hash!=='#'+PAGES[i]){push?history.pushState(null,'','#'+PAGES[i]):history.replaceState(null,'','#'+PAGES[i])}
   try{localStorage.setItem(PKEY,PAGES[i])}catch(e){}
   scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));
 }
 let ret=0;
+function setCount(){const i=cur;$('count').textContent=i<STEPS?`${two(i)} / ${two(STEPS-1)}`:{fridge:T('Fridge','冰箱'),inside:side==='freezer'?T('Freezer','冷冻室'):T('Fridge','冷藏室'),me:T('Profiles','用户')}[PAGES[i]]}
 const fromHash=()=>{const n=PAGES.indexOf(location.hash.slice(1));return n};
 addEventListener('hashchange',()=>{const n=fromHash();if(n>=0)show(n===PLAN&&!last?REVIEW:n)});
 $('prev').addEventListener('click',()=>show(cur===INSIDE?FRIDGE:cur>=STEPS?ret:cur-1,true));
@@ -832,70 +864,73 @@ function pins(extra){
 }
 function plan(extra){
   if(!py)return;
-  if(!st.meals.length){last={status:'error',reason:['Pick at least one meal to plan on page 01.']};result();show(PLAN,true);return}
-  $('go').disabled=true;$('go').innerHTML='Planning…';syncNext();
+  lastExtra=extra;
+  if(!st.meals.length){last={status:'error',reason:[T('Pick at least one meal to plan on page 01.','请在第 01 页至少选一餐。')]};result();show(PLAN,true);return}
+  $('go').disabled=true;$('go').innerHTML=T('Planning…','规划中…');syncNext();
   setTimeout(()=>{
     try{const sc=scenario();if(Array.isArray(extra))sc.pinned=pins(extra);last=JSON.parse(py.globals.get('make_plan')(JSON.stringify(sc)))}catch(err){last={status:'error',reason:[String(err.message||err).split('\n').filter(Boolean).pop()]}}
-    $('go').disabled=false;$('go').innerHTML='Make my plan&nbsp;&nbsp;→';
+    $('go').disabled=false;$('go').innerHTML=GOTXT();
     result();show(PLAN,true);
   },40);
 }
 $('go').addEventListener('click',plan);
-const fmtQ=(q,u)=>u=='pcs'?`${+q.toFixed(1)}`:`${Math.round(q)} ${u}`;
+const fmtQ=(q,u)=>u=='pcs'?`${+q.toFixed(1)}${zh()?' 个':''}`:`${Math.round(q)} ${Un(u)}`;
 function result(){
   const r=last,o=$('res');
   if(r.status!=='ok'){
     const why=(r.reason||[]).filter(x=>x!='no plan satisfies all constraints').map(x=>`<li>${esc(x)}</li>`).join('');
-    o.innerHTML=`<span class="num">06 — Your plan</span><h2 class="ttl">${r.status=='error'?'Something needs <em>a fix</em>.':r.status=='limit'?'This week took <em>too long</em>.':'No week fits <em>every</em> rule.'}</h2><div class="fail" style="margin-top:24px">${why?`<ul>${why}</ul>`:''}${(r.alternatives||[]).length?`<p class="lbl" style="margin-top:22px">Closest weeks that work</p><ul class="alts">${r.alternatives.map((a,k)=>`<li><span>${esc(a.label)}<small>${two(a.trips)} trip${a.trips==1?'':'s'} · ${two(a.batches)} times cooking</small></span><button type="button" data-alt="${k}">Use this&nbsp;&nbsp;→</button></li>`).join('')}</ul>`:'<p class="hand">Try more minutes on a busy day, one more trip or store day, a lower target, fewer skips, or fewer dish picks.</p>'}<div class="acts"><button type="button" data-go="1">Change my week</button><button type="button" data-go="2">Change targets</button><button type="button" data-go="4">Change dishes</button></div></div>`;
+    o.innerHTML=`<span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${r.status=='error'?T('Something needs <em>a fix</em>.','有地方<em>需要改</em>。'):r.status=='limit'?T('This week took <em>too long</em>.','这一周<em>算得太久</em>了。'):T('No week fits <em>every</em> rule.','没有一周能满足<em>所有</em>规则。')}</h2><div class="fail" style="margin-top:24px">${why?`<ul>${why}</ul>`:''}${(r.alternatives||[]).length?`<p class="lbl" style="margin-top:22px">${T('Closest weeks that work','最接近的可行方案')}</p><ul class="alts">${r.alternatives.map((a,k)=>`<li><span>${esc(a.label)}<small>${T(`${two(a.trips)} trip${a.trips==1?'':'s'} · ${two(a.batches)} times cooking`,`采购 ${two(a.trips)} 次 · 做饭 ${two(a.batches)} 次`)}</small></span><button type="button" data-alt="${k}">${T('Use this&nbsp;&nbsp;→','用这个&nbsp;&nbsp;→')}</button></li>`).join('')}</ul>`:`<p class="hand">${T('Try more minutes on a busy day, one more trip or store day, a lower target, fewer skips, or fewer dish picks.','试试给忙的那天多留点时间、多一次采购或多一个超市日、降低目标、少排除一些，或少选几道菜。')}</p>`}<div class="acts"><button type="button" data-go="1">${T('Change my week','改我的一周')}</button><button type="button" data-go="2">${T('Change targets','改目标')}</button><button type="button" data-go="4">${T('Change dishes','改菜')}</button></div></div>`;
     return;
   }
   const c=r.check,ok=!c.violations.length,cooks=r.days.reduce((n,d)=>n+d.cook.length,0);
   const wk=r.days.map((d,di)=>{
     const used=d.cook.reduce((n,k)=>n+k.minutes,0);
-    const li=[...(d.shop.length||d.check?[`<li><details class="buy"><summary><span class="lbl">Shop</span><small>${d.shop.length} item${d.shop.length==1?'':'s'}</small></summary><div>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">Check you have: ${esc(d.check.join(', '))}</small>`:''}</div></details></li>`]:[]),
-      ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook${k.before?' before '+k.before:''} · ${k.minutes} min</span>${esc(k.name)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">optional: ${esc(k.optional.join(', '))}</small>`:''}</li>`),
-      ...d.eat.map(m=>`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${m.meal}${swapped(di,m.meal)?' · your swap':''}<i>swap</i></span>${esc(m.name)}${m.age?`<span class="old">day ${m.age}</span>`:''}</button></li>`)];
-    return `<article class="wd"><h3>${esc(d.name)}<small>${used}/${d.budget} MIN</small></h3><ul>${li.join('')}</ul></article>`}).join('');
+    const li=[...(d.shop.length||d.check?[`<li><details class="buy"><summary><span class="lbl">${T('Shop','采购')}</span><small>${T(`${d.shop.length} item${d.shop.length==1?'':'s'}`,`${d.shop.length} 样`)}</small></summary><div>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">${T('Check you have: ','确认家里有：')}${esc(LIST(d.check))}</small>`:''}</div></details></li>`]:[]),
+      ...d.cook.map(k=>`<li class="k"><span class="lbl">${k.before?T('Cook before '+k.before,Wd(k.before)+'前做'):T('Cook','做')} · ${k.minutes} ${T('min','分钟')}</span>${esc(k.name)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">${T('optional: ','可选：')}${esc(LIST(k.optional))}</small>`:''}</li>`),
+      ...d.eat.map(m=>`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${Wd(m.meal)}${swapped(di,m.meal)?T(' · your swap',' · 你换的'):''}<i>${T('swap','换')}</i></span>${esc(m.name)}${m.age?`<span class="old">${T('day '+m.age,'第 '+m.age+' 天')}</span>`:''}</button></li>`)];
+    return `<article class="wd"><h3>${esc(d.name)}<small>${used}/${d.budget} ${T('MIN','分钟')}</small></h3><ul>${li.join('')}</ul></article>`}).join('');
   const shop=r.shopping.map((t,ti)=>`<div class="trip"><h3>${esc(t.title)}</h3>${t.items.map((x,i)=>`<label><input type="checkbox"><span>${esc(x.item)}</span><span class="q">${esc(fmtQ(x.qty,x.unit))}</span></label>`).join('')}</div>`).join('');
   const pm=Math.max(st.min_protein_g||0,...r.nutrition.map(n=>n.protein_g))*1.15,km=Math.max(st.max_kcal||0,...r.nutrition.map(n=>n.kcal))*1.08;
   const bars=(k,max,goal,u)=>r.nutrition.map(n=>`<div class="nr"><b>${esc(n.name)}</b><span class="t"><i style="width:${n[k]/max*100}%"></i>${goal?`<s style="left:${goal/max*100}%"></s>`:''}</span><span>${n[k]}${u}</span></div>`).join('');
-  o.innerHTML=`<div class="rh"><div><span class="num">06 — Your plan</span><h2 class="ttl">The week, <em>planned</em>.</h2></div>
-    <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="vw">Week</button><button type="button" role="tab" aria-selected="false" data-v="vs">Shopping</button><button type="button" role="tab" aria-selected="false" data-v="vn">Nutrition</button></div></div>
-    <div class="stats"><div><b>${ok?'All rules met':c.violations.length+' issues'}</b><span class="lbl">checked by the validator</span></div><div><b>${two(c.trips)}</b><span class="lbl">grocery trips</span></div><div><b>${two(cooks)}</b><span class="lbl">times cooking</span></div><div><b>${two(c.wasted)}</b><span class="lbl">wasted servings</span></div></div>
-    <div class="view on" id="vw"><p class="hand swaphint">Don't fancy a meal? Tap it for other dishes that fit.</p><div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div><div id="swap"></div></div>
+  o.innerHTML=`<div class="rh"><div><span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${T('The week, <em>planned</em>.','这一周，<em>排好了</em>。')}</h2></div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="vw">${T('Week','一周')}</button><button type="button" role="tab" aria-selected="false" data-v="vs">${T('Shopping','购物')}</button><button type="button" role="tab" aria-selected="false" data-v="vn">${T('Nutrition','营养')}</button></div></div>
+    <div class="stats"><div><b>${ok?T('All rules met','全部规则都满足'):c.violations.length+T(' issues',' 个问题')}</b><span class="lbl">${T('checked by the validator','由验证器检查')}</span></div><div><b>${two(c.trips)}</b><span class="lbl">${T('grocery trips','次采购')}</span></div><div><b>${two(cooks)}</b><span class="lbl">${T('times cooking','次做饭')}</span></div><div><b>${two(c.wasted)}</b><span class="lbl">${T('wasted servings','份浪费')}</span></div></div>
+    <div class="view on" id="vw"><p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p><div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div><div id="swap"></div></div>
     <div class="view" id="vs"><div class="shop">${shop}</div></div>
-    <div class="view" id="vn"><div class="nut"><div><p class="lbl">Protein · line is your goal</p>${bars('protein_g',pm,st.min_protein_g,' g')}</div><div><p class="lbl">Calories · line is your cap</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">Nutrition per serving is a rough estimate.</p></div>
-    <div class="acts"><button type="button" id="again">Another plan</button>${(st.swaps||[]).length?`<button type="button" id="unswap">Undo my swaps (${st.swaps.length})</button>`:''}<button type="button" data-go="1">Edit my week</button><button type="button" data-go="7">Edit my fridge</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?'Fridge updated ✓':'Cooked it? Update my fridge'}</button>`:''}</div>
-    <p class="lbl" style="margin-top:18px">Planned in ${c.seconds}s · ${c.nodes} search steps</p>`;
+    <div class="view" id="vn"><div class="nut"><div><p class="lbl">${T('Protein · line is your goal','蛋白质 · 竖线是你的目标')}</p>${bars('protein_g',pm,st.min_protein_g,T(' g',' 克'))}</div><div><p class="lbl">${T('Calories · line is your cap','热量 · 竖线是你的上限')}</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">${T('Nutrition per serving is a rough estimate.','每份的营养只是粗略估计。')}</p></div>
+    <div class="acts"><button type="button" id="again">${T('Another plan','换一个计划')}</button>${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="1">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>
+    <p class="lbl" style="margin-top:18px">${T(`Planned in ${c.seconds}s · ${c.nodes} search steps`,`用时 ${c.seconds} 秒 · 搜索 ${c.nodes} 步`)}</p>`;
   $('again').addEventListener('click',()=>{st.seed=(st.seed||0)+1;save();plan()});
   if($('unswap'))$('unswap').addEventListener('click',()=>{st.swaps=[];save();plan()});
-  if($('usefr'))$('usefr').addEventListener('click',()=>{useFridge();const b=$('usefr');b.textContent='Fridge updated ✓';b.disabled=true});
+  if($('usefr'))$('usefr').addEventListener('click',()=>{useFridge();const b=$('usefr');b.textContent=T('Fridge updated ✓','冰箱已更新 ✓');b.disabled=true});
   ok||o.insertAdjacentHTML('beforeend',`<ul class="fail">${c.violations.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`);
 }
 
 /* dishes */
-const recName=id=>(RECIPES.find(r=>r.id===id)||{name:id}).name;
+const recName=id=>zh()&&ZH.dish&&ZH.dish[id]||(RECIPES.find(r=>r.id===id)||{name:id}).name;
+const Op=o=>zh()&&ZH.optional&&ZH.optional[o]||o;
 function renderHits(){
   const q=$('dq').value.trim().toLowerCase(),picked=new Set(st.picks.map(p=>p.id));
-  if(!RECIPES.length){$('hits').innerHTML='<li class="empty">Loading dishes…</li>';return}
+  if(!RECIPES.length){$('hits').innerHTML=`<li class="empty">${T('Loading dishes…','菜单加载中…')}</li>`;return}
   let list=RECIPES.filter(r=>!picked.has(r.id)&&r.meal_types.some(m=>st.meals.includes(m)));
-  if(q)list=list.filter(r=>(r.name+' '+r.protein+' '+r.cuisine+' '+r.tags.join(' ')).toLowerCase().includes(q));
+  if(q)list=list.filter(r=>(r.name+' '+r.protein+' '+r.cuisine+' '+r.tags.join(' ')+' '+[(ZH.dish||{})[r.id],(ZH.word||{})[r.protein],(ZH.word||{})[r.cuisine],...r.tags.map(t=>(ZH.word||{})[t])].join(' ')).toLowerCase().includes(q));
   else{const lp=new Set([...st.prefer_proteins,...st.prefer_cuisines]);list=list.filter(r=>lp.has(r.protein)||lp.has(r.cuisine)).concat(list.filter(r=>!(lp.has(r.protein)||lp.has(r.cuisine))))}
   list=list.slice(0,6);
-  $('hits').innerHTML=list.length?list.map(r=>`<li><span>${esc(r.name)}<small>${esc(r.protein)} · ${esc(r.cuisine)} · ${r.active_minutes} min${r.optional?' · optional: '+esc(r.optional.join(', ')):''}</small></span><button type="button" data-add="${esc(r.id)}">Add +</button></li>`).join(''):'<li class="empty">No dish matches that.</li>';
+  $('hits').innerHTML=list.length?list.map(r=>`<li><span>${esc(recName(r.id))}<small>${esc(Wd(r.protein))} · ${esc(Wd(r.cuisine))} · ${r.active_minutes} ${T('min','分钟')}${r.optional?T(' · optional: ',' · 可选：')+esc(LIST(r.optional.map(Op))):''}</small></span><button type="button" data-add="${esc(r.id)}">${T('Add +','添加 +')}</button></li>`).join(''):`<li class="empty">${T('No dish matches that.','没有找到这道菜。')}</li>`;
 }
 function renderPicks(){
-  if(!st.picks.length){$('picks').innerHTML='<li class="empty">Nothing picked yet.</li>';return}
+  if(!st.picks.length){$('picks').innerHTML=`<li class="empty">${T('Nothing picked yet.','还没选菜。')}</li>`;return}
   const ds=Array.from({length:st.days},(_,i)=>i);
   $('picks').innerHTML=st.picks.map((p,j)=>{
     const r=RECIPES.find(x=>x.id===p.id),ms=(r?r.meal_types:MEALS).filter(m=>st.meals.includes(m)).sort((a,b)=>MEALORD[a]-MEALORD[b]);
     return `<li data-j="${j}"><span>${esc(recName(p.id))}</span>
-    <select data-pk="day" aria-label="Day"><option value="">any day</option>${ds.map(i=>`<option value="${i}" ${p.day===i?'selected':''}>${dayName(i)}</option>`).join('')}</select>
-    <select data-pk="meal" aria-label="Meal" ${p.day==null?'disabled':''}>${ms.map(m=>`<option ${p.meal===m?'selected':''}>${m}</option>`).join('')}</select>
+    <select data-pk="day" aria-label="Day"><option value="">${T('any day','哪天都行')}</option>${ds.map(i=>`<option value="${i}" ${p.day===i?'selected':''}>${dayLbl(i)}</option>`).join('')}</select>
+    <select data-pk="meal" aria-label="Meal" ${p.day==null?'disabled':''}>${ms.map(m=>`<option value="${m}" ${p.meal===m?'selected':''}>${Wd(m)}</option>`).join('')}</select>
     <button type="button" class="x" data-rmpick="${j}" aria-label="Remove">×</button></li>`}).join('');
 }
 
 /* fridge */
+const GZH={'Meat & fish':'肉和鱼','Vegetables':'蔬菜','Fruit':'水果','Dairy & eggs':'奶制品和蛋','Tofu, bread & more':'豆腐、面包等','Freezer':'冷冻'};
 const GROUPS=[['Meat & fish',['poultry_raw','ground_meat_raw','beef_raw','pork_raw','lamb_raw','fish_raw']],['Vegetables',['vegetables','leafy_greens','herbs']],['Fruit',['fruit']],['Dairy & eggs',['dairy','cheese','eggs']],['Tofu, bread & more',['tofu','bread','refrigerated']],['Freezer',['frozen']]];
 const I={
  'flank steak':'<path d="M5 15c3-7 19-8 22-1 2 6-6 10-12 9S3 20 5 15z"/><path d="M9 15c4 2 10 2 14-1"/>',
@@ -972,6 +1007,8 @@ async function loadData(){
     const [r,s]=await Promise.all([fetch(SRC.pkg+'data/recipes.json',{cache:'no-cache'}).then(x=>x.json()),fetch(SRC.pkg+'data/shelf_life.json',{cache:'no-cache'}).then(x=>x.json())]);
     RECIPES=r.recipes;SHELF=s.categories;
   }catch(e){}
+  try{ZH=await fetch('web/zh.json',{cache:'no-cache'}).then(x=>x.json())}catch(e){}
+  if(zh())applyLang();
   indexItems();
   if(cur===4){renderHits();renderPicks()}if(cur===INSIDE)renderInside();if(cur===FRIDGE)renderFridgeArt();if(cur===REVIEW)review();
 }
@@ -1010,7 +1047,7 @@ let swapRes=null;
 function openSwap(day,meal){
   const box=$('swap'),dn=last.days[day].name;
   document.querySelectorAll('.eat').forEach(b=>b.classList.toggle('sel',+b.dataset.swap===day&&b.dataset.meal===meal));
-  box.innerHTML=`<div class="swapbox"><div class="sh"><span class="num">${esc(dn)} ${meal}</span><button type="button" class="x" id="swapx" aria-label="Close">×</button></div><p class="intro">Finding every dish that fits here…</p></div>`;
+  box.innerHTML=`<div class="swapbox"><div class="sh"><span class="num">${esc(dn)} ${Wd(meal)}</span><button type="button" class="x" id="swapx" aria-label="Close">×</button></div><p class="intro">${T('Finding every dish that fits here…','正在找所有适合这一餐的菜…')}</p></div>`;
   scrollTo({top:box.getBoundingClientRect().top+scrollY-120});
   setTimeout(()=>{
     const current=last.days.flatMap((d,i)=>d.eat.map(e=>({day:i,meal:e.meal,id:e.id})));
@@ -1021,15 +1058,15 @@ function openSwap(day,meal){
 }
 function renderSwap(dn,meal,q){
   const o=swapRes,box=$('swap');if(!o)return;
-  const opts=o.options.filter(x=>!q||(x.name+' '+x.protein).toLowerCase().includes(q));
-  const row=x=>`<li><span>${esc(x.name)}<small>${esc(x.protein)} · ${x.minutes} min · ${Math.round(x.kcal)} kcal · ${Math.round(x.protein_g)} g protein</small></span><button type="button" data-pickswap="${esc(x.id)}" data-keeps="${x.keeps?1:0}">Swap in&nbsp;&nbsp;→</button></li>`;
+  const opts=o.options.filter(x=>!q||(x.name+' '+x.protein+' '+Wd(x.protein)).toLowerCase().includes(q));
+  const row=x=>`<li><span>${esc(x.name)}<small>${esc(Wd(x.protein))} · ${x.minutes} ${T('min','分钟')} · ${Math.round(x.kcal)} ${T('kcal','千卡')} · ${T(Math.round(x.protein_g)+' g protein','蛋白质 '+Math.round(x.protein_g)+' 克')}</small></span><button type="button" data-pickswap="${esc(x.id)}" data-keeps="${x.keeps?1:0}">${T('Swap in&nbsp;&nbsp;→','换成这个&nbsp;&nbsp;→')}</button></li>`;
   const keep=opts.filter(x=>x.keeps),move=opts.filter(x=>!x.keeps);
-  box.innerHTML=`<div class="swapbox"><div class="sh"><span class="num">${esc(dn)} ${meal} · ${o.options.length} dish${o.options.length==1?'':'es'} fit</span><button type="button" class="x" id="swapx" aria-label="Close">×</button></div>
-    ${o.options.length>8?`<input id="swapq" type="search" placeholder="Search these dishes" value="${esc(q)}" aria-label="Search dishes for this meal">`:''}
-    ${o.options.length?'':`<p class="intro">${o.error?esc(o.error):'No other dish fits this meal with the rest of your rules.'}</p>`}
-    ${keep.length?`<p class="lbl">Keeps the rest of your week</p><ul class="alts">${keep.map(row).join('')}</ul>`:''}
-    ${move.length?`<p class="lbl">Fits, but other meals move around it</p><ul class="alts">${move.map(row).join('')}</ul>`:''}
-    ${o.unchecked?`<p class="hand">${o.unchecked} more weren't checked in time.</p>`:''}</div>`;
+  box.innerHTML=`<div class="swapbox"><div class="sh"><span class="num">${esc(dn)} ${Wd(meal)} · ${T(`${o.options.length} dish${o.options.length==1?'':'es'} fit`,`${o.options.length} 道菜合适`)}</span><button type="button" class="x" id="swapx" aria-label="Close">×</button></div>
+    ${o.options.length>8?`<input id="swapq" type="search" placeholder="${T('Search these dishes','在这些菜里找')}" value="${esc(q)}" aria-label="Search dishes for this meal">`:''}
+    ${o.options.length?'':`<p class="intro">${o.error?esc(o.error):T('No other dish fits this meal with the rest of your rules.','加上你的其他规则，没有别的菜适合这一餐。')}</p>`}
+    ${keep.length?`<p class="lbl">${T('Keeps the rest of your week','一周其他安排不变')}</p><ul class="alts">${keep.map(row).join('')}</ul>`:''}
+    ${move.length?`<p class="lbl">${T('Fits, but other meals move around it','可以换，但其他几餐会跟着调整')}</p><ul class="alts">${move.map(row).join('')}</ul>`:''}
+    ${o.unchecked?`<p class="hand">${T(`${o.unchecked} more weren't checked in time.`,`还有 ${o.unchecked} 道没来得及检查。`)}</p>`:''}</div>`;
   const qi=$('swapq');if(qi){qi.addEventListener('input',()=>{const v=qi.value.toLowerCase();renderSwap(dn,meal,v);const n=$('swapq');n.focus();n.setSelectionRange(v.length,v.length)})}
 }
 document.addEventListener('click',e=>{
@@ -1039,12 +1076,12 @@ document.addEventListener('click',e=>{
   if(p&&swapRes){
     const day=swapRes.day,meal=swapRes.meal,id=p.dataset.pickswap;
     st.swaps=(st.swaps||[]).filter(x=>!(x.day===day&&x.meal===meal)).concat([{day,meal,id}]);save();
-    p.textContent='Planning…';
+    p.textContent=T('Planning…','规划中…');
     const keep=p.dataset.keeps==='1'?swapRes.keep_pins.concat([{day,meal,recipe_id:id}]):null;
     plan(keep);
   }
 });
-document.addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(b&&last&&last.alternatives){b.textContent='Planning…';applyPatch(last.alternatives[+b.dataset.alt].patch);plan()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(b&&last&&last.alternatives){b.textContent=T('Planning…','规划中…');applyPatch(last.alternatives[+b.dataset.alt].patch);plan()}});
 
 /* ---------- profiles: avatars, switching, saved in this browser and synced when signed in ---------- */
 const avDraw=avatar;
@@ -1058,11 +1095,15 @@ function renderHeader(){
 function switchProfile(id){
   if(!PS.list.some(p=>p.id===id))return;
   PS.active=id;storeProfiles();st=norm(prof().data);last=null;swapRes=null;
-  $('res').innerHTML='<p class="intro">No plan yet. Go to the review page and press Make my plan.</p>';
-  fill();renderHeader();renderMe();
+  applyLang();renderHeader();
 }
 const AVNAMES={look:{woman:'Woman',man:'Man',nonbinary:'Non-binary'},mood:{smile:'Smile',calm:'Calm',grin:'Grin',wink:'Wink',sleepy:'Sleepy',wow:'Wow'},
   face:{round:'Round',oval:'Oval',square:'Square'},wash:{none:'None',sand:'Sand',clay:'Clay',grey:'Grey'}};
+const AVZH={look:{woman:'女',man:'男',nonbinary:'非二元'},mood:{smile:'微笑',calm:'平静',grin:'咧嘴笑',wink:'眨眼',sleepy:'困',wow:'惊讶'},
+  face:{round:'圆脸',oval:'鹅蛋脸',square:'方脸'},wash:{none:'无',sand:'沙色',clay:'陶土',grey:'灰'},
+  hair:{short:'短发',side:'侧分',bob:'波波头',long:'长发',bun:'丸子头',pony:'马尾',curly:'卷发',afro:'爆炸头',buzz:'寸头',bald:'光头'},
+  extra:{glasses:'眼镜','round glasses':'圆眼镜',freckles:'雀斑',blush:'腮红',beard:'胡子',moustache:'小胡子',earrings:'耳环'}};
+const avName=(k,v)=>zh()?(AVZH[k]||{})[v]||v:(AVNAMES[k]||{})[v]||v;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const randomAvatar=()=>{const look=pick(AV.look);return{look,face:pick(AV.face),hair:pick(AV.hair),mood:pick(AV.mood),wash:pick(AV.wash.slice(1)),
   extra:AV.extra.filter(x=>Math.random()<(x==='beard'||x==='moustache'?(look==='man'?.3:0):.15)).filter((x,i,a)=>!(x==='round glasses'&&a.includes('glasses')))}};
@@ -1070,24 +1111,26 @@ let delArm=false;
 function renderMe(){
   if(cur!==ME)return;
   const p=prof(),a={...AVDEF,...p.avatar};
-  $('profs').innerHTML=PS.list.map(q=>`<li><button type="button" data-prof="${esc(q.id)}" aria-current="${q.id===p.id}">${avDraw(q.avatar,46)}<b>${esc(q.name)}</b>${q.id===p.id?'<small class="lbl">cooking now</small>':''}</button></li>`).join('');
+  $('profs').innerHTML=PS.list.map(q=>`<li><button type="button" data-prof="${esc(q.id)}" aria-current="${q.id===p.id}">${avDraw(q.avatar,46)}<b>${esc(q.name)}</b>${q.id===p.id?`<small class="lbl">${T('cooking now','正在做饭')}</small>`:''}</button></li>`).join('');
   const opt=(key,vals,multi)=>vals.map(v=>{
     const on=multi?(a.extra||[]).includes(v):a[key]===v;
     const t=multi?{...a,extra:on?a.extra:[...(a.extra||[]),v].filter(x=>!(v==='glasses'&&x==='round glasses')&&!(v==='round glasses'&&x==='glasses'))}:{...a,[key]:v};
-    return `<button type="button" class="avo" data-av="${key}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(key)} ${esc(v)}">${avDraw(t,54)}<span>${esc((AVNAMES[key]||{})[v]||v)}</span></button>`}).join('');
-  $('bld').innerHTML=`<div class="top"><div class="big">${avDraw(a,180)}</div><div><span class="lbl">Name</span><div><input type="text" id="pname" maxlength="40" value="${esc(p.name)}" aria-label="Profile name" data-own></div>
-      <div style="margin-top:14px;display:flex;gap:22px;flex-wrap:wrap"><button type="button" class="lnkb" id="shuffle">Shuffle</button>${PS.list.length>1?`<button type="button" class="lnkb${delArm?' warn':''}" id="delp">${delArm?'Tap again to delete':'Delete profile'}</button>`:''}</div></div></div>
-    <div class="blk"><span class="lbl">Look</span><div class="toggles">${AV.look.map(v=>`<button type="button" data-av="look" data-v="${v}" aria-pressed="${a.look===v}">${AVNAMES.look[v]}</button>`).join('')}</div></div>
-    <div class="blk"><span class="lbl">Hair</span><div class="avos">${opt('hair',AV.hair)}</div></div>
-    <div class="blk"><span class="lbl">Expression</span><div class="avos">${opt('mood',AV.mood)}</div></div>
-    <div class="blk"><span class="lbl">Face</span><div class="avos">${opt('face',AV.face)}</div></div>
-    <div class="blk"><span class="lbl">Extras</span><div class="avos">${opt('extra',AV.extra,true)}</div></div>
-    <div class="blk"><span class="lbl">Background</span><div class="avos">${opt('wash',AV.wash)}</div></div>`;
+    return `<button type="button" class="avo" data-av="${key}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(key)} ${esc(v)}">${avDraw(t,54)}<span>${esc(avName(key,v))}</span></button>`}).join('');
+  $('bld').innerHTML=`<div class="top"><div class="big">${avDraw(a,180)}</div><div><span class="lbl">${T('Name','名字')}</span><div><input type="text" id="pname" maxlength="40" value="${esc(p.name)}" aria-label="Profile name" data-own></div>
+      <div style="margin-top:14px;display:flex;gap:22px;flex-wrap:wrap"><button type="button" class="lnkb" id="shuffle">${T('Shuffle','随机')}</button>${PS.list.length>1?`<button type="button" class="lnkb${delArm?' warn':''}" id="delp">${delArm?T('Tap again to delete','再点一次删除'):T('Delete profile','删除用户')}</button>`:''}</div></div></div>
+    <div class="blk"><span class="lbl">${T('Language','语言')}</span><div class="toggles"><button type="button" data-lang="en" aria-pressed="${!zh()}">English</button><button type="button" data-lang="zh" aria-pressed="${zh()}">中文</button></div></div>
+    <div class="blk"><span class="lbl">${T('Look','形象')}</span><div class="toggles">${AV.look.map(v=>`<button type="button" data-av="look" data-v="${v}" aria-pressed="${a.look===v}">${avName('look',v)}</button>`).join('')}</div></div>
+    <div class="blk"><span class="lbl">${T('Hair','发型')}</span><div class="avos">${opt('hair',AV.hair)}</div></div>
+    <div class="blk"><span class="lbl">${T('Expression','表情')}</span><div class="avos">${opt('mood',AV.mood)}</div></div>
+    <div class="blk"><span class="lbl">${T('Face','脸型')}</span><div class="avos">${opt('face',AV.face)}</div></div>
+    <div class="blk"><span class="lbl">${T('Extras','配饰')}</span><div class="avos">${opt('extra',AV.extra,true)}</div></div>
+    <div class="blk"><span class="lbl">${T('Background','背景')}</span><div class="avos">${opt('wash',AV.wash)}</div></div>`;
   renderSync();
 }
 function touch(p){p.updated_at=new Date().toISOString();storeProfiles();cloudPush(p)}
 document.addEventListener('click',e=>{
   const pr=e.target.closest('[data-prof]');if(pr){switchProfile(pr.dataset.prof);return}
+  const lg=e.target.closest('[data-lang]');if(lg){if((st.lang||'en')!==lg.dataset.lang){st.lang=lg.dataset.lang;save();applyLang()}return}
   const o=e.target.closest('[data-av]');
   if(o){const p=prof(),a={...AVDEF,...p.avatar},k=o.dataset.av,v=o.dataset.v;
     if(k==='extra'){const x=new Set(a.extra||[]);x.has(v)?x.delete(v):x.add(v);if(v==='glasses')x.delete('round glasses');if(v==='round glasses')x.delete('glasses');a.extra=[...x]}
@@ -1120,9 +1163,9 @@ const newer=(a,b)=>Date.parse(a||0)>Date.parse(b||0);
 function setSync(m){syncMsg=m;const el=$('syncMsg');if(el)el.textContent=m}
 async function pull(){
   if(!user||!sb)return;
-  setSync('Syncing…');
+  setSync(T('Syncing…','同步中…'));
   const {data,error}=await sb.from('profiles').select('id,name,avatar,data,updated_at');
-  if(error){setSync('Could not sync: '+error.message);return}
+  if(error){setSync(T('Could not sync: ','没能同步：')+error.message);return}
   const activeBefore=JSON.stringify(prof());
   for(const r of data){
     let l=PS.list.find(p=>p.id===r.id);
@@ -1134,39 +1177,39 @@ async function pull(){
     l.synced=true;
   }
   const up=PS.list.filter(l=>{const r=data.find(x=>x.id===l.id);return !r||newer(l.updated_at,r.updated_at)});
-  if(up.length){const {error:e2}=await sb.from('profiles').upsert(up.map(row));if(e2){setSync('Could not sync: '+e2.message);return}}
+  if(up.length){const {error:e2}=await sb.from('profiles').upsert(up.map(row));if(e2){setSync(T('Could not sync: ','没能同步：')+e2.message);return}}
   up.forEach(l=>l.synced=true);
   storeProfiles();
-  if(JSON.stringify(prof())!==activeBefore){st=norm(prof().data);fill();if(cur===INSIDE)renderInside();if(cur===FRIDGE)renderFridgeArt()}
+  if(JSON.stringify(prof())!==activeBefore){const was=st.lang;st=norm(prof().data);if(st.lang!==was)applyLang();else{fill();if(cur===INSIDE)renderInside();if(cur===FRIDGE)renderFridgeArt()}}
   renderHeader();renderMe();
-  setSync(`Synced ${PS.list.length} profile${PS.list.length==1?'':'s'}`);
+  setSync(T(`Synced ${PS.list.length} profile${PS.list.length==1?'':'s'}`,`已同步 ${PS.list.length} 个用户`));
 }
 function cloudPush(p){
   if(!user||!sb)return;
   clearTimeout(pushTimers[p.id]);
   pushTimers[p.id]=setTimeout(async()=>{const {error}=await sb.from('profiles').upsert(row(p));
-    if(error)setSync('Not synced yet: '+error.message);else{p.synced=true;storeProfiles();setSync('Synced just now')}},1200);
+    if(error)setSync(T('Not synced yet: ','还没同步：')+error.message);else{p.synced=true;storeProfiles();setSync(T('Synced just now','刚刚已同步'))}},1200);
 }
-async function cloudDelete(id){if(!user||!sb)return;const {error}=await sb.from('profiles').delete().eq('id',id);if(error)setSync('Could not delete online: '+error.message)}
+async function cloudDelete(id){if(!user||!sb)return;const {error}=await sb.from('profiles').delete().eq('id',id);if(error)setSync(T('Could not delete online: ','没能在线删除：')+error.message)}
 function renderSync(){
   const el=$('sync');if(!el||cur!==ME)return;
   el.innerHTML=user
-    ?`<span class="lbl">Synced across devices</span><p>Signed in as <b>${esc(user.email||'you')}</b>. Every profile here is saved to your account.</p>
-      <div class="row"><button type="button" class="lnkb" id="signout">Sign out</button></div><p class="msg" id="syncMsg">${esc(syncMsg)}</p>`
-    :`<span class="lbl">Use it on every device</span><p>Sign in with your email and your profiles follow you to your phone and laptop. We'll email you a link, no password.</p>
-      <div class="row"><input type="email" id="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" data-own><button type="button" class="lnkb" id="sendlink">Send link</button></div>
+    ?`<span class="lbl">${T('Synced across devices','多设备同步')}</span><p>${T('Signed in as','已登录：')} <b>${esc(user.email||'you')}</b>${T('. Every profile here is saved to your account.','。这里的每个用户都保存在你的账号里。')}</p>
+      <div class="row"><button type="button" class="lnkb" id="signout">${T('Sign out','退出登录')}</button></div><p class="msg" id="syncMsg">${esc(syncMsg)}</p>`
+    :`<span class="lbl">${T('Use it on every device','在每台设备上用')}</span><p>${T("Sign in with your email and your profiles follow you to your phone and laptop. We'll email you a link, no password.",'用邮箱登录，你的用户资料会跟着你到手机和电脑上。我们会发一个登录链接到你的邮箱，不需要密码。')}</p>
+      <div class="row"><input type="email" id="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" data-own><button type="button" class="lnkb" id="sendlink">${T('Send link','发送链接')}</button></div>
       <p class="msg" id="syncMsg">${esc(authMsg||syncMsg)}</p>`;
 }
 document.addEventListener('click',async e=>{
   if(e.target.closest('#sendlink')){
     const email=($('email').value||'').trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){setSync('Type your email first.');return}
-    setSync('Sending…');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){setSync(T('Type your email first.','请先输入邮箱。'));return}
+    setSync(T('Sending…','发送中…'));
     try{const c=await cloud();const {error}=await c.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-      setSync(error?('Could not send: '+error.message):'Check your email and tap the link. Open it in this browser.')}
+      setSync(error?(T('Could not send: ','没能发送：')+error.message):T('Check your email and tap the link. Open it in this browser.','去邮箱点开链接，请用这个浏览器打开。'))}
     catch(err){setSync(err.message)}
     return}
-  if(e.target.closest('#signout')){try{await sb.auth.signOut()}catch(err){}user=null;syncMsg='Signed out. Your profiles stay on this device.';renderSync();renderHeader()}
+  if(e.target.closest('#signout')){try{await sb.auth.signOut()}catch(err){}user=null;syncMsg=T('Signed out. Your profiles stay on this device.','已退出。你的用户资料仍保存在这台设备上。');renderSync();renderHeader()}
 });
 
 /* ---------- the fridge page: a drawing with two doors ---------- */
@@ -1176,10 +1219,11 @@ let side='fridge';try{side=localStorage.getItem('mealprep.side')||'fridge'}catch
 // the fridge is st.have + st.amounts; the freezer is st.frozen + st.famounts. Same ingredients, either side or both.
 const box=s=>s==='freezer'?{list:st.frozen,amt:st.famounts,key:'frozen',akey:'famounts'}:{list:st.have,amt:st.amounts,key:'have',akey:'amounts'};
 const base=i=>i.replace(/\s*\(frozen\)/,'').replace(/^frozen\s+/,'');
-const shown=(i,s)=>s==='freezer'?`${base(i)} (frozen)`:base(i);
+const baseN=i=>zh()?It(base(i))!==base(i)?It(base(i)):It(i):base(i);
+const shown=(i,s)=>s==='freezer'?T(`${base(i)} (frozen)`,`${baseN(i)}（冷冻）`):baseN(i);
 function renderFridgeArt(){
   const f=st.frozen.length,r=st.have.length;
-  $('frlF').textContent=`Freezer · ${f}`;$('frlR').textContent=`Fridge · ${r}`;
+  $('frlF').textContent=`${T('Freezer','冷冻室')} · ${f}`;$('frlR').textContent=`${T('Fridge','冷藏室')} · ${r}`;
   document.querySelectorAll('.door').forEach(d=>d.classList.remove('open'));
 }
 function openDoor(which){
@@ -1190,7 +1234,7 @@ function openDoor(which){
   d.classList.add('open');setTimeout(()=>show(INSIDE,true),520);
 }
 document.addEventListener('click',e=>{const d=e.target.closest('[data-door]');if(d){openDoor(d.dataset.door);return}
-  if(e.target.closest('#other')){side=side==='freezer'?'fridge':'freezer';try{localStorage.setItem('mealprep.side',side)}catch(e){};$('iq').value='';renderInside();$('count').textContent=side==='freezer'?'Freezer':'Fridge';scrollTo(0,0)}});
+  if(e.target.closest('#other')){side=side==='freezer'?'fridge':'freezer';try{localStorage.setItem('mealprep.side',side)}catch(e){};$('iq').value='';renderInside();setCount();scrollTo(0,0)}});
 
 /* ---------- inside: what's there, and how much ---------- */
 const LB=453.592;
@@ -1204,26 +1248,26 @@ function amountsBase(){  // both sides together; an item with no amount on eithe
   }
   return o}
 const haveAll=()=>[...new Set([...st.have,...st.frozen])];
-const amtText=(i,s)=>{const a=box(s).amt[i];return a&&a.q!==''&&a.q!=null?` ${a.q} ${a.u||UNIT[i]||''}`:''};
+const amtText=(i,s)=>{const a=box(s).amt[i];return a&&a.q!==''&&a.q!=null?` ${a.q} ${Un(a.u||UNIT[i]||'')}`:''};
 function renderInside(){
   const fz=side==='freezer',b=box(side);
-  $('other').textContent=fz?'Open the fridge →':'Open the freezer →';
-  if(!RECIPES.length){$('inList').innerHTML='<li class="empty">Loading…</li>';$('inGrid').innerHTML='';return}
-  $('inC').textContent=`In the ${fz?'freezer':'fridge'} · ${b.list.length}`;
+  $('other').textContent=fz?T('Open the fridge →','打开冷藏室 →'):T('Open the freezer →','打开冷冻室 →');
+  if(!RECIPES.length){$('inList').innerHTML=`<li class="empty">${T('Loading…','加载中…')}</li>`;$('inGrid').innerHTML='';return}
+  $('inC').textContent=`${T(`In the ${fz?'freezer':'fridge'}`,fz?'冷冻室里':'冷藏室里')} · ${b.list.length}`;
   $('inList').innerHTML=b.list.length?b.list.map(i=>{const a=b.amt[i]||{q:'',u:unitsFor(i)[0]},us=unitsFor(i);
     return `<li><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span class="nm">${esc(shown(i,side))}</span>
-      <input type="number" min="0" step="any" inputmode="decimal" placeholder="amount" value="${esc(a.q??'')}" data-amt="${esc(i)}" aria-label="How much ${esc(shown(i,side))}" data-own>
-      ${us.length>1?`<select data-unit="${esc(i)}" aria-label="Unit for ${esc(i)}" data-own>${us.map(u=>`<option${(a.u||us[0])===u?' selected':''}>${u}</option>`).join('')}</select>`:`<span class="u">${us[0]}</span>`}
-      <button type="button" class="x" data-food="${esc(i)}" aria-label="Remove ${esc(shown(i,side))}">×</button></li>`}).join(''):`<li class="empty">Nothing in the ${fz?'freezer':'fridge'} yet. Tap items below.</li>`;
+      <input type="number" min="0" step="any" inputmode="decimal" placeholder="${T('amount','数量')}" value="${esc(a.q??'')}" data-amt="${esc(i)}" aria-label="How much ${esc(shown(i,side))}" data-own>
+      ${us.length>1?`<select data-unit="${esc(i)}" aria-label="Unit for ${esc(i)}" data-own>${us.map(u=>`<option value="${u}"${(a.u||us[0])===u?' selected':''}>${Un(u)}</option>`).join('')}</select>`:`<span class="u">${Un(us[0])}</span>`}
+      <button type="button" class="x" data-food="${esc(i)}" aria-label="Remove ${esc(shown(i,side))}">×</button></li>`}).join(''):`<li class="empty">${T(`Nothing in the ${fz?'freezer':'fridge'} yet. Tap items below.`,`${fz?'冷冻室':'冷藏室'}里还没有东西。点下面的食材添加。`)}</li>`;
   renderInGrid();
 }
 function renderInGrid(){
   const q=($('iq').value||'').trim().toLowerCase(),have=new Set(box(side).list);
-  const items=Object.keys(CAT).filter(i=>!q||shown(i,side).toLowerCase().includes(q));
+  const items=Object.keys(CAT).filter(i=>!q||(i+' '+shown(i,side)+' '+((ZH.item||{})[i]||'')).toLowerCase().includes(q));
   $('inGrid').innerHTML=GROUPS.map(([title,cats])=>{
-    const its=items.filter(i=>cats.includes(CAT[i])).sort((a,b)=>base(a).localeCompare(base(b)));if(!its.length)return'';
-    return `<div class="blk"><span class="lbl">${title}</span><div class="fridge">${its.map(i=>`<button type="button" class="food" data-food="${esc(i)}" aria-pressed="${have.has(i)}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span>${esc(base(i))}</span></button>`).join('')}</div></div>`}).join('')
-    ||`<p class="empty">Nothing matches “${esc(q)}”.</p>`;
+    const its=items.filter(i=>cats.includes(CAT[i])).sort((a,b)=>baseN(a).localeCompare(baseN(b),zh()?'zh-CN':'en'));if(!its.length)return'';
+    return `<div class="blk"><span class="lbl">${T(title,GZH[title]||title)}</span><div class="fridge">${its.map(i=>`<button type="button" class="food" data-food="${esc(i)}" aria-pressed="${have.has(i)}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span>${esc(baseN(i))}</span></button>`).join('')}</div></div>`}).join('')
+    ||`<p class="empty">${T('Nothing matches','没有匹配')} “${esc(q)}”${T('.','。')}</p>`;
 }
 $('iq').addEventListener('input',renderInGrid);
 document.addEventListener('input',e=>{const a=e.target.closest('[data-amt]');if(a){const i=a.dataset.amt,m=box(side).amt;m[i]={...(m[i]||{u:unitsFor(i)[0]}),q:a.value===''?'':+a.value};save()}});
@@ -1248,6 +1292,18 @@ function useFridge(){
   last.fridge.applied=true;save();
 }
 
+/* switch language: static text, controls, every page, and the plan (planned again in the new language) */
+function applyLang(){
+  document.documentElement.lang=zh()?'zh-CN':'en';
+  swapStatic();buildControls();fill();setLoad(loadState);
+  if(!/Planning|规划中/.test($('go').textContent))$('go').innerHTML=GOTXT();
+  const c=cur;cur=-1;show(c);
+  swapRes=null;
+  if(last&&py){try{const sc=scenario();if(Array.isArray(lastExtra))sc.pinned=pins(lastExtra);const ap=last.fridge&&last.fridge.applied;
+    last=JSON.parse(py.globals.get('make_plan')(JSON.stringify(sc)));if(ap&&last.fridge)last.fridge.applied=true}catch(err){}result()}
+  else if(!last)$('res').innerHTML=`<p class="intro">${T('No plan yet. Go to the review page and press Make my plan.','还没有计划。去确认页点“生成我的计划”。')}</p>`;
+}
+
 /* boot */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 const AUTH=(()=>{const h=new URLSearchParams(location.hash.slice(1));return h.get('access_token')||h.get('error_description')?Object.fromEntries(h):null})();
@@ -1264,13 +1320,13 @@ async function boot(){
   py=await loadPyodide();
   const FS=py.FS;FS.mkdirTree('/app/mealprep/data');
   const get=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error('missing '+p);return r.text()};
-  const all=[...FILES.map(f=>[SRC.pkg+f+'.py',`/app/mealprep/${f}.py`]),[SRC.pkg+'data/recipes.json','/app/mealprep/data/recipes.json'],[SRC.pkg+'data/shelf_life.json','/app/mealprep/data/shelf_life.json'],[SRC.api,'/app/webapi.py'],['web/diagnose.py','/app/diagnose.py']];
+  const all=[...FILES.map(f=>[SRC.pkg+f+'.py',`/app/mealprep/${f}.py`]),[SRC.pkg+'data/recipes.json','/app/mealprep/data/recipes.json'],[SRC.pkg+'data/shelf_life.json','/app/mealprep/data/shelf_life.json'],[SRC.api,'/app/webapi.py'],['web/diagnose.py','/app/diagnose.py'],['web/lang.py','/app/lang.py'],['web/zh.json','/app/zh.json']];
   const txt=await Promise.all(all.map(([s])=>get(s)));
   all.forEach(([,d],i)=>FS.writeFile(d,txt[i]));
   py.runPython("import sys; sys.path.insert(0,'/app'); from webapi import make_plan, slot_options");
-  $('go').disabled=false;$('load').textContent='Ready';syncNext();
+  $('go').disabled=false;setLoad('ready');syncNext();
 }
-const fail=()=>{if(!py||$('go').disabled)$('load').textContent='The planner could not load here. Check your connection and reload.'};
+const fail=()=>{if(!py||$('go').disabled)setLoad('fail')};
 setTimeout(fail,30000);
 boot().catch(fail);
 loadData();

@@ -11,21 +11,21 @@ from itertools import product
 
 from mealprep.models import MEAL_ORDER, Scenario, perishable_shelf
 
+import lang
+from lang import t
+
 
 def _names(items: list) -> str:
-    items = list(items)
-    if len(items) <= 2:
-        return " and ".join(items)
-    return ", ".join(items[:-1]) + " and " + items[-1]
+    return lang.names(items)
 
 
 def _slots_text(sc: Scenario, slots: list) -> str:
     """'Mon lunch, Tue lunch and Wed dinner', or 'all 14 meals'."""
     if len(slots) == len(sc.slots):
-        return f"all {len(slots)} meals"
-    text = [f"{sc.day_name(d)} {m}" for d, m in slots]
+        return t("all {n} meals", "全部 {n} 顿", n=len(slots))
+    text = [t("{d} {m}", "{d}{m}", d=lang.day(sc, d), m=lang.word(m)) for d, m in slots]
     if len(text) > 6:
-        return ", ".join(text[:5]) + f" and {len(text) - 5} more meals"
+        return t("{a} and {n} more meals", "{a}等另外 {n} 顿", a=("、" if lang.zh() else ", ").join(text[:5]), n=len(text) - 5)
     return _names(text)
 
 
@@ -99,16 +99,16 @@ def _round_up(x: float, step: int = 50) -> int:
 
 def _protein_steps(v: int) -> list:
     """What one day can reach is a ceiling; a whole week with variety may need a little less."""
-    return [(f"Lower protein to {x} g a day", {"min_protein_g": x}, {"min_protein_g": x})
+    return [(t("Lower protein to {x} g a day", "把每天蛋白质降到 {x} 克", x=x), {"min_protein_g": x}, {"min_protein_g": x})
             for x in (max(0, v - 20), max(0, v - 10), v)]
 
 
 def _cap_steps(v: int) -> list:
-    return [(f"Raise the calorie cap to {x}", {"max_kcal": x}, {"max_kcal": x}) for x in (v + 200, v + 100, v)]
+    return [(t("Raise the calorie cap to {x}", "把热量上限提高到 {x}", x=x), {"max_kcal": x}, {"max_kcal": x}) for x in (v + 200, v + 100, v)]
 
 
 def _min_steps(v: int) -> list:
-    return [(f"Lower the calorie minimum to {x}", {"min_kcal": x}, {"min_kcal": x})
+    return [(t("Lower the calorie minimum to {x}", "把热量下限降到 {x}", x=x), {"min_kcal": x}, {"min_kcal": x})
             for x in (max(0, v - 200), max(0, v - 100), v)]
 
 
@@ -119,91 +119,98 @@ def explain(sc: Scenario, recipes: dict, shelf: dict, empty_slots: list | None =
 
     # Calorie range typed the wrong way round.
     if sc.max_kcal and sc.min_kcal and sc.min_kcal > sc.max_kcal:
-        reasons.append(f"Your calorie minimum ({sc.min_kcal:g}) is above your cap ({sc.max_kcal:g}).")
+        reasons.append(t("Your calorie minimum ({a:g}) is above your cap ({b:g}).", "你的热量下限（{a:g}）比上限（{b:g}）还高。", a=sc.min_kcal, b=sc.max_kcal))
         v = _round_up(sc.min_kcal + 300, 50)
-        fixes.append([(f"Raise the calorie cap to {v}", {"max_kcal": v}, {"max_kcal": v})])
+        fixes.append([(t("Raise the calorie cap to {x}", "把热量上限提高到 {x}", x=v), {"max_kcal": v}, {"max_kcal": v})])
         v = max(0, _round_down(sc.max_kcal - 300, 50))
-        fixes.append([(f"Lower the calorie minimum to {v}", {"min_kcal": v}, {"min_kcal": v})])
+        fixes.append([(t("Lower the calorie minimum to {x}", "把热量下限降到 {x}", x=v), {"min_kcal": v}, {"min_kcal": v})])
 
     # Skips that leave a meal with no dishes, or too few for the week.
     for m in meals:
         pool = allowed(sc, recipes, m)
         need = sum(1 for _, mm in sc.slots if mm == m)
         if not pool:
-            reasons.append(f"Your skips leave no {m} dishes at all.")
+            reasons.append(t("Your skips leave no {m} dishes at all.", "你不吃的东西排除后，{m}一道菜都不剩了。", m=lang.word(m)))
         elif sc.max_servings_per_recipe and len(pool) * sc.max_servings_per_recipe < need:
-            reasons.append(f"Your skips leave {len(pool)} {m} dish{'es' if len(pool) != 1 else ''}, and each can "
-                           f"be served at most {sc.max_servings_per_recipe} times, which is fewer than your {need} {m}s.")
+            reasons.append(t("Your skips leave {n} {m} dish{es}, and each can be served at most {c} times, which is fewer than your {need} {m}s.",
+                             "排除后{m}只剩 {n} 道菜，每道最多吃 {c} 次，不够你的 {need} 顿{m}。",
+                             n=len(pool), m=lang.word(m), es="es" if len(pool) != 1 else "", c=sc.max_servings_per_recipe, need=need))
 
     usable = [r for r in allowed(sc, recipes) if set(r.meal_types) & set(meals)
               and (not sc.max_servings_per_recipe
                    or r.min_servings - sc.max_servings_per_recipe <= sc.max_wasted_servings)]
     cap = sc.max_servings_per_recipe
     if cap and usable and len(usable) * cap < len(sc.slots) and not any("skips leave" in r for r in reasons):
-        names = f" ({_names([r.name for r in usable])})" if len(usable) <= 3 else ""
-        reasons.append(f"Your skips and serving limits leave {len(usable)} dish{'es' if len(usable) != 1 else ''}"
-                       f"{names}, and each can be served at most {cap} time{'s' if cap != 1 else ''}, "
-                       f"which covers fewer than your {len(sc.slots)} meals.")
+        names = t(" ({x})", "（{x}）", x=_names([lang.dish(r) for r in usable])) if len(usable) <= 3 else ""
+        reasons.append(t("Your skips and serving limits leave {n} dish{es}{names}, and each can be served at most {cap} time{s}, which covers fewer than your {k} meals.",
+                         "排除和份数限制后只剩 {n} 道菜{names}，每道最多吃 {cap} 次，不够你的 {k} 顿饭。",
+                         n=len(usable), es="es" if len(usable) != 1 else "", names=names, cap=cap, s="s" if cap != 1 else "", k=len(sc.slots)))
         back = sorted(sc.exclude_proteins, key=lambda pr: -sum(1 for r in recipes.values() if r.protein == pr))
         if back:
             pr = back[0]
-            fixes.append([(f"Allow {pr} again", {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]},
+            fixes.append([(t("Allow {p} again", "重新允许{p}", p=lang.word(pr)), {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]},
                            {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]})])
         v = -(-len(sc.slots) // len(usable))
-        fixes.append([(f"Allow {v} servings of one dish", {"max_servings_per_recipe": v}, {"max_servings_per_recipe": v})])
+        fixes.append([(t("Allow {v} servings of one dish", "同一道菜最多可以吃 {v} 份", v=v), {"max_servings_per_recipe": v}, {"max_servings_per_recipe": v})])
 
     if cap == 1:  # every dish once: no leftovers at all, so each meal needs its own cooking time
-        reasons.append(f"Serving each dish only once means no leftovers: every meal must be cooked on its own"
-                       + (f", and only {len(usable)} dishes can be cooked as a single serving." if sc.max_wasted_servings == 0
-                          else "."))
+        reasons.append(t("Serving each dish only once means no leftovers: every meal must be cooked on its own",
+                         "每道菜只吃一次就没有剩菜，每顿都要单独做")
+                       + (t(", and only {n} dishes can be cooked as a single serving.", "，而只有 {n} 道菜能只做一份。", n=len(usable))
+                          if sc.max_wasted_servings == 0 else t(".", "。")))
         ch = {"max_servings_per_recipe": 2}
         if sc.max_wasted_servings == 0:
             ch["max_wasted_servings"] = 1
-        fixes.append([("Allow 2 servings of one dish" + (" and 1 wasted serving" if len(ch) > 1 else ""), ch, dict(ch))])
+        fixes.append([(t("Allow 2 servings of one dish", "同一道菜可以吃 2 份")
+                        + (t(" and 1 wasted serving", "，并允许浪费 1 份") if len(ch) > 1 else ""), ch, dict(ch))])
 
     # Dish picks and pins that can never work.
     for rid in dict.fromkeys(list(sc.must_include) + [p["recipe_id"] for p in sc.pinned]):
         r = recipes[rid]
         if sc.is_excluded(r):
             why = [x for x in (r.protein,) if x in sc.exclude_proteins] + [t for t in r.tags if t in sc.exclude_tags]
-            reasons.append(f"{r.name} is one of your dishes, but you skip {_names(why) or 'one of its ingredients'}.")
+            reasons.append(t("{d} is one of your dishes, but you skip {w}.", "你选了{d}，但你排除了{w}。", d=lang.dish(r),
+                             w=_names([lang.word(x) for x in why]) or t("one of its ingredients", "它的一种食材")))
         elif not set(r.meal_types) & set(meals):
-            reasons.append(f"{r.name} is a {_names(list(r.meal_types))} dish, and you're not planning that meal.")
+            reasons.append(t("{d} is a {m} dish, and you're not planning that meal.", "{d}是{m}的菜，但你没有安排这一餐。",
+                             d=lang.dish(r), m=_names([lang.word(x) for x in r.meal_types])))
     for p in sc.pinned:
         r = recipes[p["recipe_id"]]
         if not sc.is_excluded(r) and p["meal"] in r.meal_types and not _fits_time(sc, r, p["day"], p["meal"]):
-            reasons.append(f"{r.name} takes {r.active_minutes} min, and there isn't that much time to cook it "
-                           f"for {sc.day_name(p['day'])} {p['meal']}.")
+            reasons.append(t("{d} takes {n} min, and there isn't that much time to cook it for {day} {m}.",
+                             "{d}要 {n} 分钟，{day}{m}前没有这么多时间做。",
+                             d=lang.dish(r), n=r.active_minutes, day=lang.day(sc, p["day"]), m=lang.word(p["meal"])))
 
     # Nutrition targets no day can reach.
     nut = day_nutrition(sc, recipes)
     if nut and not (sc.max_kcal and sc.min_kcal and sc.min_kcal > sc.max_kcal):
-        meal_word = _names(meals)
+        meal_word = _names([lang.word(m) for m in meals])
         if sc.min_protein_g and nut["max_protein"] < sc.min_protein_g:
             v = _round_down(nut["max_protein"])
-            reasons.append(f"Even the highest-protein dishes you allow reach only {nut['max_protein']:g} g of protein "
-                           f"a day across {meal_word}.")
+            reasons.append(t("Even the highest-protein dishes you allow reach only {p:g} g of protein a day across {m}.",
+                             "就算{m}都选蛋白质最高的菜，一天也只有 {p:g} 克蛋白质。", p=nut["max_protein"], m=meal_word))
             fixes.append(_protein_steps(v))
         elif sc.max_kcal and nut["min_kcal"] > sc.max_kcal:
             v = _round_up(nut["min_kcal"])
-            reasons.append(f"Even your lightest {meal_word} add up to {nut['min_kcal']:g} kcal a day, "
-                           f"above your {sc.max_kcal:g} cap.")
+            reasons.append(t("Even your lightest {m} add up to {k:g} kcal a day, above your {c:g} cap.",
+                             "就算{m}都选最清淡的，一天也有 {k:g} 千卡，超过你的上限 {c:g}。", m=meal_word, k=nut["min_kcal"], c=sc.max_kcal))
             fixes.append(_cap_steps(v))
         elif sc.min_kcal and nut["max_kcal"] < sc.min_kcal:
             v = _round_down(nut["max_kcal"], 50)
-            reasons.append(f"Even your most filling {meal_word} reach only {nut['max_kcal']:g} kcal a day, "
-                           f"below your {sc.min_kcal:g} minimum.")
+            reasons.append(t("Even your most filling {m} reach only {k:g} kcal a day, below your {c:g} minimum.",
+                             "就算{m}都选最顶饱的，一天也只有 {k:g} 千卡，低于你的下限 {c:g}。", m=meal_word, k=nut["max_kcal"], c=sc.min_kcal))
             fixes.append(_min_steps(v))
         elif sc.min_protein_g and (nut["protein_in_range"] or 0) < sc.min_protein_g:
             best = nut["protein_in_range"]
-            rng = (f"{sc.min_kcal:g}–{sc.max_kcal:g}" if sc.min_kcal else f"under {sc.max_kcal:g}") if sc.max_kcal \
-                else f"over {sc.min_kcal:g}"
+            rng = ((f"{sc.min_kcal:g}–{sc.max_kcal:g}" if sc.min_kcal else t("under {x:g}", "{x:g} 以下", x=sc.max_kcal))
+                   if sc.max_kcal else t("over {x:g}", "{x:g} 以上", x=sc.min_kcal))
             if best:
-                reasons.append(f"Staying {rng} kcal, the most protein a day can reach is {best:g} g.")
+                reasons.append(t("Staying {r} kcal, the most protein a day can reach is {b:g} g.",
+                                 "热量保持在 {r} 千卡时，一天最多只有 {b:g} 克蛋白质。", r=rng, b=best))
                 v = _round_down(best)
                 fixes.append(_protein_steps(v))
             else:
-                reasons.append(f"No mix of your dishes stays {rng} kcal a day.")
+                reasons.append(t("No mix of your dishes stays {r} kcal a day.", "没有任何菜的组合能让一天保持在 {r} 千卡。", r=rng))
             lo, hi = nut["kcal_for_protein"]
             if sc.max_kcal and lo > sc.max_kcal:
                 v = _round_up(lo)
@@ -219,39 +226,41 @@ def explain(sc: Scenario, recipes: dict, shelf: dict, empty_slots: list | None =
             if any(set(r.meal_types) & set(meals) for r in pool) else None
         longest = max(sc.window_minutes(d, w) for d in range(sc.days) for w in sc.cook_options())
         if quickest and longest < quickest:
-            reasons.append(f"The quickest dish you allow takes {quickest} min, but you never have more than "
-                           f"{longest} min to cook at once.")
+            reasons.append(t("The quickest dish you allow takes {q} min, but you never have more than {l} min to cook at once.",
+                             "最快的菜也要 {q} 分钟，但你每次最多只有 {l} 分钟做饭。", q=quickest, l=longest))
 
     # Store days and trips.
     from_home = [r for r in pool if set(r.meal_types) & set(meals)
                  and perishable_shelf(r, shelf, sc.have_ingredients) is None]
     if not sc.shop_days or sc.max_trips == 0:
-        start = "You have no store days" if not sc.shop_days else "You allowed 0 grocery trips"
+        start = t("You have no store days", "你没有能去超市的日子") if not sc.shop_days else t("You allowed 0 grocery trips", "你设置了 0 次采购")
         if from_home:
-            reasons.append(f"{start}, so only dishes made entirely from pantry and fridge food can be cooked: "
-                           f"{_names([r.name for r in from_home[:3]])}" + (" and a few more." if len(from_home) > 3 else "."))
+            reasons.append(t("{s}, so only dishes made entirely from pantry and fridge food can be cooked: {d}",
+                             "{s}，所以只能做完全用家里存货和冰箱食材的菜：{d}", s=start, d=_names([lang.dish(r) for r in from_home[:3]]))
+                           + (t(" and a few more.", "等几道。") if len(from_home) > 3 else t(".", "。")))
         else:
-            reasons.append(f"{start}, so only pantry and fridge food can be used, and no dish you allow is made "
-                           f"from those alone.")
+            reasons.append(t("{s}, so only pantry and fridge food can be used, and no dish you allow is made from those alone.",
+                             "{s}，只能用家里存货和冰箱里的食材，而没有一道菜能只用这些做出来。", s=start))
 
     # Meals left with nothing, sorted by the rule in the way.
     if empty_slots:
-        pinned_named = {(p["day"], p["meal"]) for p in sc.pinned if any(recipes[p["recipe_id"]].name in r for r in reasons)}
+        pinned_named = {(p["day"], p["meal"]) for p in sc.pinned if any(lang.dish(recipes[p["recipe_id"]]) in r for r in reasons)}
         probs = slot_problems(sc, recipes, [s for s in empty_slots if s not in pinned_named], shelf)
-        if probs["skips"] and not any("skips leave no" in r for r in reasons):
-            reasons.append(f"Nothing you allow can be served for {_slots_text(sc, probs['skips'])}.")
-        if probs["time"] and not any("quickest dish" in r for r in reasons):
+        if probs["skips"] and not any(("skips leave no" in r) or ("一道菜都不剩" in r) for r in reasons):
+            reasons.append(t("Nothing you allow can be served for {x}.", "{x}没有可以吃的菜。", x=_slots_text(sc, probs["skips"])))
+        if probs["time"] and not any(("quickest dish" in r) or ("最快的菜" in r) for r in reasons):
             keep = sc.max_leftover_days
-            how = ("you don't allow leftovers, so each meal must be cooked the same day"
-                   if keep == 0 else f"leftovers keep at most {keep} day{'s' if keep != 1 else ''}")
-            reasons.append(f"There's no time to cook for {_slots_text(sc, probs['time'])}: "
-                           f"{how}, and the cooking time before them is too short.")
+            how = (t("you don't allow leftovers, so each meal must be cooked the same day", "你不吃剩菜，所以每顿都要当天做")
+                   if keep == 0 else t("leftovers keep at most {k} day{s}", "剩菜最多放 {k} 天", k=keep, s="s" if keep != 1 else ""))
+            reasons.append(t("There's no time to cook for {x}: {h}, and the cooking time before them is too short.",
+                             "{x}来不及做：{h}，而之前的做饭时间太短。", x=_slots_text(sc, probs["time"]), h=how))
         if probs["shop"] and sc.shop_days and sc.max_trips:
             first = min(sc.shop_days)
             if all(d < first for d, _ in probs["shop"]) and first > 0:
-                reasons.append(f"Your first store day is {sc.day_name(first)}, so before then you can only cook "
-                               f"dishes made entirely from pantry and fridge food.")
+                reasons.append(t("Your first store day is {d}, so before then you can only cook dishes made entirely from pantry and fridge food.",
+                                 "你第一次去超市是{d}，在那之前只能做完全用家里存货和冰箱食材的菜。", d=lang.day(sc, first)))
             else:
-                reasons.append(f"Fresh ingredients for {_slots_text(sc, probs['shop'])} can't be bought in time "
-                               f"on your store days ({_names([sc.day_name(d) for d in sorted(sc.shop_days)])}).")
+                reasons.append(t("Fresh ingredients for {x} can't be bought in time on your store days ({d}).",
+                                 "{x}的新鲜食材没法在你去超市的日子（{d}）及时买到。",
+                                 x=_slots_text(sc, probs["shop"]), d=_names([lang.day(sc, d) for d in sorted(sc.shop_days)])))
     return reasons, fixes

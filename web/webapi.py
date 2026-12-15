@@ -11,7 +11,9 @@ from mealprep.report import fridge_after, nutrition_by_day, shopping_list
 from mealprep.stage1_meals import MealSelectionCSP
 from mealprep.validator import plan_metrics, validate
 
+import lang
 from diagnose import allowed, explain
+from lang import t
 
 RECIPES = load_recipes()
 SHELF = load_shelf_life()
@@ -30,11 +32,12 @@ def recipe_catalog() -> str:
 
 def _amount(item: str, qty: float, unit: str) -> str:
     """'250 g chicken drumsticks', '3 eggs'."""
+    item = lang.item(item)
     if unit == "pcs":
         q = round(qty) if qty >= 1 else round(qty, 1)
-        return f"{q:g} {item}"
+        return t("{q:g} {i}", "{i} {q:g} 个", q=q, i=item)
     q = round(qty, -1) if qty >= 100 else round(qty)
-    return f"{q:g} {unit} {item}"
+    return t("{q:g} {u} {i}", "{i} {q:g} {u}", q=q, u=unit, i=item)
 
 
 def why_not(sc: Scenario, plan) -> tuple[list, list]:
@@ -44,20 +47,35 @@ def why_not(sc: Scenario, plan) -> tuple[list, list]:
     reasons, fixes = explain(sc, RECIPES, SHELF, empty)
     raw = plan.stats.get("reason")
     if isinstance(raw, dict):  # keep the planner's own words about picked dishes; slots are covered above
+        by_name = {r.name: r for r in RECIPES.values()}
         for k, v in raw.items():
-            if " " in k and not any(k in r for r in reasons):
-                reasons.append(f"{k}: {v}.")
+            if " " in k:
+                k = ", ".join(lang.dish(by_name[n]) if n in by_name else n for n in k.split(", "))
+                v = lang.t(v, PLANNER_ZH.get(v, v))
+                if not any(k in r for r in reasons):
+                    reasons.append(t("{k}: {v}.", "{k}：{v}。", k=k, v=v))
     if plan.status == "limit":
         picks = len(set(sc.must_include)) + len(sc.pinned)
-        reasons.append("The search ran out of time before finding a plan or proving there is none"
-                       + (f". Your {picks} picked dishes make this week slow to check." if picks >= 3 else "."))
+        reasons.append(t("The search ran out of time before finding a plan or proving there is none",
+                         "还没找到方案、也没能证明无解，搜索就超时了")
+                       + (t(". Your {n} picked dishes make this week slow to check.", "。你选了 {n} 道菜，这一周检查起来比较慢。", n=picks)
+                          if picks >= 3 else t(".", "。")))
     elif not reasons:
-        reasons.append("Each of your rules can be met on its own, but not all of them in the same week.")
+        reasons.append(t("Each of your rules can be met on its own, but not all of them in the same week.",
+                         "你的每条规则单独都能满足，但没法在同一周里同时满足。"))
     return reasons, fixes
+
+
+PLANNER_ZH = {
+    "this dish can't fit any meal (cooking time, meal type, skips or freshness)": "这道菜放不进任何一餐（做饭时间、餐别、排除项或新鲜度）",
+    "this dish can't fit in any meal together with your other rules": "加上你的其他规则后，这道菜放不进任何一餐",
+    "these dishes can't all fit together with your other rules": "加上你的其他规则后，这几道菜没法同时安排",
+}
 
 
 def make_plan(scenario_json: str) -> str:
     raw = json.loads(scenario_json)
+    lang.set(raw.get("lang"))
     sc = Scenario(**{k: v for k, v in raw.items() if k in FIELDS})
     try:
         plan = plan_meals(sc, RECIPES, SHELF, time_limit=8.0, node_limit=200_000)
@@ -69,42 +87,42 @@ def make_plan(scenario_json: str) -> str:
 
     days = []
     for d in range(sc.days):
-        days.append({"name": sc.day_name(d), "budget": sc.cook_minutes[d],
+        days.append({"name": lang.day(sc, d), "budget": sc.cook_minutes[d],
                      "shop": [], "cook": [], "eat": []})
     sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients, sc.have_amounts)
-    for t in range(sc.days):  # what to buy on each trip, item by item
-        days[t]["shop"] = [_amount(i, q, u) for (i, u), q in sorted(sl.get(t, {}).items())]
+    for tr in range(sc.days):  # what to buy on each trip, item by item
+        days[tr]["shop"] = [_amount(i, q, u) for (i, u), q in sorted(sl.get(tr, {}).items())]
     pantry: dict = {}  # staples assumed at home: listed on the first trip so nobody is caught short
     first_trip = min(set(plan.shopping.values()) - {None}, default=None)
     listed = set()
     trip_of = lambda b: first_trip if plan.shopping.get(b) is None else plan.shopping[b]
     for b in sorted(plan.batches(), key=lambda b: (trip_of(b) is None, trip_of(b) or 0)):
-        t = trip_of(b)
+        tr = trip_of(b)
         for ing in RECIPES[b[0]].ingredients:
-            if SHELF.get(ing.category) is None and t is not None and ing.item not in listed:
+            if SHELF.get(ing.category) is None and tr is not None and ing.item not in listed:
                 listed.add(ing.item)
-                pantry.setdefault(t, set()).add(ing.item)
-    for t, items in pantry.items():
-        days[t]["check"] = sorted(items)
+                pantry.setdefault(tr, set()).add(ing.item)
+    for tr, items in pantry.items():
+        days[tr]["check"] = sorted(lang.item(i) for i in items)
     for b, slots in sorted(plan.batches().items(), key=lambda kv: (kv[0][1], MEAL_ORDER.get(batch_window(kv[0]), 0))):
         rid, c = b[0], b[1]
         r = RECIPES[rid]
-        days[c]["cook"].append({"id": rid, "name": r.name, "servings": max(len(slots), r.min_servings),
+        days[c]["cook"].append({"id": rid, "name": lang.dish(r), "servings": max(len(slots), r.min_servings),
                                 "before": batch_window(b),
                                 "eaten": len(slots), "minutes": r.active_minutes,
-                                "optional": list(r.optional)})
+                                "optional": [lang.optional(o) for o in r.optional]})
     for (d, m), (rid, c, *_) in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
-        days[d]["eat"].append({"meal": m, "id": rid, "name": RECIPES[rid].name,
+        days[d]["eat"].append({"meal": m, "id": rid, "name": lang.dish(RECIPES[rid]),
                                "age": d - c})
 
     shop = []
     for key in sorted(k for k in sl if k not in ("have", "pantry")) + [k for k in ("have", "pantry") if k in sl]:
-        title = {"have": "From your fridge", "pantry": "From the pantry"}.get(key) or sc.day_name(key)
+        title = {"have": t("From your fridge", "冰箱里已有"), "pantry": t("From the pantry", "家里常备")}.get(key) or lang.day(sc, key)
         shop.append({"title": title, "kind": key if isinstance(key, str) else "trip", "items": [
-            {"item": i, "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl[key].items())]})
+            {"item": lang.item(i), "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl[key].items())]})
 
     nut = nutrition_by_day(plan, sc, RECIPES)
-    nutrition = [{"name": sc.day_name(d), **{k: round(v) for k, v in t.items()}} for d, t in nut.items()]
+    nutrition = [{"name": lang.day(sc, d), **{k: round(v) for k, v in tot.items()}} for d, tot in nut.items()]
     m = plan_metrics(plan, sc, RECIPES, SHELF)
     return json.dumps({
         "status": "ok", "days": days, "shopping": shop, "nutrition": nutrition,
@@ -118,37 +136,39 @@ def make_plan(scenario_json: str) -> str:
 def _relaxations(sc: Scenario):
     """One-rule changes, mildest and cheapest to test first: (label, changes to the scenario, patch for the page)."""
     days = range(sc.days)
-    name = sc.day_name
+    name = lambda d: lang.day(sc, d)  # noqa: E731
+    W = lang.word
+    D = lambda rid: lang.dish(RECIPES[rid])  # noqa: E731
     out = []
     picks = list(dict.fromkeys(sc.must_include))
     for rid in picks:
-        out.append((f"Leave out {RECIPES[rid].name}", {"must_include": [r for r in sc.must_include if r != rid]},
+        out.append((t("Leave out {d}", "不选{d}", d=D(rid)), {"must_include": [r for r in sc.must_include if r != rid]},
                     {"drop_pick": rid}))
     for p in sc.pinned:
-        out.append((f"Unpin {RECIPES[p['recipe_id']].name} from {name(p['day'])} {p['meal']}",
+        out.append((t("Unpin {d} from {day} {m}", "不把{d}固定在{day}{m}", d=D(p["recipe_id"]), day=name(p["day"]), m=W(p["meal"])),
                     {"pinned": [q for q in sc.pinned if q is not p]}, {"drop_pick": p["recipe_id"]}))
     pinned_ids = list(dict.fromkeys(p["recipe_id"] for p in sc.pinned))
     if len(picks) + len(sc.pinned) > 1:
-        out.append(("Plan without your dish picks", {"must_include": [], "pinned": []},
+        out.append((t("Plan without your dish picks", "不带你选的菜来排"), {"must_include": [], "pinned": []},
                     {"drop_picks": picks + [r for r in pinned_ids if r not in picks]}))
     if sc.min_protein_g:
         for cut in (10, 20):
             v = max(0, sc.min_protein_g - cut)
-            out.append((f"Lower protein to {v:g} g a day", {"min_protein_g": v}, {"min_protein_g": v}))
+            out.append((t("Lower protein to {v:g} g a day", "把每天蛋白质降到 {v:g} 克", v=v), {"min_protein_g": v}, {"min_protein_g": v}))
     if sc.min_kcal:
         v = max(0, sc.min_kcal - 100)
-        out.append((f"Lower the calorie minimum to {v:g}", {"min_kcal": v}, {"min_kcal": v}))
+        out.append((t("Lower the calorie minimum to {v:g}", "把热量下限降到 {v:g}", v=v), {"min_kcal": v}, {"min_kcal": v}))
     if sc.max_kcal:
         v = sc.max_kcal + 150
-        out.append((f"Raise the calorie cap to {v:g}", {"max_kcal": v}, {"max_kcal": v}))
+        out.append((t("Raise the calorie cap to {v:g}", "把热量上限提高到 {v:g}", v=v), {"max_kcal": v}, {"max_kcal": v}))
     if sc.max_trips < len(sc.shop_days):
-        out.append(("Allow one more grocery trip", {"max_trips": sc.max_trips + 1}, {"max_trips": sc.max_trips + 1}))
+        out.append((t("Allow one more grocery trip", "多去一次超市"), {"max_trips": sc.max_trips + 1}, {"max_trips": sc.max_trips + 1}))
     for d in days:
         if d not in sc.shop_days:
             ch, pt = {"shop_days": sorted(sc.shop_days + [d])}, {"shop_day": d}
             if sc.max_trips == 0:
                 ch["max_trips"] = pt["max_trips"] = 1
-            out.append((f"Add {name(d)} as a store day", ch, pt))
+            out.append((t("Add {d} as a store day", "{d}也去超市", d=name(d)), ch, pt))
     # No time at all for some meals: a floor of cooking time before the main meal every day.
     meals = sorted(sc.meals, key=MEAL_ORDER.get)
     usable = [r.active_minutes for r in allowed(sc, RECIPES) if set(r.meal_types) & set(meals)]
@@ -164,14 +184,14 @@ def _relaxations(sc: Scenario):
                     if wins == sc.cook_windows:
                         continue
                     mins = [sum(int(x or 0) for x in w.values()) for w in wins]
-                    where = f"before {main}" if which == [main] else "before each meal"
-                    out.append((f"Have at least {floor} min to cook {where} every day",
+                    where = t("before {m}", "{m}前", m=W(main)) if which == [main] else t("before each meal", "每顿饭前")
+                    out.append((t("Have at least {f} min to cook {w} every day", "每天{w}至少留 {f} 分钟做饭", f=floor, w=where),
                                 {"cook_windows": wins, "cook_minutes": mins}, {"cook_windows": wins}))
                 else:
                     mins = [max(m, floor) for m in sc.cook_minutes]
                     if mins == list(sc.cook_minutes):
                         continue
-                    out.append((f"Have at least {floor} min to cook every day",
+                    out.append((t("Have at least {f} min to cook every day", "每天至少留 {f} 分钟做饭", f=floor),
                                 {"cook_minutes": mins}, {"cook_minutes": mins}))
     # Cooking time: try the bigger step first; alternatives() swaps in the smaller one when that is enough.
     for d in sorted(days, key=lambda d: sc.cook_minutes[d]):
@@ -182,7 +202,7 @@ def _relaxations(sc: Scenario):
                     wins = [dict(w) for w in sc.cook_windows]
                     wins[d][m] = int(wins[d].get(m, 0) or 0) + extra
                     mins = [sum(int(x or 0) for x in w.values()) for w in wins]
-                    steps.append((f"Cook {extra} more minutes before {m} on {name(d)}",
+                    steps.append((t("Cook {x} more minutes before {m} on {d}", "{d}{m}前多留 {x} 分钟做饭", x=extra, m=W(m), d=name(d)),
                                   {"cook_windows": wins, "cook_minutes": mins}, {"cook_windows": wins}))
                 out.append(steps)
         else:
@@ -190,7 +210,7 @@ def _relaxations(sc: Scenario):
             for extra in (30, 15):
                 mins = list(sc.cook_minutes)
                 mins[d] += extra
-                steps.append((f"Cook {extra} more minutes on {name(d)}", {"cook_minutes": mins}, {"cook_minutes": mins}))
+                steps.append((t("Cook {x} more minutes on {d}", "{d}多留 {x} 分钟做饭", x=extra, d=name(d)), {"cook_minutes": mins}, {"cook_minutes": mins}))
             out.append(steps)
     busy = [d for d in days if sc.cook_minutes[d] > 0]
     if len(busy) > 1:  # when no single day is enough, a little more time on every cooking day
@@ -201,25 +221,25 @@ def _relaxations(sc: Scenario):
                     if int(wins[d].get(m, 0) or 0) > 0:
                         wins[d][m] = int(wins[d][m]) + 15
             mins = [sum(int(x or 0) for x in w.values()) for w in wins]
-            out.append(("Cook 15 more minutes before each meal you already cook for",
+            out.append((t("Cook 15 more minutes before each meal you already cook for", "每个已经安排做饭的时段多留 15 分钟"),
                         {"cook_windows": wins, "cook_minutes": mins}, {"cook_windows": wins}))
         else:
             mins = [m + 30 if m > 0 else m for m in sc.cook_minutes]
-            out.append(("Cook 30 more minutes on each cooking day", {"cook_minutes": mins}, {"cook_minutes": mins}))
+            out.append((t("Cook 30 more minutes on each cooking day", "每个做饭日多留 30 分钟"), {"cook_minutes": mins}, {"cook_minutes": mins}))
     if sc.max_leftover_days < 3:  # your own leftover rule; each dish's safe limit still applies
         v = sc.max_leftover_days + 1
-        out.append((f"Eat leftovers up to {v} day{'s' if v != 1 else ''} after cooking",
+        out.append((t("Eat leftovers up to {v} day{s} after cooking", "剩菜可以放到做好后 {v} 天", v=v, s="s" if v != 1 else ""),
                     {"max_leftover_days": v}, {"max_leftover_days": v}))
-    out.append(("Allow one more wasted serving", {"max_wasted_servings": sc.max_wasted_servings + 1},
+    out.append((t("Allow one more wasted serving", "多允许浪费 1 份"), {"max_wasted_servings": sc.max_wasted_servings + 1},
                 {"max_wasted_servings": sc.max_wasted_servings + 1}))
     if sc.max_servings_per_recipe:
         v = sc.max_servings_per_recipe + 1
-        out.append((f"Allow {v} servings of one dish", {"max_servings_per_recipe": v}, {"max_servings_per_recipe": v}))
-    for t in sc.exclude_tags:
-        out.append((f"Allow {t} dishes again", {"exclude_tags": [x for x in sc.exclude_tags if x != t]},
-                    {"exclude_tags": [x for x in sc.exclude_tags if x != t]}))
+        out.append((t("Allow {v} servings of one dish", "同一道菜最多可以吃 {v} 份", v=v), {"max_servings_per_recipe": v}, {"max_servings_per_recipe": v}))
+    for tg in sc.exclude_tags:
+        out.append((lang.t("Allow {k} dishes again", "重新允许{k}类的菜", k=W(tg)), {"exclude_tags": [x for x in sc.exclude_tags if x != tg]},
+                    {"exclude_tags": [x for x in sc.exclude_tags if x != tg]}))
     for pr in sc.exclude_proteins:
-        out.append((f"Allow {pr} again", {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]},
+        out.append((t("Allow {p} again", "重新允许{p}", p=W(pr)), {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]},
                     {"exclude_proteins": [x for x in sc.exclude_proteins if x != pr]}))
     return out
 
@@ -305,7 +325,8 @@ def alternatives(sc: Scenario, fixes=(), want: int = 3, budget: float = 10.0, no
                 if smaller:
                     b_label, b_patch, plan = s_label, s_patch, smaller
             seen_pairs.add((a_kind, b_kind))
-            found.append(_summary(f"{a_label}, and {b_label[0].lower() + b_label[1:]}", {**a_patch, **b_patch}, plan))
+            found.append(_summary(t("{a}, and {b}", "{a}，并且{b}", a=a_label, b=b_label[0].lower() + b_label[1:] if not lang.zh() else b_label),
+                                  {**a_patch, **b_patch}, plan))
     return found
 
 
@@ -319,6 +340,7 @@ def slot_options(request_json: str) -> str:
     """
     req = json.loads(request_json)
     raw = req["scenario"]
+    lang.set(raw.get("lang"))
     sc = Scenario(**{k: v for k, v in raw.items() if k in FIELDS})
     slot = (int(req["day"]), req["meal"])
     current = {(int(c["day"]), c["meal"]): c["id"] for c in req.get("current", [])}
@@ -328,7 +350,7 @@ def slot_options(request_json: str) -> str:
                    if (d, m) != slot and (d, m) not in taken]
     csp = MealSelectionCSP(replace(sc, must_include=[], pinned=base), RECIPES, SHELF)
     ids = sorted({v[0] for v in csp.domains.get(slot, [])} - {current.get(slot)},
-                 key=lambda r: (RECIPES[r].name.lower()))
+                 key=lambda r: (lang.dish(RECIPES[r]).lower()))
     t0, budget = time.perf_counter(), float(req.get("budget", 12.0))
     out, skipped = [], 0
     for rid in ids:
@@ -343,7 +365,7 @@ def slot_options(request_json: str) -> str:
         if plan is None:
             continue
         r = RECIPES[rid]
-        out.append({"id": rid, "name": r.name, "minutes": r.active_minutes, "kcal": r.kcal,
+        out.append({"id": rid, "name": lang.dish(r), "minutes": r.active_minutes, "kcal": r.kcal,
                     "protein_g": r.protein_g, "protein": r.protein, "keeps": keeps})
     out.sort(key=lambda o: (not o["keeps"], o["name"].lower()))
     return json.dumps({"day": slot[0], "meal": slot[1], "options": out, "unchecked": skipped,

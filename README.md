@@ -45,6 +45,7 @@ mealprep_project/
 ├── scenarios/       the 14 hand-written test scenarios
 ├── web/             the website's bridge to the planner (webapi.py) and plain-English
 │                    reasons plus suggested fixes when no week fits (diagnose.py)
+│                    English / Chinese text and names (lang.py, zh.json)
 ├── supabase/        schema.sql: the profiles table and row-level security for synced accounts
 ├── tests/           unit tests, incl. 21 common no-plan weeks (python -m pytest -q)
 ├── nl_tests/        plain-language test: request, correct answer, Claude's answers
