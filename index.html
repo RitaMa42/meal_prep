@@ -254,10 +254,12 @@ details.buy>div{padding-top:4px}
 :root{--hd:112px}
 .hr{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .me{display:flex;gap:10px;align-items:center}
-.ib{display:grid;place-items:center;width:40px;height:40px;border-bottom:1px solid transparent;color:var(--ink)}
+.ib{display:grid;place-items:center;width:42px;height:42px;border-bottom:1px solid transparent;color:var(--ink)}
 .ib[aria-current=page]{border-bottom-color:var(--ink)}
-.ib svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.ib .av{width:38px;height:38px}
+/* the three header buttons draw at one size: each icon's viewBox is cropped to its drawing, lines stay 1.2px like the avatar */
+.ib svg.ic{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.2px;stroke-linecap:round;stroke-linejoin:round}
+.ib svg.ic path{vector-effect:non-scaling-stroke}
+.ib .av{width:40px;height:40px}
 .av{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .av .f{fill:var(--ink)}.av .h,.av .b{fill:var(--bg)}
 .sync-dot{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:2px;vertical-align:top}
@@ -360,6 +362,11 @@ details.buy>div{padding-top:4px}
 #bk .msg{font:400 14px Inter,sans-serif;color:var(--mute);min-height:1.4em;margin-top:8px}
 .bkh{font:400 34px/1.1 'Bodoni Moda',serif;margin:6px 0 4px}.bknotes{white-space:pre-wrap;font:400 15px/1.6 Inter,sans-serif;margin-top:14px}
 .bkhint{margin-top:96px}
+.pldays{list-style:none;margin:16px 0 0;padding:0}.pldays li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--hair);font:400 16px/1.5 'Bodoni Moda',serif}
+.pldays b{font:500 11px/2 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}.pldays i{font:500 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--mute);margin-right:6px}
+.bkacts button.warn{color:var(--acc);border-color:var(--acc)}
+#pl .bked .bkname{width:100%}
+#mePlans{margin-left:26px}
 @media (max-width:760px){.bkhint{margin-top:10px}}
 </style>
 </head>
@@ -376,7 +383,7 @@ details.buy>div{padding-top:4px}
 <header>
   <a class="mark" href="#start" aria-label="Prep, home">Prep<span class="dot">.</span></a>
   <div class="hr">
-    <div class="me"><button type="button" class="ib" id="frBtn" data-go="7" aria-label="Your fridge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 4.2c0-.9.5-1.4 1.4-1.4h10c.9 0 1.4.5 1.4 1.4v15.8c0 .9-.5 1.4-1.4 1.4H7c-.9 0-1.4-.5-1.4-1.4zM12 2.8v18.6M9.8 9v3.4M14.2 9v3.4M7.6 21.4v1M16.4 21.4v1"/></svg></button><button type="button" class="ib" id="bkBtn" data-go="10" aria-label="My recipes" title="My recipes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.4c-2.3-1.7-5.1-2.1-8.2-1.7l.2 13.9c3-.5 5.8-.1 8 1.7 2.3-1.8 5.1-2.2 8.1-1.7l-.1-13.9c-3-.4-5.8 0-8 1.7zM12 6.4v13.9M6.2 8.8c1.4-.1 2.7.2 3.8.7M6.2 11.8c1.4-.1 2.7.2 3.8.7M14 9.4c1.1-.5 2.4-.8 3.8-.7"/></svg></button><button type="button" class="ib" id="meBtn" data-go="9" aria-label="Profile"></button></div>
+    <div class="me"><button type="button" class="ib" id="frBtn" data-go="7" aria-label="Your fridge"><svg class="ic" viewBox="1.6 1.8 21 21" aria-hidden="true"><path d="M5.6 4.2c0-.9.5-1.4 1.4-1.4h10c.9 0 1.4.5 1.4 1.4v15.8c0 .9-.5 1.4-1.4 1.4H7c-.9 0-1.4-.5-1.4-1.4zM12 2.8v18.6M9.8 9v3.4M14.2 9v3.4M7.6 21.4v1M16.4 21.4v1"/></svg></button><button type="button" class="ib" id="bkBtn" data-go="10" aria-label="My recipes" title="My recipes"><svg class="ic" viewBox="2.3 2.5 19.4 19.4" aria-hidden="true"><path d="M12 6.4c-2.3-1.7-5.1-2.1-8.2-1.7l.2 13.9c3-.5 5.8-.1 8 1.7 2.3-1.8 5.1-2.2 8.1-1.7l-.1-13.9c-3-.4-5.8 0-8 1.7zM12 6.4v13.9M6.2 8.8c1.4-.1 2.7.2 3.8.7M6.2 11.8c1.4-.1 2.7.2 3.8.7M14 9.4c1.1-.5 2.4-.8 3.8-.7"/></svg></button><button type="button" class="ib" id="meBtn" data-go="9" aria-label="Profile"></button></div>
     <nav id="steps" aria-label="Pages"></nav>
   </div>
 </header>
@@ -387,7 +394,7 @@ details.buy>div{padding-top:4px}
   <div class="grid hero-grid">
     <div>
       <h1 class="hero">Cook less.<br><em>Eat well</em><br>all week.</h1>
-      <div class="homeacts"><button type="button" class="lnkb" id="sameWk" hidden></button><button type="button" class="lnkb" id="todayWk" data-fromtoday hidden></button></div>
+      <div class="homeacts"><button type="button" class="lnkb" id="sameWk" hidden></button><button type="button" class="lnkb" id="todayWk" data-fromtoday hidden></button><button type="button" class="lnkb" id="myPlans" data-go="11" hidden></button></div>
       <div class="kcard" data-kcard></div>
     </div>
     <figure class="sketch s-hero">
@@ -663,6 +670,7 @@ details.buy>div{padding-top:4px}
       <h2 class="ttl">Who's <em>cooking</em>?</h2>
       <ul class="profs" id="profs"></ul>
       <button type="button" class="lnkb addp" id="addp">+ Add a profile</button>
+      <button type="button" class="lnkb addp" id="mePlans" data-go="11"></button>
       <div class="blk sync" id="sync"></div>
     </div>
     <div class="bld" id="bld"></div>
@@ -671,6 +679,9 @@ details.buy>div{padding-top:4px}
 
 <!-- my recipes: your own book and the Prep community (drawn by renderBook) -->
 <section class="page" id="p10" data-name="recipes"><div id="bk"></div></section>
+
+<!-- my plans: weeks you saved (drawn by renderPlans) -->
+<section class="page" id="p11" data-name="plans"><div id="pl"></div></section>
 </main>
 
 <footer>
@@ -686,10 +697,10 @@ const MEALS=['breakfast','lunch','dinner'];
 const PROTS=['chicken','beef','pork','lamb','turkey','seafood','tofu','eggs','vegetarian'];
 const CUIS=['chinese','japanese','korean','thai','indian','italian','mexican','mediterranean','american'];
 const TAGS=['soup','spicy','curry','pasta','noodles','rice','salad','stew','wrap','oven','cold','bowl'];
-const PAGES=['start','week','targets','taste','dishes','review','plan','fridge','inside','me','recipes'];
-const STEPS=7,REVIEW=PAGES.indexOf('review'),PLAN=PAGES.indexOf('plan'),FRIDGE=PAGES.indexOf('fridge'),INSIDE=PAGES.indexOf('inside'),ME=PAGES.indexOf('me'),BOOK=PAGES.indexOf('recipes');
+const PAGES=['start','week','targets','taste','dishes','review','plan','fridge','inside','me','recipes','plans'];
+const STEPS=7,REVIEW=PAGES.indexOf('review'),PLAN=PAGES.indexOf('plan'),FRIDGE=PAGES.indexOf('fridge'),INSIDE=PAGES.indexOf('inside'),ME=PAGES.indexOf('me'),BOOK=PAGES.indexOf('recipes'),PLANS=PAGES.indexOf('plans');
 const KEY='mealprep.week.v1',PKEY='mealprep.page.v1';
-const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:999,lunch:999,dinner:999},{breakfast:10,lunch:20,dinner:30},{breakfast:10,lunch:20,dinner:30}],dayp:['normal','busy','normal','busy','cook','normal','normal'],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:[],prefer_cuisines:[],exclude_proteins:[],exclude_tags:[],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0,mine:[],pool:'both'};
+const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:999,lunch:999,dinner:999},{breakfast:10,lunch:20,dinner:30},{breakfast:10,lunch:20,dinner:30}],dayp:['normal','busy','normal','busy','cook','normal','normal'],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:[],prefer_cuisines:[],exclude_proteins:[],exclude_tags:[],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0,mine:[],pool:'both',plans:[]};
 DEF.amounts={};DEF.frozen=[];DEF.famounts={};
 const AV={
  look:['woman','man','nonbinary'],
@@ -772,6 +783,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const two=n=>String(n).padStart(2,'0');
 const SRC={pkg:'mealprep/',api:'web/webapi.py'};
 let py=null,last=null,cur=-1,RECIPES=[],SHELF={};
+let viewing=null,waitExtra,plSel=null,plArm=false,plMsg='';  // saved plans: the one open on the plan page, the one picked on My plans
 // my recipes page state
 let sameWait=false,ING={},BASE=[],bkTab='mine',bkEdit=null,bkView=null,bkMsg='',bkAdd='',comm=null,commMsg='',commQ='',bkArm=false;
 const MEALORD={breakfast:0,lunch:1,dinner:2};
@@ -784,12 +796,12 @@ const Wd=w=>zh()&&ZH.word&&ZH.word[w]||w;
 const It=i=>zh()&&ZH.item&&ZH.item[i]||i;
 const Un=u=>zh()?({g:'克',lb:'磅',pcs:'个',ml:'毫升'}[u]||u):u;
 const LIST=a=>a.length?a.join(T(', ','、')):'—';
-const DYN=new Set(['load','go','next','count','frlF','frlR','other','inC','sameWk','todayWk']);
+const DYN=new Set(['load','go','next','count','frlF','frlR','other','inC','sameWk','todayWk','myPlans','mePlans']);
 function swapStatic(){
   if(!ZH.ui)return;
   if(!STATIC){STATIC=[];const INL=new Set(['EM','BR','B','I','STRONG','A','SMALL']);
     for(const el of document.querySelectorAll('header *,main *,footer *')){
-      if(el.closest('svg,select,.toggles,#meals,#rv,#res,#hits,#picks,#inGrid,#inList,#profs,#bld,#sync,#weekdays,#steps,#bk,#poolSel,[data-kcard]')||DYN.has(el.id))continue;
+      if(el.closest('svg,select,.toggles,#meals,#rv,#res,#hits,#picks,#inGrid,#inList,#profs,#bld,#sync,#weekdays,#steps,#bk,#pl,#poolSel,[data-kcard]')||DYN.has(el.id))continue;
       if(el.placeholder&&ZH.ui[el.placeholder])STATIC.push([el,el.placeholder,1]);
       if([...el.children].some(k=>!INL.has(k.tagName)))continue;
       const h=el.innerHTML.trim();if(ZH.ui[h])STATIC.push([el,h,0])}}
@@ -915,10 +927,12 @@ function show(i,push){
   if(i===0||i===FRIDGE){renderSame();renderKitchen()}
   if(i===INSIDE){$('iq').value='';renderInside()}
   if(i===ME){delArm=false;renderMe()}
+  if(viewing&&i!==PLAN){viewing=null;showRes()}
+  if(i===PLANS){plArm=false;renderPlans()}
   if(i===BOOK){bkArm=false;if(bkTab==='community'&&comm==null)loadCommunity();else renderBook()}
   if(i<STEPS){ret=i;$('bar').firstElementChild.style.width=(i/(STEPS-1)*100)+'%'}
   setCount();
-  document.querySelectorAll('#steps button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.disabled=j===PLAN&&!last});
+  document.querySelectorAll('#steps button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.disabled=j===PLAN&&!last&&!viewing});
   renderHeader();
   $('prev').disabled=i===0;
   $('next').disabled=i>REVIEW;
@@ -929,9 +943,9 @@ function show(i,push){
   scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));
 }
 let ret=0;
-function setCount(){const i=cur;$('count').textContent=i<STEPS?`${two(i)} / ${two(STEPS-1)}`:{fridge:T('Fridge','冰箱'),inside:side==='freezer'?T('Freezer','冷冻室'):T('Fridge','冷藏室'),me:T('Profiles','用户'),recipes:T('My recipes','我的菜谱')}[PAGES[i]]}
+function setCount(){const i=cur;$('count').textContent=i<STEPS?`${two(i)} / ${two(STEPS-1)}`:{fridge:T('Fridge','冰箱'),inside:side==='freezer'?T('Freezer','冷冻室'):T('Fridge','冷藏室'),me:T('Profiles','用户'),recipes:T('My recipes','我的菜谱'),plans:T('My plans','我的计划')}[PAGES[i]]}
 const fromHash=()=>{const n=PAGES.indexOf(location.hash.slice(1));return n};
-addEventListener('hashchange',()=>{const n=fromHash();if(n>=0)show(n===PLAN&&!last?REVIEW:n)});
+addEventListener('hashchange',()=>{const n=fromHash();if(n>=0)show(n===PLAN&&!last&&!viewing?REVIEW:n)});
 $('prev').addEventListener('click',()=>show(cur===INSIDE?FRIDGE:cur>=STEPS?ret:cur-1,true));
 $('next').addEventListener('click',()=>cur===REVIEW?fresh():show(cur+1,true));
 /* on Review the footer button is a second "Make my plan" */
@@ -960,7 +974,7 @@ function pins(extra){
 }
 function plan(extra){
   if(!py)return;
-  lastExtra=extra;
+  lastExtra=extra;viewing=null;waitExtra=undefined;
   if(!st.meals.length){last={status:'error',reason:[T('Pick at least one meal to plan on page 01.','请在第 01 页至少选一餐。')]};result();show(PLAN,true);return}
   $('go').disabled=true;$('go').innerHTML=T('Planning…','规划中…');syncNext();
   setTimeout(()=>{
@@ -977,7 +991,7 @@ $('go').addEventListener('click',fresh);
 const sticky=s=>(s||[]).length?`<aside class="sticky" aria-label="${T('Seasonings to check','要检查的调味料')}"><b>${T('Psst!','悄悄提醒！')}</b><p>${T("This plan works without these, but your food will taste a little sad. Check you have:",'没有它们也能照做，但味道会差一截哦。看看家里有没有：')}</p><ul>${s.map(x=>`<li>${esc(x.item)}<small>${esc(fmtQ(x.qty,x.unit))}</small></li>`).join('')}</ul><p>${T('Out of something? Grab it on your next trip.','缺了哪样，下次去超市顺手带上。')}</p></aside>`:'';
 const fmtQ=(q,u)=>u=='pcs'?`${+q.toFixed(1)}${zh()?' 个':''}`:`${Math.round(q)} ${Un(u)}`;
 function result(){
-  const r=last,o=$('res');
+  const v=viewing,r=v?{...v.plan,status:'ok'}:last,o=$('res');
   if(r.status!=='ok'){
     const why=(r.reason||[]).filter(x=>x!='no plan satisfies all constraints').map(x=>`<li>${esc(x)}</li>`).join('');
     o.innerHTML=`<span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${r.status=='error'?T('Something needs <em>a fix</em>.','有地方<em>需要改</em>。'):r.status=='limit'?T('This week took <em>too long</em>.','这一周<em>算得太久</em>了。'):T('No week fits <em>every</em> rule.','没有一周能满足<em>所有</em>规则。')}</h2><div class="fail" style="margin-top:24px">${why?`<ul>${why}</ul>`:''}${(r.alternatives||[]).length?`<p class="lbl" style="margin-top:22px">${T('Closest weeks that work','最接近的可行方案')}</p><ul class="alts">${r.alternatives.map((a,k)=>`<li><span>${esc(a.label)}<small>${T(`${two(a.trips)} trip${a.trips==1?'':'s'} · ${two(a.batches)} times cooking`,`采购 ${two(a.trips)} 次 · 做饭 ${two(a.batches)} 次`)}</small></span><button type="button" data-alt="${k}">${T('Use this&nbsp;&nbsp;→','用这个&nbsp;&nbsp;→')}</button></li>`).join('')}</ul>`:`<p class="hand">${T('Try more minutes on a busy day, one more trip or store day, a lower target, fewer skips, or fewer dish picks.','试试给忙的那天多留点时间、多一次采购或多一个超市日、降低目标、少排除一些，或少选几道菜。')}</p>`}<div class="acts"><button type="button" data-go="1">${T('Change my week','改我的一周')}</button><button type="button" data-go="2">${T('Change targets','改目标')}</button><button type="button" data-go="4">${T('Change dishes','改菜')}</button></div></div>`;
@@ -988,19 +1002,20 @@ function result(){
     const used=d.cook.reduce((n,k)=>n+k.minutes,0);
     const li=[...(d.shop.length||d.check?[`<li><details class="buy"><summary><span class="lbl">${T('Shop','采购')}</span><small>${T(`${d.shop.length} item${d.shop.length==1?'':'s'}`,`${d.shop.length} 样`)}</small></summary><div>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">${T('Check you have: ','确认家里有：')}${esc(LIST(d.check))}</small>`:''}</div></details></li>`]:[]),
       ...d.cook.map(k=>`<li class="k"><span class="lbl">${k.before?T('Cook before '+k.before,Wd(k.before)+'前做'):T('Cook','做')} · ${k.minutes} ${T('min','分钟')}</span>${esc(k.name)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">${T('optional: ','可选：')}${esc(LIST(k.optional))}</small>`:''}</li>`),
-      ...d.eat.map(m=>`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${Wd(m.meal)}${swapped(di,m.meal)?T(' · your swap',' · 你换的'):''}<i>${T('swap','换')}</i></span>${esc(m.name)}${m.age?`<span class="old">${T('day '+m.age,'第 '+m.age+' 天')}</span>`:''}</button></li>`)];
+      ...d.eat.map(m=>v?`<li><span class="lbl">${Wd(m.meal)}</span>${esc(m.name)}${m.age?`<span class="old">${T('day '+m.age,'第 '+m.age+' 天')}</span>`:''}</li>`:`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${Wd(m.meal)}${swapped(di,m.meal)?T(' · your swap',' · 你换的'):''}<i>${T('swap','换')}</i></span>${esc(m.name)}${m.age?`<span class="old">${T('day '+m.age,'第 '+m.age+' 天')}</span>`:''}</button></li>`)];
     return `<article class="wd"><h3>${esc(d.name)}<small>${d.budget>=NOLIMIT?`${used} ${T('MIN','分钟')} · ${T('COOK DAY','做饭日')}`:`${used}/${d.budget} ${T('MIN','分钟')}`}</small></h3><ul>${li.join('')}</ul></article>`}).join('');
   const shop=r.shopping.map((t,ti)=>`<div class="trip"><h3>${esc(t.title)}</h3>${t.items.map((x,i)=>`<label><input type="checkbox"><span>${esc(x.item)}</span><span class="q">${esc(fmtQ(x.qty,x.unit))}</span></label>`).join('')}</div>`).join('');
   const pm=Math.max(st.min_protein_g||0,...r.nutrition.map(n=>n.protein_g))*1.15,km=Math.max(st.max_kcal||0,...r.nutrition.map(n=>n.kcal))*1.08;
   const bars=(k,max,goal,u)=>r.nutrition.map(n=>`<div class="nr"><b>${esc(n.name)}</b><span class="t"><i style="width:${n[k]/max*100}%"></i>${goal?`<s style="left:${goal/max*100}%"></s>`:''}</span><span>${n[k]}${u}</span></div>`).join('');
-  o.innerHTML=`<div class="rh"><div><span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${T('The week, <em>planned</em>.','这一周，<em>排好了</em>。')}</h2></div>
+  o.innerHTML=`<div class="rh"><div>${v?`<span class="num">${T('Saved plan','保存的计划')} · ${esc(savedOn(v))}</span><h2 class="ttl">${esc(v.name)}</h2>`:`<span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${T('The week, <em>planned</em>.','这一周，<em>排好了</em>。')}</h2>`}</div>
     <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="vw">${T('Week','一周')}</button><button type="button" role="tab" aria-selected="false" data-v="vs">${T('Shopping','购物')}</button><button type="button" role="tab" aria-selected="false" data-v="vn">${T('Nutrition','营养')}</button></div></div>
     <div class="stats"><div><b>${ok?T('All rules met','全部规则都满足'):c.violations.length+T(' issues',' 个问题')}</b><span class="lbl">${T('checked by the validator','由验证器检查')}</span></div><div><b>${two(c.trips)}</b><span class="lbl">${T('grocery trips','次采购')}</span></div><div><b>${two(cooks)}</b><span class="lbl">${T('times cooking','次做饭')}</span></div><div><b>${two(c.wasted)}</b><span class="lbl">${T('wasted servings','份浪费')}</span></div></div>
-    <div class="view on" id="vw"><p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p><div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}${r.variety?`<p class="hand note">${esc(r.variety)}</p>`:''}<div id="swap"></div></div>
+    <div class="view on" id="vw">${v?'':`<p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p>`}<div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}${r.variety?`<p class="hand note">${esc(r.variety)}</p>`:''}<div id="swap"></div></div>
     <div class="view" id="vs"><div class="shop">${shop}</div></div>
     <div class="view" id="vn"><div class="nut"><div><p class="lbl">${T('Protein · line is your goal','蛋白质 · 竖线是你的目标')}</p>${bars('protein_g',pm,st.min_protein_g,T(' g',' 克'))}</div><div><p class="lbl">${T('Calories · line is your cap','热量 · 竖线是你的上限')}</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">${T('Nutrition per serving is a rough estimate.','每份的营养只是粗略估计。')}</p></div>
-    <div class="acts"><button type="button" id="again">${T('Another plan','换一个计划')}</button>${canReplan()?`<button type="button" id="fromToday" data-fromtoday>${T('Plan from today','从今天重新排')}</button>`:''}${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="1">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>
+    ${v?`<div class="acts"><button type="button" data-pagain="${esc(v.id)}">${T('Cook it again','再做一遍')}</button><button type="button" data-pnew="${esc(v.id)}">${T('Same settings, new dishes','同样设置，换新菜')}</button><button type="button" data-go="${PLANS}">${T('All my plans','我的所有计划')}</button>${last?`<button type="button" data-pcur>${T('Back to my current plan','回到现在的计划')}</button>`:''}</div>`:`<div class="acts">${saveBtn(r)}<button type="button" id="again">${T('Another plan','换一个计划')}</button>${canReplan()?`<button type="button" id="fromToday" data-fromtoday>${T('Plan from today','从今天重新排')}</button>`:''}${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="1">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>`}
     <p class="lbl" style="margin-top:18px">${T(`Planned in ${c.seconds}s · ${c.nodes} search steps`,`用时 ${c.seconds} 秒 · 搜索 ${c.nodes} 步`)}</p>`;
+  if(v){ok||o.insertAdjacentHTML('beforeend',`<ul class="fail">${c.violations.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);return}
   $('again').addEventListener('click',()=>{st.avoid=[...new Set(r.days.flatMap(d=>d.cook.map(k=>k.id)))];st.seed=(st.seed||0)+1;save();plan()});
   if($('unswap'))$('unswap').addEventListener('click',()=>{st.swaps=[];save();plan()});
   if($('usefr'))$('usefr').addEventListener('click',()=>{useFridge();const b=$('usefr');b.textContent=T('Fridge updated ✓','冰箱已更新 ✓');b.disabled=true});
@@ -1205,7 +1220,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(
 const avDraw=avatar;
 function renderHeader(){
   const p=prof();
-  $('meBtn').innerHTML=avDraw(p.avatar,38)+(user?'':'');
+  $('meBtn').innerHTML=avDraw(p.avatar,40)+(user?'':'');
   $('meBtn').setAttribute('aria-label',`Profile: ${p.name}`);
   $('meBtn').toggleAttribute('aria-current',cur===ME);if(cur===ME)$('meBtn').setAttribute('aria-current','page');
   $('bkBtn').toggleAttribute('aria-current',cur===BOOK);if(cur===BOOK)$('bkBtn').setAttribute('aria-current','page');$('bkBtn').setAttribute('aria-label',T('My recipes','我的菜谱'));$('bkBtn').title=T('My recipes','我的菜谱');
@@ -1213,7 +1228,7 @@ function renderHeader(){
 }
 function switchProfile(id){
   if(!PS.list.some(p=>p.id===id))return;
-  PS.active=id;storeProfiles();st=norm(prof().data);last=null;swapRes=null;bkEdit=null;bkView=null;refreshBook();
+  PS.active=id;storeProfiles();st=norm(prof().data);last=null;viewing=null;plSel=null;swapRes=null;bkEdit=null;bkView=null;refreshBook();
   applyLang();renderHeader();
 }
 const AVNAMES={look:{woman:'Woman',man:'Man',nonbinary:'Non-binary'},mood:{smile:'Smile',calm:'Calm',grin:'Grin',wink:'Wink',sleepy:'Sleepy',wow:'Wow'},
@@ -1229,6 +1244,7 @@ const randomAvatar=()=>{const look=pick(AV.look);return{look,face:pick(AV.face),
 let delArm=false;
 function renderMe(){
   if(cur!==ME)return;
+  $('mePlans').innerHTML=T(`My plans (${myPlans().length})&nbsp;&nbsp;→`,`我的计划（${myPlans().length}）&nbsp;&nbsp;→`);
   const p=prof(),a={...AVDEF,...p.avatar};delete a.blank;const isB=!!(p.avatar&&p.avatar.blank),big=isB?p.avatar:a;
   $('profs').innerHTML=PS.list.map(q=>`<li><button type="button" data-prof="${esc(q.id)}" aria-current="${q.id===p.id}">${avDraw(q.avatar,46)}<b>${esc(q.name)}</b>${q.id===p.id?`<small class="lbl">${T('cooking now','正在做饭')}</small>`:''}</button></li>`).join('');
   const opt=(key,vals,multi)=>vals.map(v=>{
@@ -1428,10 +1444,12 @@ function applyLang(){
   if(!/Planning|规划中/.test($('go').textContent))$('go').innerHTML=GOTXT();
   const c=cur;cur=-1;show(c);
   swapRes=null;
-  if(last&&py){try{const sc=scenario();if(Array.isArray(lastExtra))sc.pinned=pins(lastExtra);const ap=last.fridge&&last.fridge.applied;
+  if(viewing)result();
+  else if(last&&py){try{const sc=scenario();if(Array.isArray(lastExtra))sc.pinned=pins(lastExtra);const ap=last.fridge&&last.fridge.applied;
     last=JSON.parse(py.globals.get('make_plan')(JSON.stringify(sc)));if(ap&&last.fridge)last.fridge.applied=true}catch(err){}result()}
-  else if(!last)$('res').innerHTML=`<p class="intro">${T('No plan yet. Go to the review page and press Make my plan.','还没有计划。去确认页点“生成我的计划”。')}</p>`;
+  else if(!last)showRes();
 }
+function showRes(){if(viewing||last)result();else $('res').innerHTML=`<p class="intro">${T('No plan yet. Go to the review page and press Make my plan.','还没有计划。去确认页点“生成我的计划”。')}</p>`}
 
 /* boot */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -1713,6 +1731,7 @@ function renderSame(){
   const b=$('sameWk');if(!b)return;b.hidden=!(st.lastIds&&st.lastIds.length);
   b.innerHTML=sameWait?T('Warming up the kitchen…','厨房预热中…'):T('Same as last week&nbsp;&nbsp;→','和上周一样&nbsp;&nbsp;→');
   const t=$('todayWk');if(t){t.hidden=!canReplan()||sameWait;t.innerHTML=T('Plan from today&nbsp;&nbsp;→','从今天重新排&nbsp;&nbsp;→')}
+  const m=$('myPlans');if(m){const n=myPlans().length;m.hidden=!n;m.innerHTML=T(`My plans (${n})&nbsp;&nbsp;→`,`我的计划（${n}）&nbsp;&nbsp;→`)}
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-kyes]')){applyThrough(pendingDays().pop());renderKitchen();if(cur===INSIDE)renderInside();if(cur===FRIDGE)renderFridgeArt();return}
@@ -1720,6 +1739,78 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#sameWk')){sameAsLast();return}
   if(e.target.closest('[data-fromtoday]')){planFromToday();return}
 });
+
+/* ---------- my plans: save a week and come back to it ---------- */
+// A saved plan keeps the plan as it was shown, plus the settings that made it (not the fridge,
+// which moves on). "Cook it again" plans the same dishes with today's fridge; "Same settings,
+// new dishes" plans the settings again while steering away from those dishes.
+const PLANMAX=30;
+const NOTSET=new Set(['have','amounts','frozen','famounts','mine','pinned','plans']);
+function planSettings(){return JSON.parse(JSON.stringify(Object.fromEntries(Object.keys(DEF).filter(k=>!NOTSET.has(k)).concat(['avoid']).map(k=>[k,st[k]]))))}
+function planSig(r){return r.days.map(d=>d.name+':'+d.eat.map(m=>m.meal+'='+m.id).join(',')+'/'+d.shop.length).join('|')}
+function planIds(r){return [...new Set(r.days.flatMap(d=>d.cook.map(k=>k.id)))]}
+function myPlans(){return Array.isArray(st.plans)?st.plans:(st.plans=[])}
+function savedPlan(r){const g=planSig(r);return myPlans().find(p=>p.sig===g)}
+function fmtDay(ds){const d=new Date(ds+'T00:00:00');return zh()?`${d.getMonth()+1}月${d.getDate()}日`:d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+function savedOn(p){return T('saved ','保存于 ')+fmtDay(p.at.slice(0,10))}
+function planName(from){
+  const base=T(`Week of ${fmtDay(from)}`,`${fmtDay(from)}这周`),names=new Set(myPlans().map(p=>p.name));
+  let n=base,k=2;while(names.has(n))n=`${base} (${k++})`;return n;
+}
+function saveBtn(r){const p=savedPlan(r);
+  return p?`<button type="button" data-go="${PLANS}" data-psel="${esc(p.id)}">${T('Saved ✓ · My plans','已保存 ✓ · 我的计划')}</button>`:`<button type="button" id="savePlan">${T('Save this plan','保存这个计划')}</button>`}
+function savePlan(){
+  const r=last;if(!r||r.status!=='ok'||savedPlan(r))return;
+  if(myPlans().length>=PLANMAX){alertPlan(T(`You have ${PLANMAX} saved plans. Delete one in My plans first.`,`你已经存了 ${PLANMAX} 个计划。先在“我的计划”删掉一个。`));return}
+  const from=weekStart(),keep={days:r.days,shopping:r.shopping,nutrition:r.nutrition,check:r.check,season:r.season||[],variety:r.variety||'',ledger:r.ledger||null};
+  const p={id:uid(),name:planName(from),at:new Date().toISOString(),from,sig:planSig(r),set:planSettings(),plan:JSON.parse(JSON.stringify(keep))};
+  st.plans=[p].concat(myPlans());plSel=p.id;save();result();
+}
+function alertPlan(m){const a=$('savePlan');if(a){a.textContent=m;a.disabled=true}}
+function planSummary(p){
+  const r=p.plan,n=r.days.length,cooks=r.days.reduce((k,d)=>k+d.cook.length,0);
+  const span=n>1?T(`${r.days[0].name} to ${r.days[n-1].name}`,`${r.days[0].name}到${r.days[n-1].name}`):r.days[0].name;
+  return `${esc(span)} · ${T(`${r.check.trips} trip${r.check.trips==1?'':'s'}`,`采购 ${r.check.trips} 次`)} · ${T(`${cooks} times cooking`,`做饭 ${cooks} 次`)}`;
+}
+function openPlan(id){const p=myPlans().find(x=>x.id===id);if(!p)return;viewing=p;result();show(PLAN,true)}
+function reusePlan(id,fresh){
+  const p=myPlans().find(x=>x.id===id);if(!p)return;
+  Object.assign(st,JSON.parse(JSON.stringify(p.set)));st.swaps=[];
+  let extra;
+  if(fresh){st.avoid=planIds(p.plan);st.seed=(st.seed||0)+1}
+  else extra=p.plan.days.flatMap((d,di)=>d.eat.map(m=>({day:di,meal:m.meal,recipe_id:m.id})));
+  viewing=null;save();fill();
+  if(py)plan(extra);else{waitExtra=extra;sameWait=true;plMsg=T('Warming up the kitchen… your plan opens in a moment.','厨房预热中…计划马上就好。');renderPlans();renderSame()}
+}
+function renderPlans(){
+  const el=$('pl');if(!el||cur!==PLANS)return;const ps=myPlans();
+  if(plSel&&!ps.some(p=>p.id===plSel))plSel=null;
+  const list=ps.length?`<ul class="hits bkl">${ps.map(p=>`<li${p.id===plSel?' class="on"':''}><span>${esc(p.name)}<small>${planSummary(p)} · ${esc(savedOn(p))}</small></span><button type="button" data-psel="${esc(p.id)}">${T('Look','看看')}</button></li>`).join('')}</ul>`
+    :`<ul class="hits bkl"><li class="empty">${T('No saved plans yet.','还没有保存的计划。')}</li></ul>`;
+  const p=ps.find(x=>x.id===plSel);
+  const right=p?`<div class="blk"><input type="text" class="bkname" id="plName" maxlength="60" value="${esc(p.name)}" aria-label="${T('Plan name','计划名字')}" data-own>
+      <p class="lbl">${planSummary(p)} · ${esc(savedOn(p))}</p>
+      <ul class="pldays">${p.plan.days.map(d=>`<li><b>${esc(d.name)}</b><span>${d.eat.map(m=>`<i>${esc(Wd(m.meal))}</i> ${esc(m.name)}`).join('<br>')}</span></li>`).join('')}</ul>
+      <div class="bkacts"><button type="button" data-popen="${esc(p.id)}">${T('Open the plan','打开计划')}</button><button type="button" data-pagain="${esc(p.id)}">${T('Cook it again','再做一遍')}</button><button type="button" data-pnew="${esc(p.id)}">${T('Same settings, new dishes','同样设置，换新菜')}</button><button type="button" id="plDel"${plArm?' class="warn"':''}>${plArm?T('Tap again to delete','再点一次删除'):T('Delete','删除')}</button></div>
+      <p class="msg">${esc(plMsg)}</p></div>`
+    :`<p class="hand note bkhint">${ps.length?T('Pick a week to look at it again.','选一周再看看。'):T('Make a plan, then press Save this plan. It waits here.','排好计划后点“保存这个计划”，它会在这里等你。')}</p>`;
+  el.innerHTML=`<div class="grid"><div><span class="num">${T('My plans','我的计划')}</span><h2 class="ttl">${T('Weeks you <em>kept</em>.','你存下的<em>每一周</em>。')}</h2><p class="hand note">${T('Open one to see it again, or cook it again.','打开看看，或者再做一遍。')}</p>${list}${last&&last.status==='ok'&&!savedPlan(last)?`<button type="button" class="lnkb addp" id="plSaveCur">${T('+ Save my current plan','+ 保存现在的计划')}</button>`:''}</div><div class="bld bked">${right}</div></div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='savePlan'){savePlan();return}
+  if(t.id==='plSaveCur'){savePlan();renderPlans();return}
+  if(t.dataset.psel){plSel=t.dataset.psel;plArm=false;plMsg='';renderPlans();return}
+  if(t.dataset.popen){openPlan(t.dataset.popen);return}
+  if(t.dataset.pagain){reusePlan(t.dataset.pagain,false);return}
+  if(t.dataset.pnew){reusePlan(t.dataset.pnew,true);return}
+  if(t.hasAttribute('data-pcur')){viewing=null;result();return}
+  if(t.id==='plDel'){if(!plArm){plArm=true;renderPlans();return}
+    st.plans=myPlans().filter(p=>p.id!==plSel);plSel=null;plArm=false;plMsg='';save();renderPlans();return}
+});
+document.addEventListener('input',e=>{if(e.target.id!=='plName')return;const p=myPlans().find(x=>x.id===plSel);if(!p)return;
+  p.name=e.target.value.trim().slice(0,60)||planName(p.from);save();
+  const li=document.querySelector(`#pl .bkl li.on span`);if(li&&li.firstChild)li.firstChild.textContent=p.name});
 
 const FILES=['__init__','models','csp','stage1_meals','stage2_shopping','planner','validator','report'];
 async function boot(){
@@ -1731,7 +1822,7 @@ async function boot(){
   const txt=await Promise.all(all.map(([s])=>get(s)));
   all.forEach(([,d],i)=>FS.writeFile(d,txt[i]));
   py.runPython("import sys; sys.path.insert(0,'/app'); from webapi import make_plan, slot_options, my_recipe");
-  $('go').disabled=false;setLoad('ready');syncNext();if(cur===BOOK&&bkEdit)updateNut();if(sameWait)plan();
+  $('go').disabled=false;setLoad('ready');syncNext();if(cur===BOOK&&bkEdit)updateNut();if(sameWait)plan(waitExtra);
 }
 const fail=()=>{if(!py||$('go').disabled)setLoad('fail')};
 setTimeout(fail,30000);
