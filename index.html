@@ -750,7 +750,7 @@ function renderFridge(){
 }
 async function loadData(){
   try{
-    const [r,s]=await Promise.all([fetch(SRC.pkg+'data/recipes.json').then(x=>x.json()),fetch(SRC.pkg+'data/shelf_life.json').then(x=>x.json())]);
+    const [r,s]=await Promise.all([fetch(SRC.pkg+'data/recipes.json',{cache:'no-cache'}).then(x=>x.json()),fetch(SRC.pkg+'data/shelf_life.json',{cache:'no-cache'}).then(x=>x.json())]);
     RECIPES=r.recipes;SHELF=s.categories;
   }catch(e){}
   if(cur===4){renderHits();renderPicks()}if(cur===5)renderFridge();
@@ -835,7 +835,7 @@ async function boot(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js';s.onload=ok;s.onerror=()=>no(new Error('could not reach the Python runtime'));document.head.appendChild(s)});
   py=await loadPyodide();
   const FS=py.FS;FS.mkdirTree('/app/mealprep/data');
-  const get=async p=>{const r=await fetch(p);if(!r.ok)throw new Error('missing '+p);return r.text()};
+  const get=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error('missing '+p);return r.text()};
   const all=[...FILES.map(f=>[SRC.pkg+f+'.py',`/app/mealprep/${f}.py`]),[SRC.pkg+'data/recipes.json','/app/mealprep/data/recipes.json'],[SRC.pkg+'data/shelf_life.json','/app/mealprep/data/shelf_life.json'],[SRC.api,'/app/webapi.py'],['web/diagnose.py','/app/diagnose.py']];
   const txt=await Promise.all(all.map(([s])=>get(s)));
   all.forEach(([,d],i)=>FS.writeFile(d,txt[i]));
