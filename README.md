@@ -45,6 +45,7 @@ mealprep_project/
 ├── scenarios/       the 14 hand-written test scenarios
 ├── web/             the website's bridge to the planner (webapi.py) and plain-English
 │                    reasons plus suggested fixes when no week fits (diagnose.py)
+├── supabase/        schema.sql: the profiles table and row-level security for synced accounts
 ├── tests/           unit tests, incl. 21 common no-plan weeks (python -m pytest -q)
 ├── nl_tests/        plain-language test: request, correct answer, Claude's answers
 └── results/         output of evaluate and benchmark, plus Claude's prompts and answers (llm/);
@@ -58,6 +59,7 @@ mealprep_project/
 | `mealprep/stage1_meals.py` | Stage 1 CSP: variables, domains, constraints C1–C6, value ordering |
 | `mealprep/stage2_shopping.py` | Stage 2 shopping CSP (min trips) and Shop/Cook/Eat action timeline |
 | `mealprep/planner.py` | Runs stage 1 then stage 2 |
+| `index.html` | The website. Profiles (hand-drawn avatars, own fridge and settings) are saved in the browser; signing in by email link syncs them through Supabase, where row-level security keeps each account's rows private |
 | `mealprep/validator.py` | Independent checker, the ground truth used to score every planner |
 | `mealprep/greedy.py` | Greedy baseline (no backtracking) |
 | `mealprep/llm_baseline.py` | Claude baseline: builds prompts, reads and parses Claude's answers |

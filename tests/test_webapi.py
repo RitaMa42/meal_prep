@@ -68,3 +68,12 @@ def test_swap_choices_all_give_a_valid_week():
         if o["keeps"]:  # the rest of the week is unchanged
             assert [e["id"] for d in swapped["days"] for e in d["eat"]] == \
                    [o["id"] if (c["day"], c["meal"]) == (1, "dinner") else c["id"] for c in current]
+
+
+def test_plan_reports_what_is_left_in_the_fridge():
+    week = {**WEEK, "shop_days": [0, 2, 4], "max_trips": 3,
+            "have_ingredients": ["eggs", "spinach"], "have_amounts": {"eggs": 30, "spinach": 1}}
+    out = json.loads(webapi.make_plan(json.dumps(week)))
+    assert out["status"] == "ok" and not out["check"]["violations"]
+    left = out["fridge"]["left"]
+    assert set(left) == {"eggs", "spinach"} and 0 <= left["eggs"] <= 30 and 0 <= left["spinach"] <= 1

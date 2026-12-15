@@ -7,7 +7,7 @@ from dataclasses import replace
 
 from mealprep.models import MEAL_ORDER, Scenario, batch_window, load_recipes, load_shelf_life
 from mealprep.planner import plan_meals
-from mealprep.report import nutrition_by_day, shopping_list
+from mealprep.report import fridge_after, nutrition_by_day, shopping_list
 from mealprep.stage1_meals import MealSelectionCSP
 from mealprep.validator import plan_metrics, validate
 
@@ -108,6 +108,7 @@ def make_plan(scenario_json: str) -> str:
     m = plan_metrics(plan, sc, RECIPES, SHELF)
     return json.dumps({
         "status": "ok", "days": days, "shopping": shop, "nutrition": nutrition,
+        "fridge": {"left": {k: round(v, 2) for k, v in fridge_after(plan, sc, RECIPES, SHELF).items()}},
         "check": {"violations": [str(x) for x in validate(plan, sc, RECIPES, SHELF)],
                   "wasted": m["wasted_servings"], "trips": m["trips"], "batches": m["batches"],
                   "seconds": round(plan.stats.get("seconds", 0), 3), "nodes": plan.stats.get("nodes")},
