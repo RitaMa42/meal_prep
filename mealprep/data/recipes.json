@@ -6200,6 +6200,52 @@
      "category": "pantry"
     }
    ]
+  },
+  {
+   "id": "r99",
+   "name": "Fried eggs",
+   "protein": "eggs",
+   "cuisine": "other",
+   "meal_types": [
+    "breakfast"
+   ],
+   "tags": [],
+   "min_servings": 1,
+   "max_servings": 2,
+   "active_minutes": 5,
+   "leftover_days": 0,
+   "nutrition_per_serving": {
+    "kcal": 200,
+    "protein_g": 13,
+    "carbs_g": 1,
+    "fat_g": 16
+   },
+   "ingredients": [
+    {
+     "item": "eggs",
+     "qty_per_serving": 2,
+     "unit": "pcs",
+     "category": "eggs"
+    },
+    {
+     "item": "butter",
+     "qty_per_serving": 5,
+     "unit": "g",
+     "category": "dairy"
+    },
+    {
+     "item": "salt",
+     "qty_per_serving": 1,
+     "unit": "g",
+     "category": "pantry"
+    },
+    {
+     "item": "black pepper",
+     "qty_per_serving": 0.5,
+     "unit": "g",
+     "category": "pantry"
+    }
+   ]
   }
  ]
 }
