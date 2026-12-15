@@ -53,6 +53,7 @@ main{min-height:100%;padding:var(--hd) clamp(16px,4vw,48px) 96px}
 .ttl{font-size:clamp(40px,6vw,76px);letter-spacing:-.01em}
 .ttl em{font-style:italic}
 .intro{max-width:30em;margin:18px 0 0;color:var(--mute)}
+#p7 .intro{margin-top:36px}
 .num{font:400 15px 'Bodoni Moda',serif;letter-spacing:.08em;margin-bottom:22px;display:block}
 
 /* landing */
@@ -797,8 +798,9 @@ function show(i,push){
   document.querySelectorAll('#steps button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.disabled=j===PLAN&&!last});
   renderHeader();
   $('prev').disabled=i===0;
-  $('next').disabled=i>=REVIEW;
+  $('next').disabled=i>REVIEW;
   $('next').innerHTML=i===0?'Start&nbsp;&nbsp;→':'Next&nbsp;&nbsp;→';
+  syncNext();
     if(location.hash!=='#'+PAGES[i]){push?history.pushState(null,'','#'+PAGES[i]):history.replaceState(null,'','#'+PAGES[i])}
   try{localStorage.setItem(PKEY,PAGES[i])}catch(e){}
   scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));
@@ -807,7 +809,9 @@ let ret=0;
 const fromHash=()=>{const n=PAGES.indexOf(location.hash.slice(1));return n};
 addEventListener('hashchange',()=>{const n=fromHash();if(n>=0)show(n===PLAN&&!last?REVIEW:n)});
 $('prev').addEventListener('click',()=>show(cur===INSIDE?FRIDGE:cur>=STEPS?ret:cur-1,true));
-$('next').addEventListener('click',()=>show(cur+1,true));
+$('next').addEventListener('click',()=>cur===REVIEW?plan():show(cur+1,true));
+/* on Review the footer button is a second "Make my plan" */
+function syncNext(){if(cur!==REVIEW)return;$('next').disabled=$('go').disabled;$('next').innerHTML=$('go').innerHTML}
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){show(+g.dataset.go,true);return}
   const b=e.target.closest('.toggles button[data-k]');
@@ -833,7 +837,7 @@ function pins(extra){
 function plan(extra){
   if(!py)return;
   if(!st.meals.length){last={status:'error',reason:['Pick at least one meal to plan on page 01.']};result();show(PLAN,true);return}
-  $('go').disabled=true;$('go').innerHTML='Planning…';
+  $('go').disabled=true;$('go').innerHTML='Planning…';syncNext();
   setTimeout(()=>{
     try{const sc=scenario();if(Array.isArray(extra))sc.pinned=pins(extra);last=JSON.parse(py.globals.get('make_plan')(JSON.stringify(sc)))}catch(err){last={status:'error',reason:[String(err.message||err).split('\n').filter(Boolean).pop()]}}
     $('go').disabled=false;$('go').innerHTML='Make my plan&nbsp;&nbsp;→';
@@ -1268,7 +1272,7 @@ async function boot(){
   const txt=await Promise.all(all.map(([s])=>get(s)));
   all.forEach(([,d],i)=>FS.writeFile(d,txt[i]));
   py.runPython("import sys; sys.path.insert(0,'/app'); from webapi import make_plan, slot_options");
-  $('go').disabled=false;$('load').textContent='Ready';
+  $('go').disabled=false;$('load').textContent='Ready';syncNext();
 }
 const fail=()=>{if(!py||$('go').disabled)$('load').textContent='The planner could not load here. Check your connection and reload.'};
 setTimeout(fail,30000);
