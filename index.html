@@ -638,7 +638,7 @@ const TAGS=['soup','spicy','curry','pasta','noodles','rice','salad','stew','wrap
 const PAGES=['start','week','targets','taste','dishes','review','plan','fridge','inside','me'];
 const STEPS=7,REVIEW=PAGES.indexOf('review'),PLAN=PAGES.indexOf('plan'),FRIDGE=PAGES.indexOf('fridge'),INSIDE=PAGES.indexOf('inside'),ME=PAGES.indexOf('me');
 const KEY='mealprep.week.v1',PKEY='mealprep.page.v1';
-const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:45,dinner:45},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:30,dinner:30}],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:['seafood'],prefer_cuisines:[],exclude_proteins:[],exclude_tags:['soup'],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0};
+const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:0,dinner:30},{breakfast:10,lunch:45,dinner:45},{breakfast:10,lunch:30,dinner:30},{breakfast:10,lunch:30,dinner:30}],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:[],prefer_cuisines:[],exclude_proteins:[],exclude_tags:[],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0};
 DEF.amounts={};DEF.frozen=[];DEF.famounts={};
 const AV={
  look:['woman','man','nonbinary'],
@@ -650,7 +650,9 @@ const AV={
 };
 const AVDEF={look:'woman',face:'oval',hair:'bob',mood:'smile',extra:[],wash:'sand'};
 const LOOKDEF={woman:{hair:'bob',extra:[]},man:{hair:'side',extra:[]},nonbinary:{hair:'short',extra:['earrings']}};
+const BLANK=size=>`<svg class="av" viewBox="0 0 64 64" width="${size||64}" height="${size||64}" aria-hidden="true"><g filter="url(#inks)" style="opacity:.55"><path d="M32.2 15.4c6.4 0 10.8 5 10.6 11.6-.2 7.4-4.8 13-10.6 13s-10.6-5.6-10.8-13c-.2-6.6 4.4-11.6 10.8-11.6z"/><path d="M11 63c1.2-9.6 9.4-15.4 21.2-15.4S52 53.4 53.2 63"/></g></svg>`;
 function avatar(a,size){
+  if(a&&a.blank)return BLANK(size);
   a={...AVDEF,...(a||{})};const X=new Set(a.extra||[]);
   const head={round:'M19.6 29.6c-.4-8.3 5.2-14.4 12.6-14.4 7.5 0 12.8 6 12.4 14.2-.4 8.6-5.6 14.6-12.6 14.6-7 0-12-5.8-12.4-14.4z',
     oval:'M20.4 28.6c0-8.1 4.8-13.6 11.7-13.6 7 0 11.8 5.4 11.6 13.4-.2 9.3-5 16.4-11.8 16.4-6.6 0-11.5-7-11.5-16.2z',
@@ -708,7 +710,9 @@ function norm(d){const st={...JSON.parse(JSON.stringify(DEF)),...(d||{})};
   if(!st.famounts||typeof st.famounts!=='object')st.famounts={};return st}
 let PS=null;try{PS=JSON.parse(localStorage.getItem(PROF)||'null')}catch(e){}
 if(!PS||!Array.isArray(PS.list)||!PS.list.length){let old={};try{old=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-  const id=uid();PS={active:id,list:[{id,name:'Me',avatar:{...AVDEF},data:old,updated_at:new Date(0).toISOString()}]}}
+  const id=uid();PS={active:id,list:[{id,name:'Me',avatar:{blank:1},data:old,updated_at:new Date(0).toISOString()}]}}
+// a profile nobody has drawn yet shows a plain outline, not someone else's face
+for(const p of PS.list)if(p.name==='Me'&&!p.synced&&JSON.stringify({...AVDEF,...p.avatar})===JSON.stringify(AVDEF)&&!p.avatar.hair_set)p.avatar={blank:1};
 const prof=()=>PS.list.find(p=>p.id===PS.active)||PS.list[0];
 function storeProfiles(){try{localStorage.setItem(PROF,JSON.stringify(PS))}catch(e){}}
 let st=norm(prof().data);
@@ -1121,16 +1125,16 @@ const randomAvatar=()=>{const look=pick(AV.look);return{look,face:pick(AV.face),
 let delArm=false;
 function renderMe(){
   if(cur!==ME)return;
-  const p=prof(),a={...AVDEF,...p.avatar};
+  const p=prof(),a={...AVDEF,...p.avatar};delete a.blank;const isB=!!(p.avatar&&p.avatar.blank),big=isB?p.avatar:a;
   $('profs').innerHTML=PS.list.map(q=>`<li><button type="button" data-prof="${esc(q.id)}" aria-current="${q.id===p.id}">${avDraw(q.avatar,46)}<b>${esc(q.name)}</b>${q.id===p.id?`<small class="lbl">${T('cooking now','正在做饭')}</small>`:''}</button></li>`).join('');
   const opt=(key,vals,multi)=>vals.map(v=>{
-    const on=multi?(a.extra||[]).includes(v):a[key]===v;
+    const on=!isB&&(multi?(a.extra||[]).includes(v):a[key]===v);
     const t=multi?{...a,extra:on?a.extra:[...(a.extra||[]),v].filter(x=>!(v==='glasses'&&x==='round glasses')&&!(v==='round glasses'&&x==='glasses'))}:{...a,[key]:v};
     return `<button type="button" class="avo" data-av="${key}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(key)} ${esc(v)}">${avDraw(t,54)}<span>${esc(avName(key,v))}</span></button>`}).join('');
-  $('bld').innerHTML=`<div class="top"><div class="big">${avDraw(a,180)}</div><div><span class="lbl">${T('Name','名字')}</span><div><input type="text" id="pname" maxlength="40" value="${esc(p.name)}" aria-label="Profile name" data-own></div>
+  $('bld').innerHTML=`<div class="top"><div class="big">${avDraw(big,180)}</div><div><span class="lbl">${T('Name','名字')}</span><div><input type="text" id="pname" maxlength="40" value="${esc(p.name)}" aria-label="Profile name" data-own></div>
       <div style="margin-top:14px;display:flex;gap:22px;flex-wrap:wrap"><button type="button" class="lnkb" id="shuffle">${T('Shuffle','随机')}</button>${PS.list.length>1?`<button type="button" class="lnkb${delArm?' warn':''}" id="delp">${delArm?T('Tap again to delete','再点一次删除'):T('Delete profile','删除用户')}</button>`:''}</div></div></div>
     <div class="blk"><span class="lbl">${T('Language','语言')}</span><div class="toggles"><button type="button" data-lang="en" aria-pressed="${!zh()}">English</button><button type="button" data-lang="zh" aria-pressed="${zh()}">中文</button></div></div>
-    <div class="blk"><span class="lbl">${T('Look','形象')}</span><div class="toggles">${AV.look.map(v=>`<button type="button" data-av="look" data-v="${v}" aria-pressed="${a.look===v}">${avName('look',v)}</button>`).join('')}</div></div>
+    <div class="blk"><span class="lbl">${T('Look','形象')}</span><div class="toggles">${AV.look.map(v=>`<button type="button" data-av="look" data-v="${v}" aria-pressed="${!isB&&a.look===v}">${avName('look',v)}</button>`).join('')}</div></div>
     <div class="blk"><span class="lbl">${T('Hair','发型')}</span><div class="avos">${opt('hair',AV.hair)}</div></div>
     <div class="blk"><span class="lbl">${T('Expression','表情')}</span><div class="avos">${opt('mood',AV.mood)}</div></div>
     <div class="blk"><span class="lbl">${T('Face','脸型')}</span><div class="avos">${opt('face',AV.face)}</div></div>
@@ -1143,7 +1147,7 @@ document.addEventListener('click',e=>{
   const pr=e.target.closest('[data-prof]');if(pr){switchProfile(pr.dataset.prof);return}
   const lg=e.target.closest('[data-lang]');if(lg){if((st.lang||'en')!==lg.dataset.lang){st.lang=lg.dataset.lang;save();applyLang()}return}
   const o=e.target.closest('[data-av]');
-  if(o){const p=prof(),a={...AVDEF,...p.avatar},k=o.dataset.av,v=o.dataset.v;
+  if(o){const p=prof(),a={...AVDEF,...p.avatar},k=o.dataset.av,v=o.dataset.v;delete a.blank;
     if(k==='extra'){const x=new Set(a.extra||[]);x.has(v)?x.delete(v):x.add(v);if(v==='glasses')x.delete('round glasses');if(v==='round glasses')x.delete('glasses');a.extra=[...x]}
     else if(k==='look'){a.look=v;if(!p.avatar.hair_set)a.hair=LOOKDEF[v].hair}
     else{a[k]=v;if(k==='hair')a.hair_set=1}
