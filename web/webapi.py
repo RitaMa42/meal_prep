@@ -73,12 +73,36 @@ PLANNER_ZH = {
 }
 
 
+def _trip_days(plan) -> list:
+    return sorted(set(plan.shopping.values()) - {None})
+
+
+def _fridge_first(plan, sc: Scenario):
+    """Eat from the fridge before shopping. The planner keeps trips to a minimum but does not care
+    which store day comes first, so with food at home it could still send you shopping on day 1.
+    While the earliest trip can be skipped without needing more trips, plan again without that store day."""
+    if not sc.have_ingredients:
+        return plan, sc
+    for _ in range(3):
+        trips = _trip_days(plan)
+        if not trips:
+            break
+        later = replace(sc, shop_days=[d for d in sc.shop_days if d > trips[0]])
+        alt = plan_meals(later, RECIPES, SHELF, time_limit=2.0, node_limit=40_000)
+        if alt.status != "ok" or len(_trip_days(alt)) > len(trips):
+            break
+        plan, sc = alt, later
+    return plan, sc
+
+
 def make_plan(scenario_json: str) -> str:
     raw = json.loads(scenario_json)
     lang.set(raw.get("lang"))
     sc = Scenario(**{k: v for k, v in raw.items() if k in FIELDS})
     try:
         plan = plan_meals(sc, RECIPES, SHELF, time_limit=8.0, node_limit=200_000)
+        if plan.status == "ok":
+            plan, sc = _fridge_first(plan, sc)
     except ValueError as e:
         return json.dumps({"status": "error", "reason": str(e)})
     if plan.status != "ok":

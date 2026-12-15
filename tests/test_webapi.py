@@ -77,3 +77,15 @@ def test_plan_reports_what_is_left_in_the_fridge():
     assert out["status"] == "ok" and not out["check"]["violations"]
     left = out["fridge"]["left"]
     assert set(left) == {"eggs", "spinach"} and 0 <= left["eggs"] <= 30 and 0 <= left["spinach"] <= 1
+
+
+def test_fridge_food_is_eaten_before_the_first_trip():
+    """With a well-stocked fridge, day 1 should not be a shopping day (bug report, Dec 15)."""
+    have = ["ground beef", "tomato", "eggs", "firm tofu", "bok choy", "chicken thigh", "salmon fillet", "cabbage",
+            "potato", "onion", "garlic", "scallion", "spinach", "mushrooms", "broccoli"]
+    week = {"name": "t", "start_day": "Mon", "days": 5, "meals": ["lunch", "dinner"],
+            "cook_minutes": [60, 30, 60, 30, 90], "shop_days": [0, 2, 4], "max_trips": 2,
+            "min_protein_g": 70, "min_kcal": 1000, "max_kcal": 1600, "have_ingredients": have}
+    out = json.loads(webapi.make_plan(json.dumps(week)))
+    assert out["status"] == "ok" and not out["check"]["violations"]
+    assert out["days"][0]["shop"] == []
