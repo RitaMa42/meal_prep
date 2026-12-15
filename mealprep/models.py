@@ -159,6 +159,7 @@ class Scenario:
     have_amounts: dict = field(default_factory=dict)  # item -> amount at home (recipe unit); missing = plenty
     cook_windows: list | None = None  # per day {"breakfast": min, "lunch": min, "dinner": min}; None = one budget a day
     seed: int = 0
+    avoid: list = field(default_factory=list)  # recipe ids to try last (the previous plan's dishes, for "another plan")
 
     @property
     def slots(self) -> list:

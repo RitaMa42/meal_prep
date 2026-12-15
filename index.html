@@ -470,7 +470,7 @@ details.buy>div{padding-top:4px}
         <div class="fr"><span class="lbl">Week starts</span><select id="startday" aria-label="Week starts"></select></div>
         <div class="fr"><span class="lbl">Number of days</span><select id="ndays" aria-label="Number of days"></select></div>
         <div class="fr"><span class="lbl">Meals to plan</span><span id="meals" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:end"></span></div>
-        <div class="fr"><span class="lbl">Max grocery trips</span><span><input id="trips" type="number" min="1" max="7" aria-label="Max grocery trips"></span></div>
+        <div class="fr"><span class="lbl">Max grocery trips</span><span><input id="trips" type="number" min="0" max="7" aria-label="Max grocery trips"></span></div>
       </div>
       <div class="days" id="weekdays" style="margin-top:14px"></div>
     </div>
@@ -804,7 +804,7 @@ function scenario(){
     must_include:st.picks.filter(p=>p.day==null).map(p=>p.id),
     pinned:pins(),
     have_ingredients:haveAll(),have_amounts:amountsBase(),max_leftover_days:st.max_leftover_days,max_wasted_servings:st.max_wasted_servings,
-    max_servings_per_recipe:st.max_servings_per_recipe,max_same_recipe_per_day:st.max_same_recipe_per_day,seed:st.seed,lang:zh()?'zh':'en'};
+    max_servings_per_recipe:st.max_servings_per_recipe,max_same_recipe_per_day:st.max_same_recipe_per_day,seed:st.seed,avoid:st.avoid||[],lang:zh()?'zh':'en'};
 }
 
 /* review */
@@ -816,7 +816,7 @@ function review(){
   const rows=[
     [T('Week','一周'),T(`${st.days} days from ${FULL[st.start_day]}, ${list(meals)}`,`从${Wd(FULL[st.start_day])}起 ${st.days} 天，${list(meals)}`),1],
     [T('Cooking','做饭'),cook+T(' min (',' 分钟（')+meals.join(' / ')+T(')','）'),1],
-    [T('Shopping','采购'),T(`${list(shopDays)}; at most ${st.max_trips} trip${st.max_trips==1?'':'s'}`,`${list(shopDays)}；最多 ${st.max_trips} 次`),1],
+    [T('Shopping','采购'),(st.max_trips?T(`${shopDays.length?list(shopDays):'any day'}; at most ${st.max_trips} trip${st.max_trips==1?'':'s'}`,`${shopDays.length?list(shopDays):'哪天都行'}；最多 ${st.max_trips} 次`):T('no shopping this week','这周不采购')),1],
     [T('Each day','每天'),T(`${st.min_protein_g} g protein or more, ${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} kcal`,`蛋白质至少 ${st.min_protein_g} 克，${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} 千卡`),2],
     [T('Rules','规则'),T(`leftovers within ${st.max_leftover_days} days, waste ≤ ${st.max_wasted_servings}${st.max_servings_per_recipe?', one dish ≤ '+st.max_servings_per_recipe+' servings':''}`,`剩菜 ${st.max_leftover_days} 天内吃完，浪费 ≤ ${st.max_wasted_servings} 份${st.max_servings_per_recipe?'，一道菜 ≤ '+st.max_servings_per_recipe+' 份':''}`),2],
     [T('Love','爱吃'),list([...st.prefer_proteins,...st.prefer_cuisines].map(Wd)),3],
@@ -854,7 +854,7 @@ function setCount(){const i=cur;$('count').textContent=i<STEPS?`${two(i)} / ${tw
 const fromHash=()=>{const n=PAGES.indexOf(location.hash.slice(1));return n};
 addEventListener('hashchange',()=>{const n=fromHash();if(n>=0)show(n===PLAN&&!last?REVIEW:n)});
 $('prev').addEventListener('click',()=>show(cur===INSIDE?FRIDGE:cur>=STEPS?ret:cur-1,true));
-$('next').addEventListener('click',()=>cur===REVIEW?plan():show(cur+1,true));
+$('next').addEventListener('click',()=>cur===REVIEW?fresh():show(cur+1,true));
 /* on Review the footer button is a second "Make my plan" */
 function syncNext(){if(cur!==REVIEW)return;$('next').disabled=$('go').disabled;$('next').innerHTML=$('go').innerHTML}
 document.addEventListener('click',e=>{
@@ -890,7 +890,9 @@ function plan(extra){
     result();show(PLAN,true);
   },40);
 }
-$('go').addEventListener('click',plan);
+// a fresh plan from Review starts over; "Another plan" steers away from the dishes just shown
+const fresh=()=>{st.avoid=[];save();plan()};
+$('go').addEventListener('click',fresh);
 // seasonings never block a plan; a note on the calendar reminds you to check for them
 const sticky=s=>(s||[]).length?`<aside class="sticky" aria-label="${T('Seasonings to check','要检查的调味料')}"><b>${T('Psst!','悄悄提醒！')}</b><p>${T("This plan works without these, but your food will taste a little sad. Check you have:",'没有它们也能照做，但味道会差一截哦。看看家里有没有：')}</p><ul>${s.map(x=>`<li>${esc(x.item)}<small>${esc(fmtQ(x.qty,x.unit))}</small></li>`).join('')}</ul><p>${T('Out of something? Grab it on your next trip.','缺了哪样，下次去超市顺手带上。')}</p></aside>`:'';
 const fmtQ=(q,u)=>u=='pcs'?`${+q.toFixed(1)}${zh()?' 个':''}`:`${Math.round(q)} ${Un(u)}`;
@@ -914,12 +916,12 @@ function result(){
   o.innerHTML=`<div class="rh"><div><span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${T('The week, <em>planned</em>.','这一周，<em>排好了</em>。')}</h2></div>
     <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="vw">${T('Week','一周')}</button><button type="button" role="tab" aria-selected="false" data-v="vs">${T('Shopping','购物')}</button><button type="button" role="tab" aria-selected="false" data-v="vn">${T('Nutrition','营养')}</button></div></div>
     <div class="stats"><div><b>${ok?T('All rules met','全部规则都满足'):c.violations.length+T(' issues',' 个问题')}</b><span class="lbl">${T('checked by the validator','由验证器检查')}</span></div><div><b>${two(c.trips)}</b><span class="lbl">${T('grocery trips','次采购')}</span></div><div><b>${two(cooks)}</b><span class="lbl">${T('times cooking','次做饭')}</span></div><div><b>${two(c.wasted)}</b><span class="lbl">${T('wasted servings','份浪费')}</span></div></div>
-    <div class="view on" id="vw"><p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p><div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}<div id="swap"></div></div>
+    <div class="view on" id="vw"><p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p><div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}${r.variety?`<p class="hand note">${esc(r.variety)}</p>`:''}<div id="swap"></div></div>
     <div class="view" id="vs"><div class="shop">${shop}</div></div>
     <div class="view" id="vn"><div class="nut"><div><p class="lbl">${T('Protein · line is your goal','蛋白质 · 竖线是你的目标')}</p>${bars('protein_g',pm,st.min_protein_g,T(' g',' 克'))}</div><div><p class="lbl">${T('Calories · line is your cap','热量 · 竖线是你的上限')}</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">${T('Nutrition per serving is a rough estimate.','每份的营养只是粗略估计。')}</p></div>
     <div class="acts"><button type="button" id="again">${T('Another plan','换一个计划')}</button>${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="1">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>
     <p class="lbl" style="margin-top:18px">${T(`Planned in ${c.seconds}s · ${c.nodes} search steps`,`用时 ${c.seconds} 秒 · 搜索 ${c.nodes} 步`)}</p>`;
-  $('again').addEventListener('click',()=>{st.seed=(st.seed||0)+1;save();plan()});
+  $('again').addEventListener('click',()=>{st.avoid=[...new Set(r.days.flatMap(d=>d.cook.map(k=>k.id)))];st.seed=(st.seed||0)+1;save();plan()});
   if($('unswap'))$('unswap').addEventListener('click',()=>{st.swaps=[];save();plan()});
   if($('usefr'))$('usefr').addEventListener('click',()=>{useFridge();const b=$('usefr');b.textContent=T('Fridge updated ✓','冰箱已更新 ✓');b.disabled=true});
   ok||o.insertAdjacentHTML('beforeend',`<ul class="fail">${c.violations.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`);

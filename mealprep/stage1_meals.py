@@ -60,6 +60,7 @@ class MealSelectionCSP(CSP):
         have = {h.lower() for h in scenario.have_ingredients}
         self.have_count = {rid: sum(1 for i in r.ingredients if i.item.lower() in have and shelf.get(i.category) is not None)
                            for rid, r in recipes.items()}
+        self.avoid = set(scenario.avoid)
         rng = random.Random(scenario.seed)
         ids = sorted(recipes)
         rng.shuffle(ids)
@@ -214,8 +215,8 @@ class MealSelectionCSP(CSP):
 
     def order_values(self, var, values, assignment):
         """Try values in this order: unfinished batch, existing batch (oldest first),
-        a must-include dish not yet used, preferred protein/cuisine or fridge items,
-        least-used recipe, freshest, seeded rank."""
+        a must-include dish not yet used, not one of the previous plan's dishes, least-used recipe,
+        preferred protein/cuisine or fridge items, freshest, seeded rank."""
         if not self.smart_order:
             return sorted(values, key=lambda v: (self.rank[v[0]], v[1]))
         batch_count = defaultdict(int)
@@ -237,6 +238,8 @@ class MealSelectionCSP(CSP):
             wanted = 0 if rid in missing else 1
             pref = -((r.protein in prefer_p) + (r.cuisine in prefer_c) + self.have_count[rid])
             age = c if n > 0 else -c
-            used = 0 if n > 0 else uses.get(rid, 0)
-            return (below_min, existing, wanted, pref, used, age, self.rank[rid])
+            # variety first: a dish not cooked yet this week beats another round of a favourite;
+            # a dish from the previous plan counts as cooked once already
+            used = 0 if n > 0 else uses.get(rid, 0) + (rid in self.avoid)
+            return (below_min, existing, wanted, used, pref, age, self.rank[rid])
         return sorted(values, key=key)

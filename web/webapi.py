@@ -67,6 +67,9 @@ def _from_fridge(item: str, origin: dict) -> str:
 
 def _scenario(raw: dict) -> Scenario:
     kw = {k: v for k, v in raw.items() if k in FIELDS}
+    # no store days ticked but trips allowed: any day can be a store day, the planner picks up to max_trips
+    if "shop_days" in kw and not kw["shop_days"] and kw.get("max_trips", 0) > 0:
+        kw["shop_days"] = list(range(kw.get("days", 7)))
     if kw.get("have_ingredients"):
         kw["have_amounts"] = dict(kw.get("have_amounts") or {})
         kw["have_ingredients"] = fridge_names(kw["have_ingredients"], kw["have_amounts"])
@@ -197,6 +200,27 @@ def _fridge_first(plan, sc: Scenario):
     return plan, sc
 
 
+def _variety_note(plan, sc: Scenario):
+    """The planner spreads dishes out on its own; when a week still cooks the same few dishes,
+    the pool of dishes that fit is small. Say so, and what would widen it."""
+    cooks = [b[0] for b in plan.batches()]
+    if len(cooks) < 4 or len(set(cooks)) * 2 > len(cooks):
+        return None
+    tips = []
+    if not sc.max_trips:
+        tips.append(t("allow a grocery trip", "允许去一次超市"))
+    elif len(sc.shop_days) < sc.days:
+        tips.append(t("tick more store days (or none, so any day works)", "多勾几个采购日（或都不勾，哪天都行）"))
+    tips.append(t("add more food to your fridge", "往冰箱里多加点食材"))
+    if sc.exclude_proteins or sc.exclude_tags or sc.exclude_ingredients:
+        tips.append(t("skip fewer things", "少排除一些"))
+    if sc.must_include or sc.pinned:
+        tips.append(t("pick fewer dishes", "少选几道指定的菜"))
+    return t("Only {n} dishes fit this week, so some come back. To mix it up: {w}.",
+             "这一周只有 {n} 道菜合适，所以有的会重复。想多点花样：{w}。",
+             n=len(set(cooks)), w=t("; ", "；").join(tips))
+
+
 def make_plan(scenario_json: str) -> str:
     raw = json.loads(scenario_json)
     lang.set(raw.get("lang"))
@@ -259,6 +283,7 @@ def make_plan(scenario_json: str) -> str:
     nutrition = [{"name": lang.day(sc, d), **{k: round(v) for k, v in tot.items()}} for d, tot in nut.items()]
     m = plan_metrics(plan, sc, RECIPES, SHELF)
     return json.dumps({
+        "variety": _variety_note(plan, sc),
         "status": "ok", "days": days, "shopping": shop, "nutrition": nutrition,
         "season": [{"item": lang.item(i), "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl.get("season", {}).items())],
         "fridge": {"left": {k: round(v, 2) for k, v in fridge_after(plan, sc, RECIPES, SHELF).items()}},

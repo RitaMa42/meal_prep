@@ -115,3 +115,47 @@ def test_general_meat_in_the_fridge_covers_its_cuts():
     amounts = {"ribeye": 400}
     webapi.fridge_names(["ribeye"], amounts)
     assert amounts["beef"] == 400  # a cut's amount carries over to what it stands in for
+
+
+# Rita's week (Dec 15): three meals, plenty of time, fridge food, no store days ticked, up to 3 trips
+_W = [(30, 120, 120)] + [(30, 60, 60)] * 6
+RITA_VARIETY = {"name": "t", "start_day": "Mon", "days": 7, "meals": ["breakfast", "lunch", "dinner"],
+                "cook_windows": [{"breakfast": a, "lunch": b, "dinner": c} for a, b, c in _W],
+                "cook_minutes": [sum(w) for w in _W], "shop_days": [], "max_trips": 3,
+                "min_protein_g": 60, "min_kcal": 1000, "max_kcal": 1600, "prefer_cuisines": ["chinese"],
+                "max_leftover_days": 0, "max_wasted_servings": 2, "max_servings_per_recipe": None,
+                "have_ingredients": ["ground beef", "bok choy", "tomato", "butter", "eggs", "firm tofu",
+                                     "bell pepper", "cabbage", "potato", "chicken", "lamb", "pork shoulder",
+                                     "eggplant"]}
+
+
+def _cooked(out):
+    return [k["id"] for d in out["days"] for k in d["cook"]]
+
+
+def test_no_store_days_ticked_means_any_day_up_to_max_trips():
+    out = json.loads(webapi.make_plan(json.dumps(RITA_VARIETY)))
+    assert out["status"] == "ok"
+    assert 1 <= out["check"]["trips"] <= 3 and not out["check"]["violations"]
+    assert not out["days"][0]["shop"]  # fridge food first: no trip on day 1
+    none = json.loads(webapi.make_plan(json.dumps({**RITA_VARIETY, "max_trips": 0})))
+    assert none["status"] != "ok" or none["check"]["trips"] == 0  # 0 trips still means no shopping
+
+
+def test_a_roomy_week_does_not_repeat_dishes_and_another_plan_changes_them():
+    out = json.loads(webapi.make_plan(json.dumps(RITA_VARIETY)))
+    first = _cooked(out)
+    assert len(set(first)) >= len(first) - 3  # nearly every meal a different dish
+    assert out["variety"] is None
+    again = json.loads(webapi.make_plan(json.dumps({**RITA_VARIETY, "seed": 1, "avoid": sorted(set(first))})))
+    assert again["status"] == "ok"
+    assert len(set(_cooked(again)) - set(first)) >= len(set(first)) // 2  # mostly new dishes, not a reshuffle
+
+
+def test_a_tiny_dish_pool_says_so_and_how_to_widen_it():
+    small = {**RITA_VARIETY, "max_trips": 0, "meals": ["lunch", "dinner"],
+             "have_ingredients": ["eggs", "tomato", "rice"], "min_protein_g": 0, "min_kcal": 0, "max_kcal": None,
+             "max_wasted_servings": 7}
+    out = json.loads(webapi.make_plan(json.dumps(small)))
+    assert out["status"] == "ok" and len(set(_cooked(out))) * 2 <= len(_cooked(out))
+    assert "grocery trip" in out["variety"] and "fridge" in out["variety"]
