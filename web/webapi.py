@@ -71,7 +71,7 @@ def make_plan(scenario_json: str) -> str:
     for d in range(sc.days):
         days.append({"name": sc.day_name(d), "budget": sc.cook_minutes[d],
                      "shop": [], "cook": [], "eat": []})
-    sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients)
+    sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients, sc.have_amounts)
     for t in range(sc.days):  # what to buy on each trip, item by item
         days[t]["shop"] = [_amount(i, q, u) for (i, u), q in sorted(sl.get(t, {}).items())]
     pantry: dict = {}  # staples assumed at home: listed on the first trip so nobody is caught short
@@ -92,9 +92,9 @@ def make_plan(scenario_json: str) -> str:
         days[c]["cook"].append({"id": rid, "name": r.name, "servings": max(len(slots), r.min_servings),
                                 "before": batch_window(b),
                                 "eaten": len(slots), "minutes": r.active_minutes,
-                                "zh": r.name_zh, "optional": list(r.optional)})
+                                "optional": list(r.optional)})
     for (d, m), (rid, c, *_) in sorted(plan.meals.items(), key=lambda kv: (kv[0][0], MEAL_ORDER[kv[0][1]])):
-        days[d]["eat"].append({"meal": m, "id": rid, "name": RECIPES[rid].name, "zh": RECIPES[rid].name_zh,
+        days[d]["eat"].append({"meal": m, "id": rid, "name": RECIPES[rid].name,
                                "age": d - c})
 
     shop = []
@@ -342,7 +342,7 @@ def slot_options(request_json: str) -> str:
         if plan is None:
             continue
         r = RECIPES[rid]
-        out.append({"id": rid, "name": r.name, "zh": r.name_zh, "minutes": r.active_minutes, "kcal": r.kcal,
+        out.append({"id": rid, "name": r.name, "minutes": r.active_minutes, "kcal": r.kcal,
                     "protein_g": r.protein_g, "protein": r.protein, "keeps": keeps})
     out.sort(key=lambda o: (not o["keeps"], o["name"].lower()))
     return json.dumps({"day": slot[0], "meal": slot[1], "options": out, "unchecked": skipped,

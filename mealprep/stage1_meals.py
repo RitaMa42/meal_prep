@@ -33,6 +33,7 @@ class MealSelectionCSP(CSP):
         self.pins = scenario.pinned_map()
         self.empty_reasons: dict = {}
         self.window_cache: dict = {}
+        self.amounts = scenario.counts_amounts()
         slots = scenario.slots
         domains = {s: self._unary_domain(s) for s in slots}
         super().__init__(slots, domains)
@@ -64,11 +65,11 @@ class MealSelectionCSP(CSP):
         rng.shuffle(ids)
         self.rank = {r: i for i, r in enumerate(ids)}  # seeded tie-break
 
-    def window(self, recipe_id: str, cook_day: int):
-        """Days on which this batch's ingredients can be bought fresh."""
-        key = (recipe_id, cook_day)
+    def window(self, recipe_id: str, cook_day: int, have=None):
+        """Days on which this batch's ingredients can be bought fresh (`have`: fridge items covering it)."""
+        key = (recipe_id, cook_day, None if have is None else frozenset(have))
         if key not in self.window_cache:
-            self.window_cache[key] = self.sc.shop_window(self.recipes[recipe_id], cook_day, self.shelf)
+            self.window_cache[key] = self.sc.shop_window(self.recipes[recipe_id], cook_day, self.shelf, have)
         return self.window_cache[key]
 
     def _unary_domain(self, slot) -> list:
@@ -153,8 +154,16 @@ class MealSelectionCSP(CSP):
                 waste += max(0, need - could)
         if waste > sc.max_wasted_servings:
             return False
-        # C6 grocery trips
-        windows = [w for b in batch_count if (w := self.window(b[0], b[1]))]
+        # C6 grocery trips (with fridge amounts, batches share the stock in cooking order;
+        # open slots can only add servings, so this count is a lower bound until the end)
+        if self.amounts:
+            serv = {b: max(n, self.recipes[b[0]].min_servings) for b, n in batch_count.items()}
+            have_of = sc.fridge_split(self.recipes, self.shelf, serv)[0]
+            windows = [w for b in batch_count if (w := self.window(b[0], b[1], have_of[b]))]
+            if any(w == [] for w in windows):
+                return False
+        else:
+            windows = [w for b in batch_count if (w := self.window(b[0], b[1]))]
         if min_trips(windows) > sc.max_trips:
             return False
         # C7 must-include: every missing dish needs an open slot that can still serve it

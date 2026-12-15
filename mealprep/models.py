@@ -50,7 +50,6 @@ class Recipe:
     carbs_g: float
     fat_g: float
     ingredients: tuple
-    name_zh: str = ""         # Chinese name, shown next to the English one
     optional: tuple = ()       # extras you can add; not counted in nutrition or shopping
 
 
@@ -68,7 +67,7 @@ def load_recipes(path: str | Path | None = None) -> dict[str, Recipe]:
             kcal=n["kcal"], protein_g=n["protein_g"], carbs_g=n["carbs_g"], fat_g=n["fat_g"],
             ingredients=tuple(Ingredient(i["item"], float(i["qty_per_serving"]), i["unit"], i["category"])
                               for i in r["ingredients"]),
-            name_zh=r.get("name_zh", ""), optional=tuple(r.get("optional", ())),
+            optional=tuple(r.get("optional", ())),
         )
     return recipes
 
@@ -87,6 +86,49 @@ def perishable_shelf(recipe: Recipe, shelf: dict, have=()) -> int | None:
     limits = [shelf[i.category] for i in recipe.ingredients
               if shelf.get(i.category) is not None and i.item.lower() not in have]
     return min(limits) if limits else None
+
+
+def batch_servings(batch_slots: dict, recipes: dict) -> dict:
+    """batch -> servings cooked (at least the recipe's smallest batch)."""
+    return {b: max(len(s) if not isinstance(s, int) else s, recipes[b[0]].min_servings)
+            for b, s in batch_slots.items()}
+
+
+def fridge_split(have, amounts, recipes: dict, shelf: dict, servings: dict):
+    """Share what is in the fridge between batches, in cooking order.
+
+    have: items at home. amounts: item -> how much there is (in the recipes' unit); an item
+    with no amount counts as plenty. servings: batch -> servings cooked.
+    Returns (have_of, used, left):
+      have_of[b] = fridge items that fully cover batch b, so b needs no trip for them;
+      used[b]    = {item: amount b takes from the fridge} (part of a short item is still used);
+      left       = item -> amount still in the fridge afterwards (items with an amount only).
+    Only fresh/frozen items matter here; pantry staples never need a trip.
+    """
+    have = {h.lower() for h in have}
+    left = {k.lower(): float(v) for k, v in (amounts or {}).items() if v is not None and k.lower() in have}
+    have_of, used = {}, {}
+    order = sorted(servings, key=lambda b: (b[1], MEAL_ORDER.get(batch_window(b), 0), b[0]))
+    for b in order:
+        r, n = recipes[b[0]], servings[b]
+        got, take = set(), {}
+        for i in r.ingredients:
+            k = i.item.lower()
+            if k not in have or shelf.get(i.category) is None:
+                continue
+            need = i.qty_per_serving * n
+            if k not in left:          # no amount given: plenty
+                got.add(k)
+                take[i.item] = need
+            elif left[k] >= need - 1e-9:
+                got.add(k)
+                take[i.item] = need
+                left[k] -= need
+            elif left[k] > 0:          # not enough: use it up, buy the rest
+                take[i.item] = left[k]
+                left[k] = 0.0
+        have_of[b], used[b] = got, take
+    return have_of, used, left
 
 
 @dataclass
@@ -114,6 +156,7 @@ class Scenario:
     pinned: list = field(default_factory=list)  # [{"day": 0, "meal": "dinner", "recipe_id": "r05"}]
     must_include: list = field(default_factory=list)      # recipe ids that must appear at least once
     have_ingredients: list = field(default_factory=list)  # items already in the fridge: no trip needed
+    have_amounts: dict = field(default_factory=dict)  # item -> amount at home (recipe unit); missing = plenty
     cook_windows: list | None = None  # per day {"breakfast": min, "lunch": min, "dinner": min}; None = one budget a day
     seed: int = 0
 
@@ -139,6 +182,14 @@ class Scenario:
             return self.cook_minutes[day]
         return int(self.cook_windows[day].get(window, 0) or 0)
 
+    def counts_amounts(self) -> bool:
+        """True when some fridge item has an amount, so batches share a limited stock."""
+        have = {h.lower() for h in self.have_ingredients}
+        return any(v is not None and k.lower() in have for k, v in (self.have_amounts or {}).items())
+
+    def fridge_split(self, recipes: dict, shelf: dict, servings: dict):
+        return fridge_split(self.have_ingredients, self.have_amounts, recipes, shelf, servings)
+
     def pinned_map(self) -> dict:
         return {(p["day"], p["meal"]): p["recipe_id"] for p in self.pinned}
 
@@ -153,9 +204,10 @@ class Scenario:
         items = [i.item.lower() for i in recipe.ingredients]
         return any(x.lower() in it for x in self.exclude_ingredients for it in items)
 
-    def shop_window(self, recipe: Recipe, cook_day: int, shelf: dict) -> list | None:
-        """Days this batch could be shopped for (None = no shopping, [] = impossible)."""
-        s = perishable_shelf(recipe, shelf, self.have_ingredients)
+    def shop_window(self, recipe: Recipe, cook_day: int, shelf: dict, have=None) -> list | None:
+        """Days this batch could be shopped for (None = no shopping, [] = impossible).
+        `have` overrides the fridge items that cover this batch (see fridge_split)."""
+        s = perishable_shelf(recipe, shelf, self.have_ingredients if have is None else have)
         if s is None:
             return None
         return [t for t in sorted(self.shop_days) if t <= cook_day and cook_day - t <= s]

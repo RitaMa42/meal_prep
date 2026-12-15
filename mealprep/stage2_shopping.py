@@ -6,7 +6,7 @@ Constraint: at most k distinct shopping days, tried for k = lower bound .. max_t
 from __future__ import annotations
 
 from .csp import CSP, backtracking_search
-from .models import MEAL_ORDER, Plan, Scenario, batch_window
+from .models import MEAL_ORDER, Plan, Scenario, batch_servings, batch_window
 from .stage1_meals import min_trips
 
 
@@ -30,10 +30,15 @@ class ShoppingCSP(CSP):
 
 def schedule_shopping(batches, scenario: Scenario, recipes: dict, shelf: dict,
                       mrv=True, forward_checking=True):
-    """Return (batch -> shop_day, stats)."""
+    """Return (batch -> shop_day, stats). `batches` may map batch -> slots, so fridge amounts
+    can be shared by the servings each batch really cooks."""
+    have_of = {}
+    if scenario.counts_amounts():
+        slots = batches if isinstance(batches, dict) else {b: () for b in batches}
+        have_of = scenario.fridge_split(recipes, shelf, batch_servings(slots, recipes))[0]
     windows = {}
     for b in batches:
-        w = scenario.shop_window(recipes[b[0]], b[1], shelf)
+        w = scenario.shop_window(recipes[b[0]], b[1], shelf, have_of.get(b))
         if w is None:
             continue  # pantry-only batch
         if not w:

@@ -60,8 +60,7 @@
      "unit": "ml",
      "category": "pantry"
     }
-   ],
-   "name_zh": "虾仁炒饭"
+   ]
   },
   {
    "id": "r02",
@@ -212,8 +211,7 @@
      "unit": "g",
      "category": "vegetables"
     }
-   ],
-   "name_zh": "西兰花炒牛肉"
+   ]
   },
   {
    "id": "r05",
@@ -323,8 +321,7 @@
      "unit": "g",
      "category": "herbs"
     }
-   ],
-   "name_zh": "麻婆豆腐"
+   ]
   },
   {
    "id": "r07",
@@ -551,8 +548,7 @@
      "unit": "ml",
      "category": "pantry"
     }
-   ],
-   "name_zh": "蛋炒饭"
+   ]
   },
   {
    "id": "r11",
@@ -814,7 +810,6 @@
      "category": "vegetables"
     }
    ],
-   "name_zh": "肉酱面",
    "optional": [
     "ground beef",
     "onion",
@@ -1121,8 +1116,7 @@
      "unit": "ml",
      "category": "pantry"
     }
-   ],
-   "name_zh": "鸡肉炒面"
+   ]
   },
   {
    "id": "r22",
@@ -1265,8 +1259,7 @@
      "unit": "g",
      "category": "vegetables"
     }
-   ],
-   "name_zh": "猪肉水饺"
+   ]
   },
   {
    "id": "r25",
@@ -1637,8 +1630,7 @@
      "unit": "g",
      "category": "herbs"
     }
-   ],
-   "name_zh": "西红柿鸡蛋"
+   ]
   },
   {
    "id": "r32",
@@ -1854,8 +1846,7 @@
      "unit": "g",
      "category": "herbs"
     }
-   ],
-   "name_zh": "西红柿蛋花汤"
+   ]
   },
   {
    "id": "r36",
@@ -2123,8 +2114,7 @@
      "unit": "g",
      "category": "pantry"
     }
-   ],
-   "name_zh": "麻酱凉面"
+   ]
   },
   {
    "id": "r41",
@@ -2199,8 +2189,7 @@
      "unit": "ml",
      "category": "pantry"
     }
-   ],
-   "name_zh": "煎饺"
+   ]
   },
   {
    "id": "r43",
@@ -2254,7 +2243,6 @@
   {
    "id": "r44",
    "name": "Soy-braised chicken legs with rice",
-   "name_zh": "卤鸡腿",
    "protein": "chicken",
    "cuisine": "chinese",
    "meal_types": [
@@ -2319,14 +2307,13 @@
     }
    ],
    "optional": [
-    "hard-boiled eggs (卤蛋)"
+    "hard-boiled eggs"
    ],
    "note": "Hands-on time only; the braise simmers about 40 min on its own."
   },
   {
    "id": "r45",
    "name": "Eggplant and potato rice",
-   "name_zh": "茄子土豆饭",
    "protein": "vegetarian",
    "cuisine": "chinese",
    "meal_types": [
@@ -2386,7 +2373,6 @@
   {
    "id": "r46",
    "name": "Minced pork with century eggs",
-   "name_zh": "肉末皮蛋",
    "protein": "pork",
    "cuisine": "chinese",
    "meal_types": [
@@ -2446,7 +2432,6 @@
   {
    "id": "r47",
    "name": "Garlic choy sum with rice",
-   "name_zh": "清炒菜心",
    "protein": "vegetarian",
    "cuisine": "chinese",
    "meal_types": [
@@ -2500,7 +2485,6 @@
   {
    "id": "r48",
    "name": "Fatty beef rice bowl",
-   "name_zh": "肥牛饭",
    "protein": "beef",
    "cuisine": "chinese",
    "meal_types": [
@@ -2561,7 +2545,6 @@
   {
    "id": "r49",
    "name": "Hot and sour shredded potato with rice",
-   "name_zh": "土豆丝",
    "protein": "vegetarian",
    "cuisine": "chinese",
    "meal_types": [
@@ -2615,7 +2598,6 @@
   {
    "id": "r50",
    "name": "Spicy stir-fried lotus root with rice",
-   "name_zh": "辣炒藕片",
    "protein": "vegetarian",
    "cuisine": "chinese",
    "meal_types": [
@@ -2675,7 +2657,6 @@
   {
    "id": "r51",
    "name": "Sweet and sour pork ribs with rice",
-   "name_zh": "糖醋排骨",
    "protein": "pork",
    "cuisine": "chinese",
    "meal_types": [
@@ -2737,7 +2718,6 @@
   {
    "id": "r52",
    "name": "Fresh chicken soup",
-   "name_zh": "鲜鸡汤",
    "protein": "chicken",
    "cuisine": "chinese",
    "meal_types": [
@@ -2787,7 +2767,6 @@
   {
    "id": "r53",
    "name": "Red three-chop with rice",
-   "name_zh": "红三剁",
    "protein": "beef",
    "cuisine": "chinese",
    "meal_types": [
@@ -2843,7 +2822,6 @@
   {
    "id": "r54",
    "name": "Lamb casserole",
-   "name_zh": "羊肉煲",
    "protein": "lamb",
    "cuisine": "chinese",
    "meal_types": [
@@ -2896,14 +2874,13 @@
     }
    ],
    "optional": [
-    "daikon radish (白萝卜)"
+    "daikon radish"
    ],
    "note": "Hands-on time only; it simmers about an hour."
   },
   {
    "id": "r55",
    "name": "Braised pork trotters",
-   "name_zh": "炖猪蹄",
    "protein": "pork",
    "cuisine": "chinese",
    "meal_types": [
@@ -2950,14 +2927,13 @@
     }
    ],
    "optional": [
-    "soybeans (黄豆), soaked overnight"
+    "soybeans, soaked overnight"
    ],
    "note": "Hands-on time only; it simmers about 90 min."
   },
   {
    "id": "r56",
    "name": "Red-braised pork knuckle",
-   "name_zh": "红烧肘子",
    "protein": "pork",
    "cuisine": "chinese",
    "meal_types": [
@@ -3020,7 +2996,6 @@
   {
    "id": "r57",
    "name": "Spring-water beef shank with rice",
-   "name_zh": "泉水牛肉",
    "protein": "beef",
    "cuisine": "chinese",
    "meal_types": [
@@ -3074,7 +3049,6 @@
   {
    "id": "r58",
    "name": "Di san xian with rice",
-   "name_zh": "地三鲜",
    "protein": "vegetarian",
    "cuisine": "chinese",
    "meal_types": [
@@ -3136,7 +3110,6 @@
   {
    "id": "r59",
    "name": "Potato and carrot curry rice",
-   "name_zh": "咖喱土豆萝卜饭",
    "protein": "vegetarian",
    "cuisine": "japanese",
    "meal_types": [
@@ -3190,13 +3163,12 @@
     }
    ],
    "optional": [
-    "beef chunks (牛肉块)"
+    "beef chunks"
    ]
   },
   {
    "id": "r60",
    "name": "Kung pao chicken with rice",
-   "name_zh": "宫保鸡丁",
    "protein": "chicken",
    "cuisine": "chinese",
    "meal_types": [
@@ -3265,7 +3237,6 @@
   {
    "id": "r61",
    "name": "Shredded pork with green pepper",
-   "name_zh": "青椒肉丝",
    "protein": "pork",
    "cuisine": "chinese",
    "meal_types": [
@@ -3321,7 +3292,6 @@
   {
    "id": "r62",
    "name": "Cola chicken wings with rice",
-   "name_zh": "可乐鸡翅",
    "protein": "chicken",
    "cuisine": "chinese",
    "meal_types": [
@@ -3377,7 +3347,6 @@
   {
    "id": "r63",
    "name": "Tomato beef brisket stew",
-   "name_zh": "番茄牛腩",
    "protein": "beef",
    "cuisine": "chinese",
    "meal_types": [
@@ -3438,7 +3407,6 @@
   {
    "id": "r64",
    "name": "Shrimp and silky scrambled eggs",
-   "name_zh": "虾仁滑蛋",
    "protein": "seafood",
    "cuisine": "chinese",
    "meal_types": [
@@ -3488,7 +3456,6 @@
   {
    "id": "r65",
    "name": "Home-style braised tofu",
-   "name_zh": "家常豆腐",
    "protein": "tofu",
    "cuisine": "chinese",
    "meal_types": [
@@ -3547,7 +3514,6 @@
   {
    "id": "r66",
    "name": "Tea eggs",
-   "name_zh": "茶叶蛋",
    "protein": "eggs",
    "cuisine": "chinese",
    "meal_types": [
@@ -3653,7 +3619,6 @@
   {
    "id": "r68",
    "name": "Oyakodon (chicken and egg rice bowl)",
-   "name_zh": "亲子丼",
    "protein": "chicken",
    "cuisine": "japanese",
    "meal_types": [

@@ -108,7 +108,6 @@ figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:12px;al
 .swapbox .lbl{margin-top:18px}
 .swapbox .alts{list-style:none;padding:0;margin:6px 0 0;border-top:1px solid var(--line)}
 .swapbox input[type=search]{width:100%;margin-top:12px}
-.zh{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;font-size:.82em;color:var(--mute);margin-left:.35em;font-style:normal}
 .opt{display:block;font:400 12px Inter,sans-serif;color:var(--mute);margin-top:2px}
 /* fields */
 .f{border-top:1px solid var(--line)}
@@ -622,8 +621,8 @@ function result(){
   const wk=r.days.map((d,di)=>{
     const used=d.cook.reduce((n,k)=>n+k.minutes,0);
     const li=[...(d.shop.length||d.check?[`<li class="buy"><span class="lbl">Shop</span>${d.shop.map(x=>`<span class="it">${esc(x)}</span>`).join('')}${d.check?`<small class="opt">Check you have: ${esc(d.check.join(', '))}</small>`:''}</li>`]:[]),
-      ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook${k.before?' before '+k.before:''} · ${k.minutes} min</span>${esc(k.name)}${zh(k.zh)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">optional: ${esc(k.optional.join(', '))}</small>`:''}</li>`),
-      ...d.eat.map(m=>`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${m.meal}${swapped(di,m.meal)?' · your swap':''}<i>swap</i></span>${esc(m.name)}${zh(m.zh)}${m.age?`<span class="old">day ${m.age}</span>`:''}</button></li>`)];
+      ...d.cook.map(k=>`<li class="k"><span class="lbl">Cook${k.before?' before '+k.before:''} · ${k.minutes} min</span>${esc(k.name)} ×${k.servings}${(k.optional||[]).length?`<small class="opt">optional: ${esc(k.optional.join(', '))}</small>`:''}</li>`),
+      ...d.eat.map(m=>`<li><button type="button" class="eat" data-swap="${di}" data-meal="${m.meal}" aria-label="Swap ${esc(d.name)} ${m.meal}"><span class="lbl">${m.meal}${swapped(di,m.meal)?' · your swap':''}<i>swap</i></span>${esc(m.name)}${m.age?`<span class="old">day ${m.age}</span>`:''}</button></li>`)];
     return `<article class="wd"><h3>${esc(d.name)}<small>${used}/${d.budget} MIN</small></h3><ul>${li.join('')}</ul></article>`}).join('');
   const shop=r.shopping.map((t,ti)=>`<div class="trip"><h3>${esc(t.title)}</h3>${t.items.map((x,i)=>`<label><input type="checkbox"><span>${esc(x.item)}</span><span class="q">${esc(fmtQ(x.qty,x.unit))}</span></label>`).join('')}</div>`).join('');
   const pm=Math.max(st.min_protein_g||0,...r.nutrition.map(n=>n.protein_g))*1.15,km=Math.max(st.max_kcal||0,...r.nutrition.map(n=>n.kcal))*1.08;
@@ -643,23 +642,21 @@ function result(){
 
 /* dishes */
 const recName=id=>(RECIPES.find(r=>r.id===id)||{name:id}).name;
-const zh=t=>t?` <span class="zh">${esc(t)}</span>`:'';
-const recZh=id=>zh((RECIPES.find(r=>r.id===id)||{}).name_zh);
 function renderHits(){
   const q=$('dq').value.trim().toLowerCase(),picked=new Set(st.picks.map(p=>p.id));
   if(!RECIPES.length){$('hits').innerHTML='<li class="empty">Loading dishes…</li>';return}
   let list=RECIPES.filter(r=>!picked.has(r.id)&&r.meal_types.some(m=>st.meals.includes(m)));
-  if(q)list=list.filter(r=>(r.name+' '+(r.name_zh||'')+' '+r.protein+' '+r.cuisine+' '+r.tags.join(' ')).toLowerCase().includes(q));
+  if(q)list=list.filter(r=>(r.name+' '+r.protein+' '+r.cuisine+' '+r.tags.join(' ')).toLowerCase().includes(q));
   else{const lp=new Set([...st.prefer_proteins,...st.prefer_cuisines]);list=list.filter(r=>lp.has(r.protein)||lp.has(r.cuisine)).concat(list.filter(r=>!(lp.has(r.protein)||lp.has(r.cuisine))))}
   list=list.slice(0,6);
-  $('hits').innerHTML=list.length?list.map(r=>`<li><span>${esc(r.name)}${zh(r.name_zh)}<small>${esc(r.protein)} · ${esc(r.cuisine)} · ${r.active_minutes} min${r.optional?' · optional: '+esc(r.optional.join(', ')):''}</small></span><button type="button" data-add="${esc(r.id)}">Add +</button></li>`).join(''):'<li class="empty">No dish matches that.</li>';
+  $('hits').innerHTML=list.length?list.map(r=>`<li><span>${esc(r.name)}<small>${esc(r.protein)} · ${esc(r.cuisine)} · ${r.active_minutes} min${r.optional?' · optional: '+esc(r.optional.join(', ')):''}</small></span><button type="button" data-add="${esc(r.id)}">Add +</button></li>`).join(''):'<li class="empty">No dish matches that.</li>';
 }
 function renderPicks(){
   if(!st.picks.length){$('picks').innerHTML='<li class="empty">Nothing picked yet.</li>';return}
   const ds=Array.from({length:st.days},(_,i)=>i);
   $('picks').innerHTML=st.picks.map((p,j)=>{
     const r=RECIPES.find(x=>x.id===p.id),ms=(r?r.meal_types:MEALS).filter(m=>st.meals.includes(m)).sort((a,b)=>MEALORD[a]-MEALORD[b]);
-    return `<li data-j="${j}"><span>${esc(recName(p.id))}${recZh(p.id)}</span>
+    return `<li data-j="${j}"><span>${esc(recName(p.id))}</span>
     <select data-pk="day" aria-label="Day"><option value="">any day</option>${ds.map(i=>`<option value="${i}" ${p.day===i?'selected':''}>${dayName(i)}</option>`).join('')}</select>
     <select data-pk="meal" aria-label="Meal" ${p.day==null?'disabled':''}>${ms.map(m=>`<option ${p.meal===m?'selected':''}>${m}</option>`).join('')}</select>
     <button type="button" class="x" data-rmpick="${j}" aria-label="Remove">×</button></li>`}).join('');
@@ -801,8 +798,8 @@ function openSwap(day,meal){
 }
 function renderSwap(dn,meal,q){
   const o=swapRes,box=$('swap');if(!o)return;
-  const opts=o.options.filter(x=>!q||(x.name+' '+(x.zh||'')+' '+x.protein).toLowerCase().includes(q));
-  const row=x=>`<li><span>${esc(x.name)}${zh(x.zh)}<small>${esc(x.protein)} · ${x.minutes} min · ${Math.round(x.kcal)} kcal · ${Math.round(x.protein_g)} g protein</small></span><button type="button" data-pickswap="${esc(x.id)}" data-keeps="${x.keeps?1:0}">Swap in&nbsp;&nbsp;→</button></li>`;
+  const opts=o.options.filter(x=>!q||(x.name+' '+x.protein).toLowerCase().includes(q));
+  const row=x=>`<li><span>${esc(x.name)}<small>${esc(x.protein)} · ${x.minutes} min · ${Math.round(x.kcal)} kcal · ${Math.round(x.protein_g)} g protein</small></span><button type="button" data-pickswap="${esc(x.id)}" data-keeps="${x.keeps?1:0}">Swap in&nbsp;&nbsp;→</button></li>`;
   const keep=opts.filter(x=>x.keeps),move=opts.filter(x=>!x.keeps);
   box.innerHTML=`<div class="swapbox"><div class="sh"><span class="num">${esc(dn)} ${meal} · ${o.options.length} dish${o.options.length==1?'':'es'} fit</span><button type="button" class="x" id="swapx" aria-label="Close">×</button></div>
     ${o.options.length>8?`<input id="swapq" type="search" placeholder="Search these dishes" value="${esc(q)}" aria-label="Search dishes for this meal">`:''}

@@ -37,7 +37,7 @@ def plan_meals(scenario: Scenario, recipes: dict, shelf: dict, mrv: bool = False
         stats["reason"] = "search budget exhausted" if st1.hit_limit else "no plan satisfies all constraints"
         return Plan(name, status="limit" if st1.hit_limit else "no_solution", stats=stats)
 
-    batches = set(meals.values())
+    batches = Plan(name, meals=meals).batches()
     shopping, st2 = schedule_shopping(batches, scenario, recipes, shelf, mrv, forward_checking)
     stats["stage2"] = st2
     stats["seconds"] = time.perf_counter() - t0

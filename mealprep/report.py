@@ -3,29 +3,38 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from .models import Plan, Scenario
+from .models import Plan, Scenario, batch_servings, fridge_split
 from .stage2_shopping import action_timeline
 from .validator import plan_metrics, validate
 
 
-def shopping_list(plan: Plan, recipes: dict, shelf: dict, have=()) -> dict:
+def shopping_list(plan: Plan, recipes: dict, shelf: dict, have=(), amounts=None) -> dict:
     """trip day -> {(item, unit): quantity}; pantry staples are listed under 'pantry',
-    items the user already has under 'have'."""
-    have = {h.lower() for h in have}
+    what comes from the user's fridge under 'have'. With `amounts` (item -> amount at home),
+    only that much comes from the fridge and the rest is bought."""
+    batches = plan.batches()
+    used = fridge_split(have, amounts, recipes, shelf, batch_servings(batches, recipes))[1]
     out: dict = defaultdict(lambda: defaultdict(float))
-    for b, slots in plan.batches().items():
+    for b, slots in batches.items():
         r = recipes[b[0]]
         n = max(len(slots), r.min_servings)
         trip = plan.shopping.get(b)
         for ing in r.ingredients:
+            need = ing.qty_per_serving * n
             if shelf.get(ing.category) is None:
-                key = "pantry"
-            elif ing.item.lower() in have:
-                key = "have"
-            else:
-                key = "pantry" if trip is None else trip
-            out[key][(ing.item, ing.unit)] += ing.qty_per_serving * n
+                out["pantry"][(ing.item, ing.unit)] += need
+                continue
+            got = min(used[b].get(ing.item, 0.0), need)
+            if got > 0:
+                out["have"][(ing.item, ing.unit)] += got
+            if need - got > 1e-9:
+                out["pantry" if trip is None else trip][(ing.item, ing.unit)] += need - got
     return out
+
+
+def fridge_after(plan: Plan, sc: Scenario, recipes: dict, shelf: dict) -> dict:
+    """item -> amount left in the fridge after cooking this plan (items with an amount only)."""
+    return sc.fridge_split(recipes, shelf, batch_servings(plan.batches(), recipes))[2]
 
 
 def nutrition_by_day(plan: Plan, sc: Scenario, recipes: dict) -> dict:
@@ -49,7 +58,7 @@ def format_plan(plan: Plan, sc: Scenario, recipes: dict, shelf: dict) -> str:
         lines += [f"   {a}" for a in actions] or ["   (nothing)"]
 
     lines.append("\n-- Shopping list --")
-    sl = shopping_list(plan, recipes, shelf, sc.have_ingredients)
+    sl = shopping_list(plan, recipes, shelf, sc.have_ingredients, sc.have_amounts)
     extra = [k for k in ("have", "pantry") if k in sl]
     for key in sorted(k for k in sl if k not in ("have", "pantry")) + extra:
         title = {"pantry": "Pantry staples (check you have)", "have": "Already in your fridge"}.get(key) \

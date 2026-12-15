@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 
-from .models import MEAL_ORDER, Plan, Scenario, batch_window, perishable_shelf
+from .models import MEAL_ORDER, Plan, Scenario, batch_servings, batch_window, perishable_shelf
 
 VIOLATION_KINDS = [
     "missing_slot", "unknown_recipe", "meal_type", "excluded", "pinned",
@@ -117,9 +117,13 @@ def validate(plan: Plan, sc: Scenario, recipes: dict, shelf: dict) -> list:
 
     # shopping: bought before cooking, still fresh, within the trip limit
     trips = set()
+    have_of = {}
+    if sc.counts_amounts():
+        known = {b: s for b, s in batches.items() if b[0] in recipes}
+        have_of = sc.fridge_split(recipes, shelf, batch_servings(known, recipes))[0]
     for b in batches:
         r, c = recipes[b[0]], b[1]
-        s = perishable_shelf(r, shelf, sc.have_ingredients)
+        s = perishable_shelf(r, shelf, have_of.get(b, sc.have_ingredients))
         if s is None:
             continue
         t = plan.shopping.get(b)
