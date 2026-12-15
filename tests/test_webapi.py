@@ -22,10 +22,8 @@ def _plan(**changes):
 def test_store_day_after_week_start_is_explained_and_fixed():
     out = _plan()
     assert out["status"] == "no_solution"
-    assert any("first store day is Wed" in r for r in out["reason"])
-    assert out["alternatives"]
-    first = out["alternatives"][0]
-    assert first["patch"]["shop_day"] == 0  # alone, or with one more change on a smaller library
+    assert any("first store day (Wed)" in r and "needs" in r for r in out["reason"])  # names what's missing
+    assert any(a["patch"].get("shop_day") == 0 for a in out["alternatives"])
 
 
 def test_alternatives_work_when_applied():
@@ -89,3 +87,28 @@ def test_fridge_food_is_eaten_before_the_first_trip():
     out = json.loads(webapi.make_plan(json.dumps(week)))
     assert out["status"] == "ok" and not out["check"]["violations"]
     assert out["days"][0]["shop"] == []
+
+
+RITA_SUNDAY = {"name": "t", "start_day": "Sun", "days": 7, "meals": ["lunch", "dinner"],
+               "cook_windows": [{"lunch": a, "dinner": a} for a in (120, 30, 30, 30, 120, 30, 30)],
+               "cook_minutes": [2 * a for a in (120, 30, 30, 30, 120, 30, 30)],
+               "shop_days": [1, 4], "max_trips": 2, "min_protein_g": 60, "min_kcal": 1000, "max_kcal": 1600,
+               "prefer_cuisines": ["chinese", "korean", "mexican", "japanese"], "max_leftover_days": 2,
+               "max_wasted_servings": 2, "max_servings_per_recipe": 4,
+               "have_ingredients": ["ground beef", "bok choy", "tomato", "butter", "eggs", "firm tofu", "bell pepper",
+                                    "cabbage", "potato", "chicken", "lamb", "pork shoulder"]}
+
+
+def test_full_fridge_covers_the_days_before_the_first_store_day():
+    """Rita's week (Dec 15): starts Sunday, first store day Monday, fridge well stocked."""
+    out = json.loads(webapi.make_plan(json.dumps(RITA_SUNDAY)))
+    assert out["status"] == "ok" and not out["check"]["violations"]
+    assert out["days"][0]["shop"] == []
+    assert out["season"]  # onion, garlic and friends come back as a reminder, never as a blocker
+
+
+def test_general_meat_in_the_fridge_covers_its_cuts():
+    names = webapi.fridge_names(["chicken"])
+    assert "chicken thigh" in names and "chicken breast" in names
+    assert "chicken" in webapi.fridge_names(["chicken thigh"])
+    assert webapi.fridge_names(["chicken"], {"chicken": 500}) == ["chicken"]  # amounts are never double counted

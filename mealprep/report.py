@@ -9,7 +9,8 @@ from .validator import plan_metrics, validate
 
 
 def shopping_list(plan: Plan, recipes: dict, shelf: dict, have=(), amounts=None) -> dict:
-    """trip day -> {(item, unit): quantity}; pantry staples are listed under 'pantry',
+    """trip day -> {(item, unit): quantity}; pantry staples are listed under 'pantry', seasonings
+    (onion, garlic, herbs: they never block a plan) under 'season',
     what comes from the user's fridge under 'have'. With `amounts` (item -> amount at home),
     only that much comes from the fridge and the rest is bought."""
     batches = plan.batches()
@@ -22,7 +23,7 @@ def shopping_list(plan: Plan, recipes: dict, shelf: dict, have=(), amounts=None)
         for ing in r.ingredients:
             need = ing.qty_per_serving * n
             if shelf.get(ing.category) is None:
-                out["pantry"][(ing.item, ing.unit)] += need
+                out["season" if ing.category == "seasoning" else "pantry"][(ing.item, ing.unit)] += need
                 continue
             got = min(used[b].get(ing.item, 0.0), need)
             if got > 0:
@@ -59,9 +60,10 @@ def format_plan(plan: Plan, sc: Scenario, recipes: dict, shelf: dict) -> str:
 
     lines.append("\n-- Shopping list --")
     sl = shopping_list(plan, recipes, shelf, sc.have_ingredients, sc.have_amounts)
-    extra = [k for k in ("have", "pantry") if k in sl]
-    for key in sorted(k for k in sl if k not in ("have", "pantry")) + extra:
-        title = {"pantry": "Pantry staples (check you have)", "have": "Already in your fridge"}.get(key) \
+    extra = [k for k in ("have", "pantry", "season") if k in sl]
+    for key in sorted(k for k in sl if k not in ("have", "pantry", "season")) + extra:
+        title = {"pantry": "Pantry staples (check you have)", "have": "Already in your fridge",
+                 "season": "Seasonings (nice to have)"}.get(key) \
             or f"Trip on {sc.day_name(key)}"
         lines.append(title)
         for (item, unit), q in sorted(sl[key].items()):

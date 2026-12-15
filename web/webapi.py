@@ -12,12 +12,39 @@ from mealprep.stage1_meals import MealSelectionCSP
 from mealprep.validator import plan_metrics, validate
 
 import lang
-from diagnose import allowed, explain
+from diagnose import _fits_time, allowed, explain
 from lang import t
 
 RECIPES = load_recipes()
 SHELF = load_shelf_life()
 FIELDS = set(Scenario.__dataclass_fields__)
+
+# "chicken" in the fridge is good for a recipe that asks for chicken thighs, and the other way round.
+CUTS = {
+    "chicken": ["chicken breast", "chicken thigh", "chicken drumsticks", "chicken wings", "bone-in chicken pieces"],
+    "beef": ["beef brisket", "beef shank", "flank steak", "sirloin steak"],
+    "lamb": ["lamb (bone-in pieces)"],
+}
+
+
+def fridge_names(have: list, amounts: dict | None = None) -> list:
+    """The fridge as the planner should read it: a general meat covers its cuts and a cut covers the
+    general meat. Items with an amount are left alone, so one piece of meat is never counted twice."""
+    amounts = amounts or {}
+    out = list(dict.fromkeys(have))
+    low = {h.lower() for h in have if h.lower() not in amounts}
+    for general, cuts in CUTS.items():
+        group = [general] + cuts
+        if any(g in low for g in group):
+            out += [g for g in group if g not in out and g not in amounts]
+    return out
+
+
+def _scenario(raw: dict) -> Scenario:
+    kw = {k: v for k, v in raw.items() if k in FIELDS}
+    if kw.get("have_ingredients"):
+        kw["have_ingredients"] = fridge_names(kw["have_ingredients"], kw.get("have_amounts"))
+    return Scenario(**kw)
 
 
 def recipe_catalog() -> str:
@@ -40,11 +67,60 @@ def _amount(item: str, qty: float, unit: str) -> str:
     return t("{q:g} {u} {i}", "{i} {q:g} {u}", q=q, u=unit, i=item)
 
 
+def _before_first_trip(sc: Scenario):
+    """When the days before the first store day are what breaks the week (a store day on day 1 would fix it),
+    name the dishes the fridge almost covers and exactly what each still needs."""
+    if not sc.shop_days or not sc.max_trips or min(sc.shop_days) == 0:
+        return None
+    if _try(sc, {"shop_days": sorted(set(sc.shop_days) | {0})}, 4_000) is None:
+        return None  # something else is in the way too
+    first = min(sc.shop_days)
+    have = {h.lower() for h in sc.have_ingredients}
+    meals = sorted(sc.meals, key=MEAL_ORDER.get)
+    near = []
+    for r in allowed(sc, RECIPES):
+        ms = [m for m in meals if m in r.meal_types]
+        if not ms or not any(_fits_time(sc, r, 0, m) for m in ms):
+            continue
+        miss = sorted({i.item for i in r.ingredients if SHELF.get(i.category) is not None and i.item.lower() not in have})
+        if 0 < len(miss) <= 2:
+            liked = (r.protein in sc.prefer_proteins) + (r.cuisine in sc.prefer_cuisines)
+            near.append((len(miss), -liked, -r.protein_g, r.id, r, miss))
+    near.sort(key=lambda x: x[:4])
+    near = near[:4]
+    days = lang.names([lang.day(sc, d) for d in range(first)])
+    if not near:
+        why = t("Before your first store day ({f}), {d} must be cooked from your fridge and pantry, and they don't hold enough for that.",
+                "第一次去超市（{f}）之前，{d}只能用冰箱和家里存货做饭，现有的食材不够。", f=lang.day(sc, first), d=days)
+        return why, []
+    lines = [t("{dish} needs {x}", "{dish}还缺{x}", dish=lang.dish(r), x=lang.names([lang.item(i) for i in miss]))
+             for *_, r, miss in near]
+    why = t("Before your first store day ({f}), {d} must be cooked from your fridge and pantry. The closest dishes are each missing a little: {l}.",
+            "第一次去超市（{f}）之前，{d}只能用冰箱和家里存货做饭。最接近的几道菜各差一点：{l}。",
+            f=lang.day(sc, first), d=days, l=t("; ", "；").join(lines))
+    add, seen = [], set()
+    for *_, r, miss in near:
+        if tuple(miss) in seen or len(add) == 2:
+            continue
+        seen.add(tuple(miss))
+        add.append([(t("I have {x} too", "我也有{x}", x=lang.names([lang.item(i) for i in miss])),
+                     {"have_ingredients": list(sc.have_ingredients) + miss}, {"add_have": miss})])
+    ch = {"shop_days": sorted(set(sc.shop_days) | {0})}
+    add.append([(t("Add {d} as a store day", "{d}也去超市", d=lang.day(sc, 0)), ch, {"shop_day": 0})])
+    return why, add
+
+
 def why_not(sc: Scenario, plan) -> tuple[list, list]:
     """Readable reasons for a failed plan, plus suggested changes worked out from them."""
     csp = MealSelectionCSP(replace(sc, must_include=[]), RECIPES, SHELF)
     empty = [s for s in csp.empty_reasons if isinstance(s, tuple)]
     reasons, fixes = explain(sc, RECIPES, SHELF, empty)
+    before = _before_first_trip(sc)
+    if before:
+        why, add = before
+        old = ("Your first store day", "你第一次去超市")
+        reasons = [r for r in reasons if not r.startswith(old)] + [why]
+        fixes = add + fixes
     raw = plan.stats.get("reason")
     if isinstance(raw, dict):  # keep the planner's own words about picked dishes; slots are covered above
         by_name = {r.name: r for r in RECIPES.values()}
@@ -98,7 +174,7 @@ def _fridge_first(plan, sc: Scenario):
 def make_plan(scenario_json: str) -> str:
     raw = json.loads(scenario_json)
     lang.set(raw.get("lang"))
-    sc = Scenario(**{k: v for k, v in raw.items() if k in FIELDS})
+    sc = _scenario(raw)
     try:
         plan = plan_meals(sc, RECIPES, SHELF, time_limit=8.0, node_limit=200_000)
         if plan.status == "ok":
@@ -123,7 +199,7 @@ def make_plan(scenario_json: str) -> str:
     for b in sorted(plan.batches(), key=lambda b: (trip_of(b) is None, trip_of(b) or 0)):
         tr = trip_of(b)
         for ing in RECIPES[b[0]].ingredients:
-            if SHELF.get(ing.category) is None and tr is not None and ing.item not in listed:
+            if SHELF.get(ing.category) is None and ing.category != "seasoning" and tr is not None and ing.item not in listed:
                 listed.add(ing.item)
                 pantry.setdefault(tr, set()).add(ing.item)
     for tr, items in pantry.items():
@@ -140,8 +216,9 @@ def make_plan(scenario_json: str) -> str:
                                "age": d - c})
 
     shop = []
-    for key in sorted(k for k in sl if k not in ("have", "pantry")) + [k for k in ("have", "pantry") if k in sl]:
-        title = {"have": t("From your fridge", "冰箱里已有"), "pantry": t("From the pantry", "家里常备")}.get(key) or lang.day(sc, key)
+    for key in sorted(k for k in sl if k not in ("have", "pantry", "season")) + [k for k in ("have", "pantry", "season") if k in sl]:
+        title = {"have": t("From your fridge", "冰箱里已有"), "pantry": t("From the pantry", "家里常备"),
+                 "season": t("Seasonings, if you're out", "调味料（家里没有再买）")}.get(key) or lang.day(sc, key)
         shop.append({"title": title, "kind": key if isinstance(key, str) else "trip", "items": [
             {"item": lang.item(i), "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl[key].items())]})
 
@@ -150,6 +227,7 @@ def make_plan(scenario_json: str) -> str:
     m = plan_metrics(plan, sc, RECIPES, SHELF)
     return json.dumps({
         "status": "ok", "days": days, "shopping": shop, "nutrition": nutrition,
+        "season": [{"item": lang.item(i), "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl.get("season", {}).items())],
         "fridge": {"left": {k: round(v, 2) for k, v in fridge_after(plan, sc, RECIPES, SHELF).items()}},
         "check": {"violations": [str(x) for x in validate(plan, sc, RECIPES, SHELF)],
                   "wasted": m["wasted_servings"], "trips": m["trips"], "batches": m["batches"],
@@ -365,7 +443,7 @@ def slot_options(request_json: str) -> str:
     req = json.loads(request_json)
     raw = req["scenario"]
     lang.set(raw.get("lang"))
-    sc = Scenario(**{k: v for k, v in raw.items() if k in FIELDS})
+    sc = _scenario(raw)
     slot = (int(req["day"]), req["meal"])
     current = {(int(c["day"]), c["meal"]): c["id"] for c in req.get("current", [])}
     base = [p for p in sc.pinned if (p["day"], p["meal"]) != slot]

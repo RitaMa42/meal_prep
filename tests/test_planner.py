@@ -129,7 +129,7 @@ def test_fridge_items_need_no_trip():
     plan = plan_meals(sc, RECIPES, SHELF)
     assert plan.status == "ok" and validate(plan, sc, RECIPES, SHELF) == []
     sl = shopping_list(plan, RECIPES, SHELF, sc.have_ingredients)
-    bought = {item for key, items in sl.items() if key not in ("have", "pantry") for item, _ in items}
+    bought = {item for key, items in sl.items() if key not in ("have", "pantry", "season") for item, _ in items}
     assert not bought & set(have)
 
 

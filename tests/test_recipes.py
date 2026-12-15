@@ -51,7 +51,9 @@ def test_every_ingredient_reaches_the_shopping_list():
             for c in d["cook"]:
                 for ing in RECIPES[c["id"]].ingredients:
                     assert ing.item in listed, f"{name}: {ing.item} for {c['name']} missing from the shopping list"
-                    if ing.item.lower() not in {h.lower() for h in raw.get("have_ingredients", [])}:
+                    if ing.category == "seasoning":  # never a trip; shown as a reminder note on the plan
+                        assert ing.item in {s["item"] for s in out["season"]}, f"{name}: {ing.item} missing from the note"
+                    elif ing.item.lower() not in {h.lower() for h in raw.get("have_ingredients", [])}:
                         assert ing.item in day_items, f"{name}: {ing.item} for {c['name']} not on any Shop day"
         trips = [g for g in out["shopping"] if g["kind"] == "trip"]
         for g in trips:  # each trip's items show on that day's card, as ingredients with amounts

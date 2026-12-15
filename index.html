@@ -142,6 +142,14 @@ select{text-align:right;padding-right:4px;cursor:pointer}
 html[lang|=zh] em{font-style:normal}
 html[lang|=zh] .hand{font-size:19px}
 .toggles button[data-lang]{text-transform:none}
+.sticky{position:relative;z-index:2;margin:-10px 14px 8px auto;width:min(320px,88%);background:#e6dcbf;color:#2b2a26;padding:22px 24px 18px;transform:rotate(-1.4deg);box-shadow:0 14px 22px -14px rgba(60,45,15,.45);font-family:Caveat,'Segoe Print',cursive}
+.sticky::before{content:'';position:absolute;top:-9px;left:50%;width:78px;height:18px;transform:translateX(-50%) rotate(2.5deg);background:rgba(247,246,243,.7);box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+.sticky b{display:block;font-size:28px;font-weight:600;line-height:1}
+.sticky p{margin:6px 0 0;font-size:20px;line-height:1.15}
+.sticky ul{list-style:none;padding:0;margin:10px 0 4px;columns:2;column-gap:14px;font-size:20px;line-height:1.25}
+.sticky li{break-inside:avoid}.sticky li::before{content:'☐ ';opacity:.6}
+.sticky small{font-size:13px;opacity:.6;margin-left:4px;font-family:Inter,sans-serif}
+html[lang|=zh] .sticky p,html[lang|=zh] .sticky ul{font-size:16px;line-height:1.5}
 .blk{padding:14px 0 4px;border-top:1px solid var(--line)}
 .blk+.blk{margin-top:6px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
@@ -874,6 +882,8 @@ function plan(extra){
   },40);
 }
 $('go').addEventListener('click',plan);
+// seasonings never block a plan; a note on the calendar reminds you to check for them
+const sticky=s=>(s||[]).length?`<aside class="sticky" aria-label="${T('Seasonings to check','要检查的调味料')}"><b>${T('Psst!','悄悄提醒！')}</b><p>${T("This plan works without these, but your food will taste a little sad. Check you have:",'没有它们也能照做，但味道会差一截哦。看看家里有没有：')}</p><ul>${s.map(x=>`<li>${esc(x.item)}<small>${esc(fmtQ(x.qty,x.unit))}</small></li>`).join('')}</ul><p>${T('Out of something? Grab it on your next trip.','缺了哪样，下次去超市顺手带上。')}</p></aside>`:'';
 const fmtQ=(q,u)=>u=='pcs'?`${+q.toFixed(1)}${zh()?' 个':''}`:`${Math.round(q)} ${Un(u)}`;
 function result(){
   const r=last,o=$('res');
@@ -895,7 +905,7 @@ function result(){
   o.innerHTML=`<div class="rh"><div><span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${T('The week, <em>planned</em>.','这一周，<em>排好了</em>。')}</h2></div>
     <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="vw">${T('Week','一周')}</button><button type="button" role="tab" aria-selected="false" data-v="vs">${T('Shopping','购物')}</button><button type="button" role="tab" aria-selected="false" data-v="vn">${T('Nutrition','营养')}</button></div></div>
     <div class="stats"><div><b>${ok?T('All rules met','全部规则都满足'):c.violations.length+T(' issues',' 个问题')}</b><span class="lbl">${T('checked by the validator','由验证器检查')}</span></div><div><b>${two(c.trips)}</b><span class="lbl">${T('grocery trips','次采购')}</span></div><div><b>${two(cooks)}</b><span class="lbl">${T('times cooking','次做饭')}</span></div><div><b>${two(c.wasted)}</b><span class="lbl">${T('wasted servings','份浪费')}</span></div></div>
-    <div class="view on" id="vw"><p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p><div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div><div id="swap"></div></div>
+    <div class="view on" id="vw"><p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p><div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}<div id="swap"></div></div>
     <div class="view" id="vs"><div class="shop">${shop}</div></div>
     <div class="view" id="vn"><div class="nut"><div><p class="lbl">${T('Protein · line is your goal','蛋白质 · 竖线是你的目标')}</p>${bars('protein_g',pm,st.min_protein_g,T(' g',' 克'))}</div><div><p class="lbl">${T('Calories · line is your cap','热量 · 竖线是你的上限')}</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">${T('Nutrition per serving is a rough estimate.','每份的营养只是粗略估计。')}</p></div>
     <div class="acts"><button type="button" id="again">${T('Another plan','换一个计划')}</button>${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="1">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>
@@ -1035,6 +1045,7 @@ function applyPatch(pt){
     if(k==='drop_pick'){st.picks=st.picks.filter(p=>p.id!==v);st.swaps=(st.swaps||[]).filter(p=>p.id!==v)}
     else if(k==='drop_picks'){st.picks=st.picks.filter(p=>!v.includes(p.id));st.swaps=(st.swaps||[]).filter(p=>!v.includes(p.id))}
     else if(k==='shop_day')st.shop[v]=true;
+    else if(k==='add_have')for(const i of v){if(!st.have.includes(i))st.have.push(i)}
     else if(k==='cook_minutes')v.forEach((m,i)=>st.cook_minutes[i]=m);
     else if(k==='cook_windows')v.forEach((w,i)=>Object.assign(st.cook_win[i],w));
     else st[k]=v;
