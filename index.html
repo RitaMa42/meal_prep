@@ -72,6 +72,23 @@ figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:12px;al
 .sketch .wash{fill:var(--wash)}
 .sketch .clay{fill:var(--clay);opacity:.55}
 .s-hero{max-width:340px;justify-self:end;margin-right:6%;margin-bottom:-12px}
+/* home: five pages you swipe or tap through, not one long scroll */
+.leaves{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.leaves::-webkit-scrollbar{display:none}
+.leaf{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100svh - var(--hd) - 150px);display:grid;align-content:center}
+#p0 .leaf .hero-grid{min-height:0}
+.leaf .sec{border:0;padding:0 2px;align-items:center}
+.leaf .sec h2{font-size:clamp(34px,4.6vw,60px)}
+.leaf .sec p{font-size:18px;line-height:1.55}
+.leaf .how li{font-size:20px;padding:14px 0}
+.startbig{display:inline-block;margin-top:clamp(22px,4vh,40px);background:var(--acc);color:#fff;font:400 clamp(22px,2.4vw,30px) 'Bodoni Moda',Didot,serif;letter-spacing:.01em;padding:14px 38px 16px;border-radius:0;transition:background .2s}
+.startbig:hover,.startbig:focus-visible{background:var(--ink)}
+.leaf .txt .startbig{margin-top:18px}
+.dots{display:flex;justify-content:center;gap:10px;padding:12px 0 2px}
+.dots button{width:30px;min-height:28px;position:relative}
+.dots button::after{content:'';position:absolute;left:4px;right:4px;top:50%;border-top:1px solid var(--line)}
+.dots button[aria-current]::after{border-top:2px solid var(--ink);left:0;right:0}
+#p0 .homeacts{margin-top:18px}
 .about{margin-top:0;border-top:1px solid var(--line)}
 #p0 .hero-grid{min-height:calc(100svh - var(--hd) - 96px);align-items:center;align-content:center;padding:2vh 0}
 #p0 .hero-grid .s-hero{align-self:center;margin-bottom:0}
@@ -171,6 +188,11 @@ html[lang|=zh] .sticky p,html[lang|=zh] .sticky ul{font-size:16px;line-height:1.
 .empty{color:var(--mute);font-size:14px;padding:10px 0}
 .fridge{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:2px 6px;padding:8px 0 14px}
 .food{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;color:var(--mute);font-size:12.5px;line-height:1.2;text-align:center;min-height:84px;border-bottom:1px solid transparent}
+.ownadd{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.ownadd .nm{font:400 18px 'Bodoni Moda',serif}.ownadd .nm small{display:block;font:400 12px Inter,sans-serif;color:var(--mute)}.ownadd select{font-size:13px;min-height:32px;width:auto}
+.ownadd button{font:500 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;min-height:36px}
+@media(max-width:560px){.ownadd{grid-template-columns:1fr 1fr}.ownadd .nm{grid-column:1/-1}.ownadd button{grid-column:1/-1;justify-self:start}}
+.ownf{position:relative;display:grid}.ownf .x{position:absolute;top:2px;right:4px;font-size:15px;color:var(--mute);min-height:0;line-height:1}
 .food svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .food[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .food[aria-pressed=true] span::after{content:' ✓';color:var(--acc)}
@@ -391,11 +413,14 @@ details.buy>div{padding-top:4px}
 </header>
 
 <main>
-<!-- 00 landing -->
+<!-- 00 landing: a few pages you turn, Start on the first -->
 <section class="page" id="p0" data-name="start">
+  <div class="leaves" id="leaves">
+  <div class="leaf">
   <div class="grid hero-grid">
     <div>
       <h1 class="hero">Cook less.<br><em>Eat well</em><br>all week.</h1>
+      <button type="button" class="startbig" data-go="1">Start&nbsp;&nbsp;→</button>
       <div class="homeacts"><button type="button" class="lnkb" id="sameWk" hidden></button><button type="button" class="lnkb" id="todayWk" data-fromtoday hidden></button><button type="button" class="lnkb" id="myPlans" data-go="11" hidden></button></div>
       <div class="kcard" data-kcard></div>
     </div>
@@ -416,15 +441,13 @@ details.buy>div{padding-top:4px}
       <figcaption><span class="hand">Pots out, music on.</span></figcaption>
     </figure>
   </div>
-  <blockquote class="pull"><p>Tell it when you have time to cook and when you can get to a store. It decides what to make, when to eat the leftovers, and what to buy, keeping every meal safe and fresh.</p></blockquote>
-
-  <div class="about">
+  </div>
+  <div class="leaf">
     <article class="sec">
       <span class="num">I — Why this exists</span>
       <div class="txt">
         <h2>Busy days shouldn't mean <em>bad food</em>.</h2>
-        <p>Students and people with full workdays have little time to cook on some days and more on others. Without a car, trips to the store are few. Fresh food spoils in a few days, cooked leftovers last only a few more, and most recipes feed four to six people. So the easy answer is delivery, instant noodles, or skipping a meal.</p>
-        <p>Prep. turns that into a small plan you can trust: cook a few times, shop once or twice, and still have a proper meal on the busiest day.</p>
+        <p>Cook a few times, shop once or twice, and still eat well on your busiest day.</p>
       </div>
       <figure class="sketch s-right">
         <svg viewBox="0 0 240 220" role="img" aria-label="Ink sketch of a chair by a window in soft light">
@@ -439,17 +462,17 @@ details.buy>div{padding-top:4px}
         </svg>
       </figure>
     </article>
-
+  </div>
+  <div class="leaf">
     <article class="sec">
       <span class="num">II — How it works</span>
       <div class="txt">
-        <h2>You set the week. <em>It does the math.</em></h2>
+        <h2>You pick the food. <em>It does the math.</em></h2>
         <ol class="how">
-          <li><span><b>Tell it your week.</b> The minutes you have before each meal, the days you can reach a store, your protein and calorie targets, and what you'd rather skip.</span></li>
-          <li><span><b>It plans every meal.</b> What to cook and when, which leftovers to eat on which day, and the fewest grocery trips that keep everything fresh.</span></li>
-          <li><span><b>You cook, then eat well.</b> A short shopping list, a day-by-day timeline, and nothing left to waste.</span></li>
+          <li><span><b>Pick what you love.</b></span></li>
+          <li><span><b>Tell it your week.</b></span></li>
+          <li><span><b>Cook, shop, eat well.</b></span></li>
         </ol>
-        <p class="hand">If a week can't work, it tells you why and what to change.</p>
       </div>
       <figure class="sketch s-left">
         <svg viewBox="0 0 240 220" role="img" aria-label="Ink sketch of a small table with a bowl, a plate and a glass of wine">
@@ -468,13 +491,13 @@ details.buy>div{padding-top:4px}
         </svg>
       </figure>
     </article>
-
+  </div>
+  <div class="leaf">
     <article class="sec">
       <span class="num">III — Why eat well</span>
       <div class="txt">
         <h2>Small meals, <em>every day</em>, add up.</h2>
-        <p>Enough protein keeps you full and helps you recover from long days. Steady meals mean steadier energy than a late takeaway or a skipped lunch. Cooking at home usually means more vegetables, less salt and less sugar, and it costs less than delivery.</p>
-        <p>Each day in your plan is checked against your own protein and calorie targets, so eating well doesn't take extra thought.</p>
+        <p>Every day is checked against your own protein and calorie targets.</p>
       </div>
       <figure class="sketch s-right low">
         <svg viewBox="0 0 240 220" role="img" aria-label="Ink sketch of a branch in a clay vase with a fallen leaf">
@@ -492,26 +515,60 @@ details.buy>div{padding-top:4px}
         </svg>
       </figure>
     </article>
-
+  </div>
+  <div class="leaf">
     <article class="sec">
       <span class="num">IV — Under the hood</span>
       <div class="txt">
         <h2>A planner that <em>checks its work</em>.</h2>
-        <p>Prep. began as a university project on AI planning. Your week is solved as a constraint satisfaction problem: every meal is a choice, and every rule (time, freshness, leftover safety, trips, nutrition) is a constraint. A second stage picks the fewest grocery trips, and an independent validator re-checks every plan before you see it.</p>
-        <p>In tests it found valid plans in milliseconds and proved impossible weeks impossible, more reliably than a simple greedy planner or a general chatbot. Everything runs in your browser, and nothing you enter leaves your device.</p>
+        <p>Built from a university project on AI planning. It finds your week in milliseconds, or tells you why none fits.</p>
         <p><a class="lnk" href="https://github.com/RitaMa42/meal_prep">Read the code on GitHub&nbsp;&nbsp;↗</a></p>
+        <button type="button" class="startbig" data-go="1">Start&nbsp;&nbsp;→</button>
       </div>
     </article>
+  </div>
+  </div>
+  <nav class="dots" id="dots" aria-label="Home pages"><button type="button" data-leaf="0" aria-label="1" aria-current="true"></button><button type="button" data-leaf="1" aria-label="2"></button><button type="button" data-leaf="2" aria-label="3"></button><button type="button" data-leaf="3" aria-label="4"></button><button type="button" data-leaf="4" aria-label="5"></button></nav>
+</section>
 
-    <p class="close"><span class="hand">Ready when you are.</span></p>
+<!-- 01 taste (what you want to eat comes first) -->
+<section class="page step" id="p3" data-name="taste">
+  <div class="grid">
+    <div>
+      <span class="num">01 — Your taste</span>
+      <h2 class="ttl">What do you <em>love</em>, and what's off the table?</h2>
+      <p class="hand note">Tap once to love, or use the second list to skip.</p>
+    </div>
+    <div>
+      <div class="blk"><span class="lbl">I love · protein</span><div class="toggles" id="prefP"></div></div>
+      <div class="blk"><span class="lbl">I love · cuisine</span><div class="toggles" id="prefC"></div></div>
+      <div class="blk"><span class="lbl">Skip · protein</span><div class="toggles skip" id="skipP"></div></div>
+      <div class="blk"><span class="lbl">Skip · kind of dish</span><div class="toggles skip" id="skipT"></div></div>
+      <div class="blk"><span class="lbl">Skip · ingredients</span><div style="padding:6px 0 10px"><input id="skipI" type="text" placeholder="peanut, mushroom" aria-label="Ingredients to skip"></div></div>
+    </div>
   </div>
 </section>
 
-<!-- 01 week -->
+<!-- 02 dishes -->
+<section class="page step" id="p4" data-name="dishes">
+  <div class="grid">
+    <div>
+      <span class="num">02 — Your dishes</span>
+      <h2 class="ttl">Anything you're <em>craving</em>?</h2>
+      <p class="hand note">Optional. Skip it and you'll be surprised.</p>
+    </div>
+    <div>
+      <div class="blk"><span class="lbl">Find a dish</span><div style="padding:6px 0 4px"><input id="dq" type="text" placeholder="salmon, curry, oats…" aria-label="Search dishes"></div><ul class="hits" id="hits"></ul></div>
+      <div class="blk"><div class="blkh"><span class="lbl">On the table this week</span></div><ul class="picks" id="picks"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 week -->
 <section class="page step" id="p1" data-name="week">
   <div class="grid">
     <div>
-      <span class="num">01 — Your week</span>
+      <span class="num">03 — Your week</span>
       <h2 class="ttl">When can you <em>cook</em>?</h2>
       <p class="hand note">Tap each day to say how busy it is (hold it for exact minutes), and tick the days you can get to a store!</p>
     </div>
@@ -527,11 +584,11 @@ details.buy>div{padding-top:4px}
   </div>
 </section>
 
-<!-- 02 targets -->
+<!-- 04 targets -->
 <section class="page step" id="p2" data-name="targets">
   <div class="grid">
     <div>
-      <span class="num">02 — Your targets</span>
+      <span class="num">04 — Your targets</span>
       <h2 class="ttl">What should a day <em>give</em> you?</h2>
       <p class="hand note">Daily minimums and limits.</p>
     </div>
@@ -549,39 +606,6 @@ details.buy>div{padding-top:4px}
         <div class="fr"><span class="lbl">Most servings of one dish</span><span><input id="maxser" type="number" min="1" max="21" aria-label="Most servings of one dish"></span></div>
         <div class="fr"><span class="lbl">Same dish per day, max</span><span><input id="perday" type="number" min="1" max="3" aria-label="Same dish per day"></span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 taste -->
-<section class="page step" id="p3" data-name="taste">
-  <div class="grid">
-    <div>
-      <span class="num">03 — Your taste</span>
-      <h2 class="ttl">What do you <em>love</em>, and what's off the table?</h2>
-      <p class="hand note">Tap once to love, or use the second list to skip.</p>
-    </div>
-    <div>
-      <div class="blk"><span class="lbl">I love · protein</span><div class="toggles" id="prefP"></div></div>
-      <div class="blk"><span class="lbl">I love · cuisine</span><div class="toggles" id="prefC"></div></div>
-      <div class="blk"><span class="lbl">Skip · protein</span><div class="toggles skip" id="skipP"></div></div>
-      <div class="blk"><span class="lbl">Skip · kind of dish</span><div class="toggles skip" id="skipT"></div></div>
-      <div class="blk"><span class="lbl">Skip · ingredients</span><div style="padding:6px 0 10px"><input id="skipI" type="text" placeholder="peanut, mushroom" aria-label="Ingredients to skip"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 dishes -->
-<section class="page step" id="p4" data-name="dishes">
-  <div class="grid">
-    <div>
-      <span class="num">04 — Your dishes</span>
-      <h2 class="ttl">Anything you're <em>craving</em>?</h2>
-      <p class="hand note">Optional. Skip it and you'll be surprised.</p>
-    </div>
-    <div>
-      <div class="blk"><span class="lbl">Find a dish</span><div style="padding:6px 0 4px"><input id="dq" type="text" placeholder="salmon, curry, oats…" aria-label="Search dishes"></div><ul class="hits" id="hits"></ul></div>
-      <div class="blk"><div class="blkh"><span class="lbl">On the table this week</span></div><ul class="picks" id="picks"></ul></div>
     </div>
   </div>
 </section>
@@ -699,10 +723,10 @@ const MEALS=['breakfast','lunch','dinner'];
 const PROTS=['chicken','beef','pork','lamb','turkey','seafood','tofu','eggs','vegetarian'];
 const CUIS=['chinese','japanese','korean','thai','indian','italian','mexican','mediterranean','american'];
 const TAGS=['soup','spicy','curry','pasta','noodles','rice','salad','stew','wrap','oven','cold','bowl'];
-const PAGES=['start','week','targets','taste','dishes','review','plan','fridge','inside','me','recipes','plans'];
-const STEPS=7,REVIEW=PAGES.indexOf('review'),PLAN=PAGES.indexOf('plan'),FRIDGE=PAGES.indexOf('fridge'),INSIDE=PAGES.indexOf('inside'),ME=PAGES.indexOf('me'),BOOK=PAGES.indexOf('recipes'),PLANS=PAGES.indexOf('plans');
+const PAGES=['start','taste','dishes','week','targets','review','plan','fridge','inside','me','recipes','plans'];
+const STEPS=7,REVIEW=PAGES.indexOf('review'),PLAN=PAGES.indexOf('plan'),FRIDGE=PAGES.indexOf('fridge'),INSIDE=PAGES.indexOf('inside'),ME=PAGES.indexOf('me'),BOOK=PAGES.indexOf('recipes'),PLANS=PAGES.indexOf('plans'),TASTE=PAGES.indexOf('taste'),DISHES=PAGES.indexOf('dishes'),WEEK=PAGES.indexOf('week'),TARGETS=PAGES.indexOf('targets');
 const KEY='mealprep.week.v1',PKEY='mealprep.page.v1';
-const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:999,lunch:999,dinner:999},{breakfast:10,lunch:20,dinner:30},{breakfast:10,lunch:20,dinner:30}],dayp:['normal','busy','normal','busy','cook','normal','normal'],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:[],prefer_cuisines:[],exclude_proteins:[],exclude_tags:[],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0,mine:[],pool:'both',plans:[]};
+const DEF={start_day:'Mon',days:5,meals:['lunch','dinner'],cook_minutes:[60,30,60,30,90,60,60],cook_win:[{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:10,lunch:20,dinner:30},{breakfast:5,lunch:10,dinner:15},{breakfast:999,lunch:999,dinner:999},{breakfast:10,lunch:20,dinner:30},{breakfast:10,lunch:20,dinner:30}],dayp:['normal','busy','normal','busy','cook','normal','normal'],shop:[true,false,true,false,true,false,false],max_trips:2,min_protein_g:70,min_kcal:1000,max_kcal:1600,prefer_proteins:[],prefer_cuisines:[],exclude_proteins:[],exclude_tags:[],exclude_ingredients:'',picks:[],have:[],pinned:[],max_leftover_days:3,max_wasted_servings:1,max_servings_per_recipe:4,max_same_recipe_per_day:1,seed:0,mine:[],pool:'both',plans:[],custom:[]};
 DEF.amounts={};DEF.frozen=[];DEF.famounts={};
 const AV={
  look:['woman','man','nonbinary'],
@@ -905,14 +929,14 @@ function review(){
   const cook=Array.from({length:st.days},(_,i)=>`${dayLbl(i)} `+planned().map(m=>st.cook_win[i][m]||0).join('/')).join(' · ');
   const meals=planned().map(Wd);
   const rows=[
-    [T('Week','一周'),T(`${st.days} days from ${FULL[st.start_day]}, ${list(meals)}`,`从${Wd(FULL[st.start_day])}起 ${st.days} 天，${list(meals)}`),1],
-    [T('Cooking','做饭'),cook+T(' min (',' 分钟（')+meals.join(' / ')+T(')','）'),1],
-    [T('Shopping','采购'),(st.max_trips?T(`${shopDays.length?list(shopDays):'any day'}; at most ${st.max_trips} trip${st.max_trips==1?'':'s'}`,`${shopDays.length?list(shopDays):'哪天都行'}；最多 ${st.max_trips} 次`):T('no shopping this week','这周不采购')),1],
-    [T('Each day','每天'),T(`${st.min_protein_g} g protein or more, ${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} kcal`,`蛋白质至少 ${st.min_protein_g} 克，${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} 千卡`),2],
-    [T('Rules','规则'),T(`leftovers within ${st.max_leftover_days} days, waste ≤ ${st.max_wasted_servings}${st.max_servings_per_recipe?', one dish ≤ '+st.max_servings_per_recipe+' servings':''}`,`剩菜 ${st.max_leftover_days} 天内吃完，浪费 ≤ ${st.max_wasted_servings} 份${st.max_servings_per_recipe?'，一道菜 ≤ '+st.max_servings_per_recipe+' 份':''}`),2],
-    [T('Love','爱吃'),list([...st.prefer_proteins,...st.prefer_cuisines].map(Wd)),3],
-    [T('Skip','不吃'),list([...st.exclude_proteins,...st.exclude_tags].map(Wd).concat(st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean))),3],
-    [T('Dishes','菜'),list(st.picks.map(p=>recName(p.id)+(p.day!=null?T(` (${dayLbl(p.day)} ${p.meal})`,`（${dayLbl(p.day)}${Wd(p.meal)}）`):''))),4],
+    [T('Week','一周'),T(`${st.days} days from ${FULL[st.start_day]}, ${list(meals)}`,`从${Wd(FULL[st.start_day])}起 ${st.days} 天，${list(meals)}`),WEEK],
+    [T('Cooking','做饭'),cook+T(' min (',' 分钟（')+meals.join(' / ')+T(')','）'),WEEK],
+    [T('Shopping','采购'),(st.max_trips?T(`${shopDays.length?list(shopDays):'any day'}; at most ${st.max_trips} trip${st.max_trips==1?'':'s'}`,`${shopDays.length?list(shopDays):'哪天都行'}；最多 ${st.max_trips} 次`):T('no shopping this week','这周不采购')),WEEK],
+    [T('Each day','每天'),T(`${st.min_protein_g} g protein or more, ${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} kcal`,`蛋白质至少 ${st.min_protein_g} 克，${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} 千卡`),TARGETS],
+    [T('Rules','规则'),T(`leftovers within ${st.max_leftover_days} days, waste ≤ ${st.max_wasted_servings}${st.max_servings_per_recipe?', one dish ≤ '+st.max_servings_per_recipe+' servings':''}`,`剩菜 ${st.max_leftover_days} 天内吃完，浪费 ≤ ${st.max_wasted_servings} 份${st.max_servings_per_recipe?'，一道菜 ≤ '+st.max_servings_per_recipe+' 份':''}`),TARGETS],
+    [T('Love','爱吃'),list([...st.prefer_proteins,...st.prefer_cuisines].map(Wd)),TASTE],
+    [T('Skip','不吃'),list([...st.exclude_proteins,...st.exclude_tags].map(Wd).concat(st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean))),TASTE],
+    [T('Dishes','菜'),list(st.picks.map(p=>recName(p.id)+(p.day!=null?T(` (${dayLbl(p.day)} ${p.meal})`,`（${dayLbl(p.day)}${Wd(p.meal)}）`):''))),DISHES],
     [T('Fridge','冷藏室'),list(st.have.map(i=>baseN(i)+amtText(i,'fridge'))),FRIDGE],[T('Freezer','冷冻室'),list(st.frozen.map(i=>baseN(i)+amtText(i,'freezer'))),FRIDGE]];
   $('rv').innerHTML=rows.map(([k,v,p])=>`<div><dt class="lbl">${k}</dt><dd>${esc(v)}</dd><button type="button" data-go="${p}">${T('Edit','修改')}</button></div>`).join('');
 }
@@ -924,7 +948,7 @@ function show(i,push){
   const back=i<cur;cur=i;
   document.querySelectorAll('.page').forEach((p,j)=>{p.classList.toggle('on',j===i);p.classList.toggle('back',j===i&&back)});
   if(i===REVIEW)review();
-  if(i===4){renderHits();renderPicks()}
+  if(i===DISHES){renderHits();renderPicks()}
   if(i===FRIDGE)renderFridgeArt();
   if(i===0||i===FRIDGE){renderSame();renderKitchen()}
   if(i===INSIDE){$('iq').value='';renderInside()}
@@ -977,7 +1001,7 @@ function pins(extra){
 function plan(extra){
   if(!py)return;
   lastExtra=extra;viewing=null;waitExtra=undefined;
-  if(!st.meals.length){last={status:'error',reason:[T('Pick at least one meal to plan on page 01.','请在第 01 页至少选一餐。')]};result();show(PLAN,true);return}
+  if(!st.meals.length){last={status:'error',reason:[T('Pick at least one meal to plan on page 03.','请在第 03 页至少选一餐。')]};result();show(PLAN,true);return}
   $('go').disabled=true;$('go').innerHTML=T('Planning…','规划中…');syncNext();
   setTimeout(()=>{
     try{const sc=scenario();if(Array.isArray(extra))sc.pinned=pins(extra);last=JSON.parse(py.globals.get('make_plan')(JSON.stringify(sc)))}catch(err){last={status:'error',reason:[String(err.message||err).split('\n').filter(Boolean).pop()]}}
@@ -996,7 +1020,7 @@ function result(){
   const v=viewing,r=v?{...v.plan,status:'ok'}:last,o=$('res');
   if(r.status!=='ok'){
     const why=(r.reason||[]).filter(x=>x!='no plan satisfies all constraints').map(x=>`<li>${esc(x)}</li>`).join('');
-    o.innerHTML=`<span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${r.status=='error'?T('Something needs <em>a fix</em>.','有地方<em>需要改</em>。'):r.status=='limit'?T('This week took <em>too long</em>.','这一周<em>算得太久</em>了。'):T('No week fits <em>every</em> rule.','没有一周能满足<em>所有</em>规则。')}</h2><div class="fail" style="margin-top:24px">${why?`<ul>${why}</ul>`:''}${(r.alternatives||[]).length?`<p class="lbl" style="margin-top:22px">${T('Closest weeks that work','最接近的可行方案')}</p><ul class="alts">${r.alternatives.map((a,k)=>`<li><span>${esc(a.label)}<small>${T(`${two(a.trips)} trip${a.trips==1?'':'s'} · ${two(a.batches)} times cooking`,`采购 ${two(a.trips)} 次 · 做饭 ${two(a.batches)} 次`)}</small></span><button type="button" data-alt="${k}">${T('Use this&nbsp;&nbsp;→','用这个&nbsp;&nbsp;→')}</button></li>`).join('')}</ul>`:`<p class="hand">${T('Try more minutes on a busy day, one more trip or store day, a lower target, fewer skips, or fewer dish picks.','试试给忙的那天多留点时间、多一次采购或多一个超市日、降低目标、少排除一些，或少选几道菜。')}</p>`}<div class="acts"><button type="button" data-go="1">${T('Change my week','改我的一周')}</button><button type="button" data-go="2">${T('Change targets','改目标')}</button><button type="button" data-go="4">${T('Change dishes','改菜')}</button></div></div>`;
+    o.innerHTML=`<span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${r.status=='error'?T('Something needs <em>a fix</em>.','有地方<em>需要改</em>。'):r.status=='limit'?T('This week took <em>too long</em>.','这一周<em>算得太久</em>了。'):T('No week fits <em>every</em> rule.','没有一周能满足<em>所有</em>规则。')}</h2><div class="fail" style="margin-top:24px">${why?`<ul>${why}</ul>`:''}${(r.alternatives||[]).length?`<p class="lbl" style="margin-top:22px">${T('Closest weeks that work','最接近的可行方案')}</p><ul class="alts">${r.alternatives.map((a,k)=>`<li><span>${esc(a.label)}<small>${T(`${two(a.trips)} trip${a.trips==1?'':'s'} · ${two(a.batches)} times cooking`,`采购 ${two(a.trips)} 次 · 做饭 ${two(a.batches)} 次`)}</small></span><button type="button" data-alt="${k}">${T('Use this&nbsp;&nbsp;→','用这个&nbsp;&nbsp;→')}</button></li>`).join('')}</ul>`:`<p class="hand">${T('Try more minutes on a busy day, one more trip or store day, a lower target, fewer skips, or fewer dish picks.','试试给忙的那天多留点时间、多一次采购或多一个超市日、降低目标、少排除一些，或少选几道菜。')}</p>`}<div class="acts"><button type="button" data-go="${WEEK}">${T('Change my week','改我的一周')}</button><button type="button" data-go="${TARGETS}">${T('Change targets','改目标')}</button><button type="button" data-go="${DISHES}">${T('Change dishes','改菜')}</button></div></div>`;
     return;
   }
   const c=r.check,ok=!c.violations.length,cooks=r.days.reduce((n,d)=>n+d.cook.length,0);
@@ -1015,7 +1039,7 @@ function result(){
     <div class="view on" id="vw">${v?'':`<p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p>`}<div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}${r.variety?`<p class="hand note">${esc(r.variety)}</p>`:''}<div id="swap"></div></div>
     <div class="view" id="vs"><div class="shop">${shop}</div></div>
     <div class="view" id="vn"><div class="nut"><div><p class="lbl">${T('Protein · line is your goal','蛋白质 · 竖线是你的目标')}</p>${bars('protein_g',pm,st.min_protein_g,T(' g',' 克'))}</div><div><p class="lbl">${T('Calories · line is your cap','热量 · 竖线是你的上限')}</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">${T('Nutrition per serving is a rough estimate.','每份的营养只是粗略估计。')}</p></div>
-    ${v?`<div class="acts"><button type="button" data-pagain="${esc(v.id)}">${T('Cook it again','再做一遍')}</button><button type="button" data-pnew="${esc(v.id)}">${T('Same settings, new dishes','同样设置，换新菜')}</button><button type="button" data-go="${PLANS}">${T('All my plans','我的所有计划')}</button>${last?`<button type="button" data-pcur>${T('Back to my current plan','回到现在的计划')}</button>`:''}</div>`:`<div class="acts">${saveBtn(r)}<button type="button" id="again">${T('Another plan','换一个计划')}</button>${canReplan()?`<button type="button" id="fromToday" data-fromtoday>${T('Plan from today','从今天重新排')}</button>`:''}${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="1">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>`}
+    ${v?`<div class="acts"><button type="button" data-pagain="${esc(v.id)}">${T('Cook it again','再做一遍')}</button><button type="button" data-pnew="${esc(v.id)}">${T('Same settings, new dishes','同样设置，换新菜')}</button><button type="button" data-go="${PLANS}">${T('All my plans','我的所有计划')}</button>${last?`<button type="button" data-pcur>${T('Back to my current plan','回到现在的计划')}</button>`:''}</div>`:`<div class="acts">${saveBtn(r)}<button type="button" id="again">${T('Another plan','换一个计划')}</button>${canReplan()?`<button type="button" id="fromToday" data-fromtoday>${T('Plan from today','从今天重新排')}</button>`:''}${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="${WEEK}">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>`}
     <p class="lbl" style="margin-top:18px">${T(`Planned in ${c.seconds}s · ${c.nodes} search steps`,`用时 ${c.seconds} 秒 · 搜索 ${c.nodes} 步`)}</p>`;
   if(v){ok||o.insertAdjacentHTML('beforeend',`<ul class="fail">${c.violations.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);return}
   $('again').addEventListener('click',()=>{st.avoid=[...new Set(r.days.flatMap(d=>d.cook.map(k=>k.id)))];st.seed=(st.seed||0)+1;save();plan()});
@@ -1142,7 +1166,7 @@ async function loadData(){
   try{ZH=await fetch('web/zh.json',{cache:'no-cache'}).then(x=>x.json())}catch(e){}
   if(zh())applyLang();
   indexItems();
-  if(cur===4){renderHits();renderPicks()}if(cur===INSIDE)renderInside();if(cur===FRIDGE)renderFridgeArt();if(cur===REVIEW)review();if(cur===BOOK)renderBook();
+  if(cur===DISHES){renderHits();renderPicks()}if(cur===INSIDE)renderInside();if(cur===FRIDGE)renderFridgeArt();if(cur===REVIEW)review();if(cur===BOOK)renderBook();
   renderKitchen();
 }
 document.addEventListener('click',e=>{
@@ -1389,7 +1413,7 @@ function amountsBase(){  // both sides together; an item with no amount on eithe
 const haveAll=()=>[...new Set([...st.have,...st.frozen])];
 const amtText=(i,s)=>{const a=box(s).amt[i];return a&&a.q!==''&&a.q!=null?` ${a.q} ${Un(a.u||UNIT[i]||'')}`:''};
 function renderInside(){
-  const fz=side==='freezer',b=box(side);
+  const fz=side==='freezer',b=box(side);ownItems();
   $('other').textContent=fz?T('Open the fridge →','打开冷藏室 →'):T('Open the freezer →','打开冷冻室 →');
   if(!RECIPES.length){$('inList').innerHTML=`<li class="empty">${T('Loading…','加载中…')}</li>`;$('inGrid').innerHTML='';return}
   $('inC').textContent=`${T(`In the ${fz?'freezer':'fridge'}`,fz?'冷冻室里':'冷藏室里')} · ${b.list.length}`;
@@ -1403,7 +1427,7 @@ function renderInside(){
 function renderInGrid(){
   const q=($('iq').value||'').trim().toLowerCase(),have=new Set(box(side).list);
   const hit=i=>!q||(i+' '+shown(i,side)+' '+((ZH.item||{})[i]||'')).toLowerCase().includes(q);
-  const items=Object.keys(CAT).filter(i=>!HIDE.has(i)&&!INMEAT.has(i)&&hit(i));
+  const own=ownItems(),items=Object.keys(CAT).filter(i=>!HIDE.has(i)&&!INMEAT.has(i)&&!own[i]&&hit(i));
   const btn=i=>`<button type="button" class="food" data-food="${esc(i)}" aria-pressed="${have.has(i)}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span>${esc(baseN(i))}</span></button>`;
   const sort=a=>a.sort((x,y)=>baseN(x).localeCompare(baseN(y),zh()?'zh-CN':'en'));
   // meats: one row per animal, tap to see its cuts
@@ -1411,11 +1435,50 @@ function renderInGrid(){
     const c=cuts.filter(hit);if(!c.length&&!(q&&(en+' '+cn).toLowerCase().includes(q)))return'';
     const n=cuts.filter(i=>have.has(i)).length,open=openMeat.has(k)||!!q;
     return `<div class="meat"><button type="button" data-meat="${k}" aria-expanded="${open}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[MEATICON[k]]||FALLBACK}</svg><span>${T(en,cn)}</span>${n?`<small>${n} ${T('in here','已选')}</small>`:''}<i>${open?'−':'+'}</i></button>${open?`<div class="fridge">${(c.length?c:cuts).map(btn).join('')}</div>`:''}</div>`}).join('');
-  $('inGrid').innerHTML=GROUPS.map(([title,cats])=>{
+  const mineI=sort(Object.keys(own).filter(hit)),mineB=mineI.length?`<div class="blk"><span class="lbl">${T('Your own','自己加的')}</span><div class="fridge">${mineI.map(i=>own[i].custom?`<span class="ownf">${btn(i)}<button type="button" class="x" data-owndel="${esc(i)}" aria-label="${T('Forget','删掉')} ${esc(i)}">×</button></span>`:btn(i)).join('')}</div></div>`:'';
+  $('inGrid').innerHTML=addOwnRow(q,own)+mineB+GROUPS.map(([title,cats])=>{
     const its=sort(items.filter(i=>cats.includes(CAT[i])));const m=title==='Meat & fish'?meats:'';if(!its.length&&!m)return'';
     return `<div class="blk"><span class="lbl">${T(title,GZH[title]||title)}</span>${m}${its.length?`<div class="fridge">${its.map(btn).join('')}</div>`:''}</div>`}).join('')
-    ||`<p class="empty">${T('Nothing matches','没有匹配')} “${esc(q)}”${T('.','。')}</p>`;
+    ||(mineB||q?'':`<p class="empty">${T('Nothing matches','没有匹配')} “${esc(q)}”${T('.','。')}</p>`);
 }
+/* your own fridge items: anything the site doesn't list (黄豆酱, 海鲜酱…), plus the own ingredients in My recipes */
+const OWNCATS=[['pantry','Sauce or dry goods','调料或干货'],['vegetables','Vegetables','蔬菜'],['fruit','Fruit','水果'],['dairy','Dairy & eggs','奶制品和蛋'],['meat','Meat & fish','肉和鱼'],['refrigerated','Other','其他']];
+function ownItems(){
+  const o={};
+  for(const m of mine())for(const r of m.ingredients||[])if(r.item&&!CAT[r.item]&&r.unit!=='taste')o[r.item]={cat:r.cat||(ING[r.item]||{}).cat||'pantry',unit:r.unit==='pcs'?'pcs':r.unit==='ml'?'ml':'g'};
+  for(const c of st.custom||[])o[c.item]={cat:c.cat,unit:c.unit,custom:1};
+  for(const [i,c] of Object.entries(o))if(!UNIT[i]||c.custom)UNIT[i]=c.unit;
+  return o;
+}
+function knownItem(q){
+  const t=q.trim(),l=t.toLowerCase();if(!t)return null;
+  if(CAT[l]||ING[l])return l;
+  const zk=Object.keys(ZH.item||{}).find(k=>ZH.item[k]===t);if(zk&&(CAT[zk]||ING[zk]))return zk;
+  return null;
+}
+function addOwnRow(q,own){
+  if(!q)return'';
+  const k=knownItem(q),raw=$('iq').value.trim();
+  if(k&&(CAT[k]||own[k]))return'';                  // already in the grid below
+  if(!k&&Object.keys(own).some(i=>i.toLowerCase()===q))return'';
+  const nm=k?baseN(k):raw,cat=k?((ING[k]||{}).cat||'pantry'):'pantry';
+  return `<div class="ownadd"><span class="nm">“${esc(nm)}”<small>${k?T('not on our fridge list yet','还不在冰箱清单上'):T('new to us','我们还没有这个')}</small></span>
+    <select id="ownCat" aria-label="${T('What kind','种类')}" data-own>${OWNCATS.map(([v,en,cn])=>`<option value="${v}"${v===(OWNCATS.some(c=>c[0]===cat)?cat:'pantry')?' selected':''}>${T(en,cn)}</option>`).join('')}</select>
+    <select id="ownUnit" aria-label="${T('Counted in','单位')}" data-own>${[['g',T('grams','克')],['pcs',T('pieces','个')],['ml','ml']].map(([v,l])=>`<option value="${v}"${v===((ING[k]||{}).unit||'g')?' selected':''}>${l}</option>`).join('')}</select>
+    <button type="button" data-ownadd="${esc(k||raw)}">${T('Add +','添加 +')}</button></div>`;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-ownadd]');
+  if(a){const item=clip(a.dataset.ownadd,60).trim();if(!item)return;
+    const c={item,cat:$('ownCat').value,unit:$('ownUnit').value};
+    st.custom=(st.custom||[]).filter(x=>x.item!==item).concat([c]);UNIT[item]=c.unit;
+    const b=box(side);if(!b.list.includes(item)){b.list.push(item);b.amt[item]={q:'',u:c.unit==='g'?'g':c.unit}}
+    $('iq').value='';save();renderInside();return}
+  const d=e.target.closest('[data-owndel]');
+  if(d){const i=d.dataset.owndel;st.custom=(st.custom||[]).filter(x=>x.item!==i);
+    for(const s of ['fridge','freezer']){const b=box(s);const k=b.list.indexOf(i);if(k>=0){b.list.splice(k,1);delete b.amt[i]}}
+    save();renderInside()}
+});
 document.addEventListener('click',e=>{const m=e.target.closest('[data-meat]');if(m){const k=m.dataset.meat;openMeat.has(k)?openMeat.delete(k):openMeat.add(k);renderInGrid()}});
 $('iq').addEventListener('input',renderInGrid);
 document.addEventListener('input',e=>{const a=e.target.closest('[data-amt]');if(a){const i=a.dataset.amt,m=box(side).amt;m[i]={...(m[i]||{u:unitsFor(i)[0]}),q:a.value===''?'':+a.value};save()}});
@@ -1748,7 +1811,7 @@ document.addEventListener('click',e=>{
 // which moves on). "Cook it again" plans the same dishes with today's fridge; "Same settings,
 // new dishes" plans the settings again while steering away from those dishes.
 const PLANMAX=30;
-const NOTSET=new Set(['have','amounts','frozen','famounts','mine','pinned','plans']);
+const NOTSET=new Set(['have','amounts','frozen','famounts','mine','pinned','plans','custom']);
 function planSettings(){return JSON.parse(JSON.stringify(Object.fromEntries(Object.keys(DEF).filter(k=>!NOTSET.has(k)).concat(['avoid']).map(k=>[k,st[k]]))))}
 function planSig(r){return r.days.map(d=>d.name+':'+d.eat.map(m=>m.meal+'='+m.id).join(',')+'/'+d.shop.length).join('|')}
 function planIds(r){return [...new Set(r.days.flatMap(d=>d.cook.map(k=>k.id)))]}
@@ -1815,6 +1878,15 @@ document.addEventListener('input',e=>{if(e.target.id!=='plName')return;const p=m
   p.name=e.target.value.trim().slice(0,60)||planName(p.from);save();
   const li=document.querySelector(`#pl .bkl li.on span`);if(li&&li.firstChild)li.firstChild.textContent=p.name});
 
+/* home pages: dots follow the swipe; tap a dot to turn */
+const LV=$('leaves');
+function leafAt(){return Math.round(LV.scrollLeft/Math.max(1,LV.clientWidth))}
+LV.addEventListener('scroll',()=>{const k=leafAt();document.querySelectorAll('#dots button').forEach((b,i)=>b.toggleAttribute('aria-current',i===k))},{passive:true});
+// on a laptop, scrolling down turns the page
+let leafWheel=0;
+LV.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();const now=Date.now();if(now-leafWheel<800||Math.abs(e.deltaY)<8)return;leafWheel=now;
+  const k=Math.max(0,Math.min(LV.children.length-1,leafAt()+(e.deltaY>0?1:-1)));LV.scrollTo({left:k*LV.clientWidth,behavior:'smooth'})},{passive:false});
+document.addEventListener('click',e=>{const d=e.target.closest('[data-leaf]');if(d)LV.scrollTo({left:+d.dataset.leaf*LV.clientWidth,behavior:'smooth'})});
 const FILES=['__init__','models','csp','stage1_meals','stage2_shopping','planner','validator','report'];
 async function boot(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js';s.onload=ok;s.onerror=()=>no(new Error('could not reach the Python runtime'));document.head.appendChild(s)});
