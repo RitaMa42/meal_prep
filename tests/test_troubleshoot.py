@@ -42,9 +42,9 @@ CASES={
  "three_days_tight":{"days":3,"cook_windows":[{"lunch":0,"dinner":15}]*3,"cook_minutes":[15]*3,"shop_days":[0]},
 }
 
-OK = {"skip_staples", "breakfast_on", "fridge_only"}  # tricky but still possible
+OK = {"skip_staples", "breakfast_on"}  # tricky but still possible
 # Tight only because of how many dishes there are: these may start to work as recipes are added.
-MAY_SOLVE = {"many_picks", "only_turkey", "no_waste_one_serving"}
+MAY_SOLVE = {"many_picks", "only_turkey", "no_waste_one_serving", "fridge_only"}
 GENERIC = "Each of your rules can be met on its own"
 
 

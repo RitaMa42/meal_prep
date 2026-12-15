@@ -174,6 +174,11 @@ html[lang|=zh] .sticky p,html[lang|=zh] .sticky ul{font-size:16px;line-height:1.
 .food svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .food[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .food[aria-pressed=true] span::after{content:' ✓';color:var(--acc)}
+.meat>button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;border-bottom:1px solid var(--line);font:400 19px 'Bodoni Moda',serif;color:var(--ink);text-align:left}
+.meat>button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;color:var(--mute)}
+.meat>button small{font:500 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.meat>button i{margin-left:auto;font-style:normal;font-family:Inter,sans-serif;color:var(--mute);font-size:18px}
+.meat .fridge{padding:6px 0 10px 24px}
 .blkh{display:flex;justify-content:space-between;align-items:baseline}
 
 /* review */
@@ -944,6 +949,16 @@ function renderPicks(){
 }
 
 /* fridge */
+// meat is picked by cut; the planner knows which recipe meats each cut can stand in for
+const MEATS=[['chicken','Chicken','鸡肉',['chicken breast','chicken thigh','chicken drumsticks','chicken wings','whole chicken','bone-in chicken pieces','chicken tenders','ground chicken']],
+ ['beef','Beef','牛肉',['sirloin steak','ribeye','tenderloin','strip steak','flank steak','skirt steak','chuck','beef brisket','beef shank','short ribs','oxtail','stewing beef','ground beef']],
+ ['pork','Pork','猪肉',['pork shoulder','pork butt','pork belly','pork loin','pork tenderloin','pork chop','pork ribs','pork knuckle','pork trotters','ground pork']],
+ ['lamb','Lamb','羊肉',['lamb leg','lamb shoulder','lamb chops','rack of lamb','lamb shank','lamb (bone-in pieces)','ground lamb']],
+ ['turkey','Turkey','火鸡',['turkey breast','ground turkey']]];
+const MEATCAT={chicken:'poultry_raw',beef:'beef_raw',pork:'pork_raw',lamb:'lamb_raw',turkey:'poultry_raw'};
+const MEATICON={chicken:'chicken drumsticks',beef:'flank steak',pork:'pork chop',lamb:'lamb chops',turkey:'chicken breast'};
+const INMEAT=new Set(MEATS.flatMap(m=>m[3])),HIDE=new Set(['chicken','beef','lamb']);
+let openMeat=new Set();
 const GZH={'Meat & fish':'肉和鱼','Vegetables':'蔬菜','Fruit':'水果','Dairy & eggs':'奶制品和蛋','Tofu, bread & more':'豆腐、面包等','Freezer':'冷冻'};
 const GROUPS=[['Meat & fish',['poultry_raw','ground_meat_raw','beef_raw','pork_raw','lamb_raw','fish_raw']],['Vegetables',['vegetables','leafy_greens','herbs']],['Fruit',['fruit']],['Dairy & eggs',['dairy','cheese','eggs']],['Tofu, bread & more',['tofu','bread','refrigerated']],['Freezer',['frozen']]];
 const I={
@@ -1012,7 +1027,11 @@ I['fresh chilli']='<path d="M8 10c-2 6 1 13 8 16 4 1 4-2 1-4-5-3-6-8-5-12"/><pat
 I['basil']=I['cilantro']=I['mint']=I['parsley']=I['lime leaves']=I['thai basil'];
 I['lemongrass']=I['leek']=I['scallion'];I['chinese broccoli']=I['bok choy'];I['cream']=I['milk'];
 I['pita bread']=I['tortilla'];I['sirloin steak']=I['flank steak'];
-I['beef']=I['flank steak'];I['chicken']=I['chicken drumsticks'];I['cheese']=I['cheddar'];I['lamb']=I['pork chop'];I['century eggs']=I['eggs'];I['green pepper']=I['bell pepper'];
+I['beef']=I['flank steak'];
+I['ribeye']=I['tenderloin']=I['strip steak']=I['skirt steak']=I['flank steak'];I['short ribs']=I['rack of lamb']=I['pork ribs'];
+I['chuck']=I['stewing beef']=I['oxtail']=I['pork belly']=I['pork butt']=I['pork loin']=I['pork tenderloin']=I['pork shoulder'];
+I['lamb chops']=I['lamb leg']=I['lamb shoulder']=I['lamb shank']=I['pork chop'];I['ground lamb']=I['ground beef'];
+I['whole chicken']=I['chicken drumsticks'];I['chicken tenders']=I['turkey breast']=I['chicken breast'];I['chicken']=I['chicken drumsticks'];I['cheese']=I['cheddar'];I['lamb']=I['pork chop'];I['century eggs']=I['eggs'];I['green pepper']=I['bell pepper'];
 I['chicken wings']=I['bone-in chicken pieces']=I['chicken drumsticks'];I['ground chicken']=I['ground beef'];
 I['beef shank']=I['beef brisket']=I['flank steak'];I['lamb (bone-in pieces)']=I['pork trotters']=I['pork knuckle']=I['pork chop'];
 const FALLBACK='<path d="M10 9h12v4c3 2 3 13 0 14H10c-3-1-3-12 0-14z"/><path d="M9 6h14v3H9z"/>';
@@ -1229,7 +1248,8 @@ document.addEventListener('click',async e=>{
 
 /* ---------- the fridge page: a drawing with two doors ---------- */
 const UNIT={},CAT={};
-function indexItems(){for(const r of RECIPES)for(const g of r.ingredients)if(SHELF[g.category]!=null){UNIT[g.item]=g.unit;CAT[g.item]=g.category}}
+function indexItems(){for(const r of RECIPES)for(const g of r.ingredients)if(SHELF[g.category]!=null){UNIT[g.item]=g.unit;CAT[g.item]=g.category}
+  for(const [k,,,cuts] of MEATS)for(const c of cuts)if(!CAT[c]){CAT[c]=c.startsWith('ground')?'ground_meat_raw':MEATCAT[k];UNIT[c]='g'}}
 let side='fridge';try{side=localStorage.getItem('mealprep.side')||'fridge'}catch(e){}
 // the fridge is st.have + st.amounts; the freezer is st.frozen + st.famounts. Same ingredients, either side or both.
 const box=s=>s==='freezer'?{list:st.frozen,amt:st.famounts,key:'frozen',akey:'famounts'}:{list:st.have,amt:st.amounts,key:'have',akey:'amounts'};
@@ -1278,12 +1298,21 @@ function renderInside(){
 }
 function renderInGrid(){
   const q=($('iq').value||'').trim().toLowerCase(),have=new Set(box(side).list);
-  const items=Object.keys(CAT).filter(i=>!q||(i+' '+shown(i,side)+' '+((ZH.item||{})[i]||'')).toLowerCase().includes(q));
+  const hit=i=>!q||(i+' '+shown(i,side)+' '+((ZH.item||{})[i]||'')).toLowerCase().includes(q);
+  const items=Object.keys(CAT).filter(i=>!HIDE.has(i)&&!INMEAT.has(i)&&hit(i));
+  const btn=i=>`<button type="button" class="food" data-food="${esc(i)}" aria-pressed="${have.has(i)}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span>${esc(baseN(i))}</span></button>`;
+  const sort=a=>a.sort((x,y)=>baseN(x).localeCompare(baseN(y),zh()?'zh-CN':'en'));
+  // meats: one row per animal, tap to see its cuts
+  const meats=MEATS.map(([k,en,cn,cuts])=>{
+    const c=cuts.filter(hit);if(!c.length&&!(q&&(en+' '+cn).toLowerCase().includes(q)))return'';
+    const n=cuts.filter(i=>have.has(i)).length,open=openMeat.has(k)||!!q;
+    return `<div class="meat"><button type="button" data-meat="${k}" aria-expanded="${open}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[MEATICON[k]]||FALLBACK}</svg><span>${T(en,cn)}</span>${n?`<small>${n} ${T('in here','已选')}</small>`:''}<i>${open?'−':'+'}</i></button>${open?`<div class="fridge">${(c.length?c:cuts).map(btn).join('')}</div>`:''}</div>`}).join('');
   $('inGrid').innerHTML=GROUPS.map(([title,cats])=>{
-    const its=items.filter(i=>cats.includes(CAT[i])).sort((a,b)=>baseN(a).localeCompare(baseN(b),zh()?'zh-CN':'en'));if(!its.length)return'';
-    return `<div class="blk"><span class="lbl">${T(title,GZH[title]||title)}</span><div class="fridge">${its.map(i=>`<button type="button" class="food" data-food="${esc(i)}" aria-pressed="${have.has(i)}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[i]||FALLBACK}</svg><span>${esc(baseN(i))}</span></button>`).join('')}</div></div>`}).join('')
+    const its=sort(items.filter(i=>cats.includes(CAT[i])));const m=title==='Meat & fish'?meats:'';if(!its.length&&!m)return'';
+    return `<div class="blk"><span class="lbl">${T(title,GZH[title]||title)}</span>${m}${its.length?`<div class="fridge">${its.map(btn).join('')}</div>`:''}</div>`}).join('')
     ||`<p class="empty">${T('Nothing matches','没有匹配')} “${esc(q)}”${T('.','。')}</p>`;
 }
+document.addEventListener('click',e=>{const m=e.target.closest('[data-meat]');if(m){const k=m.dataset.meat;openMeat.has(k)?openMeat.delete(k):openMeat.add(k);renderInGrid()}});
 $('iq').addEventListener('input',renderInGrid);
 document.addEventListener('input',e=>{const a=e.target.closest('[data-amt]');if(a){const i=a.dataset.amt,m=box(side).amt;m[i]={...(m[i]||{u:unitsFor(i)[0]}),q:a.value===''?'':+a.value};save()}});
 document.addEventListener('change',e=>{const u=e.target.closest('[data-unit]');if(u){const i=u.dataset.unit,m=box(side).amt,a=m[i]||{q:''};

@@ -108,7 +108,10 @@ def test_full_fridge_covers_the_days_before_the_first_store_day():
 
 
 def test_general_meat_in_the_fridge_covers_its_cuts():
-    names = webapi.fridge_names(["chicken"])
+    names = webapi.fridge_names(["chicken"])  # fridges saved before cuts
     assert "chicken thigh" in names and "chicken breast" in names
     assert "chicken" in webapi.fridge_names(["chicken thigh"])
-    assert webapi.fridge_names(["chicken"], {"chicken": 500}) == ["chicken"]  # amounts are never double counted
+    assert {"beef", "sirloin steak"} <= set(webapi.fridge_names(["ribeye"]))
+    amounts = {"ribeye": 400}
+    webapi.fridge_names(["ribeye"], amounts)
+    assert amounts["beef"] == 400  # a cut's amount carries over to what it stands in for

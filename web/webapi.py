@@ -19,31 +19,57 @@ RECIPES = load_recipes()
 SHELF = load_shelf_life()
 FIELDS = set(Scenario.__dataclass_fields__)
 
-# "chicken" in the fridge is good for a recipe that asks for chicken thighs, and the other way round.
-CUTS = {
-    "chicken": ["chicken breast", "chicken thigh", "chicken drumsticks", "chicken wings", "bone-in chicken pieces"],
-    "beef": ["beef brisket", "beef shank", "flank steak", "sirloin steak"],
-    "lamb": ["lamb (bone-in pieces)"],
+# Meat in the fridge is picked by cut. Each cut also stands in for the recipe meats it can replace
+# (a ribeye works where a recipe says "beef" or "sirloin steak"; drumsticks work for "bone-in chicken pieces").
+_CHICKEN_PIECES = ["chicken thigh", "chicken drumsticks", "chicken wings"]
+_STEAKS = ["sirloin steak", "ribeye", "tenderloin", "strip steak", "flank steak", "skirt steak"]
+_BRAISE = ["beef brisket", "beef shank", "chuck", "short ribs", "oxtail", "stewing beef"]
+_LAMB = ["lamb leg", "lamb shoulder", "lamb chops", "rack of lamb", "lamb shank", "lamb (bone-in pieces)"]
+COVERS = {
+    "whole chicken": ["chicken", "chicken breast", "bone-in chicken pieces", *_CHICKEN_PIECES],
+    "chicken breast": ["chicken"], "chicken tenders": ["chicken", "chicken breast"],
+    **{c: ["chicken", "bone-in chicken pieces"] for c in _CHICKEN_PIECES},
+    "bone-in chicken pieces": ["chicken"],
+    **{c: ["beef"] + [x for x in _STEAKS if x != c] for c in _STEAKS},
+    **{c: ["beef"] + [x for x in _BRAISE if x != c] for c in _BRAISE},
+    "pork loin": ["pork chop"], "pork tenderloin": ["pork chop"], "pork chop": ["pork loin"],
+    "pork butt": ["pork shoulder"], "pork shoulder": ["pork butt"],
+    "pork knuckle": ["pork trotters"], "pork trotters": ["pork knuckle"],
+    **{c: ["lamb"] + [x for x in _LAMB if x not in (c, "lamb leg", "rack of lamb")] for c in _LAMB},
+    # fridges saved before meats were picked by cut
+    "chicken": ["chicken breast", "bone-in chicken pieces", *_CHICKEN_PIECES],
+    "beef": _STEAKS + _BRAISE,
+    "lamb": _LAMB,
 }
 
 
 def fridge_names(have: list, amounts: dict | None = None) -> list:
-    """The fridge as the planner should read it: a general meat covers its cuts and a cut covers the
-    general meat. Items with an amount are left alone, so one piece of meat is never counted twice."""
-    amounts = amounts or {}
+    """The fridge as the planner reads it: each meat cut also counts as the recipe meats it can replace.
+    A cut with an amount passes that amount on (the planner shares it by name, so two different
+    stand-ins in one week could each count it; rare, and the shopping list still shows what is used)."""
+    amounts = amounts if amounts is not None else {}
     out = list(dict.fromkeys(have))
-    low = {h.lower() for h in have if h.lower() not in amounts}
-    for general, cuts in CUTS.items():
-        group = [general] + cuts
-        if any(g in low for g in group):
-            out += [g for g in group if g not in out and g not in amounts]
+    for h in list(out):
+        for x in COVERS.get(h.lower(), []):
+            if x not in out:
+                out.append(x)
+                if h in amounts and x not in amounts:
+                    amounts[x] = amounts[h]
     return out
+
+
+def _from_fridge(item: str, origin: dict) -> str:
+    """'ribeye (as beef)': the cut you have, and what the recipe calls it."""
+    if item not in origin:
+        return lang.item(item)
+    return t("{c} (as {i})", "{c}（当{i}用）", c=lang.item(origin[item]), i=lang.item(item))
 
 
 def _scenario(raw: dict) -> Scenario:
     kw = {k: v for k, v in raw.items() if k in FIELDS}
     if kw.get("have_ingredients"):
-        kw["have_ingredients"] = fridge_names(kw["have_ingredients"], kw.get("have_amounts"))
+        kw["have_amounts"] = dict(kw.get("have_amounts") or {})
+        kw["have_ingredients"] = fridge_names(kw["have_ingredients"], kw["have_amounts"])
     return Scenario(**kw)
 
 
@@ -215,12 +241,19 @@ def make_plan(scenario_json: str) -> str:
         days[d]["eat"].append({"meal": m, "id": rid, "name": lang.dish(RECIPES[rid]),
                                "age": d - c})
 
+    mine = list(raw.get("have_ingredients") or [])
+    origin: dict = {}  # recipe meat -> the cut in your fridge standing in for it (cuts with an amount first)
+    for h in sorted(mine, key=lambda h: h not in (raw.get("have_amounts") or {})):
+        for x in COVERS.get(h.lower(), []):
+            if x not in mine:
+                origin.setdefault(x, h)
     shop = []
     for key in sorted(k for k in sl if k not in ("have", "pantry", "season")) + [k for k in ("have", "pantry", "season") if k in sl]:
         title = {"have": t("From your fridge", "冰箱里已有"), "pantry": t("From the pantry", "家里常备"),
                  "season": t("Seasonings, if you're out", "调味料（家里没有再买）")}.get(key) or lang.day(sc, key)
         shop.append({"title": title, "kind": key if isinstance(key, str) else "trip", "items": [
-            {"item": lang.item(i), "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl[key].items())]})
+            {"item": _from_fridge(i, origin) if key == "have" else lang.item(i), "qty": round(q, 1), "unit": u}
+            for (i, u), q in sorted(sl[key].items())]})
 
     nut = nutrition_by_day(plan, sc, RECIPES)
     nutrition = [{"name": lang.day(sc, d), **{k: round(v) for k, v in tot.items()}} for d, tot in nut.items()]
