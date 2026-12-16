@@ -19,10 +19,10 @@ BASE={"name":"t","start_day":"Mon","days":7,"meals":["lunch","dinner"],
  "exclude_tags":["soup"],"max_leftover_days":3,"max_wasted_servings":1,"max_servings_per_recipe":4}
 def win(l,d,days=7): return {"cook_windows":[{"lunch":l,"dinner":d}]*days,"cook_minutes":[l+d]*days}
 CASES={
- "late_first_store_day":{"shop_days":[2,6]},
+ "late_first_store_day":{"shop_days":[2,6],"have_ingredients":["milk"]},
  "no_store_days":{"shop_days":[],"max_trips":0},
  "zero_trips":{"max_trips":0},
- "one_store_day_end":{"shop_days":[6],"max_trips":1},
+ "one_store_day_end":{"shop_days":[6],"max_trips":1,"have_ingredients":["milk"]},
  "protein_too_high":{"min_protein_g":150},
  "kcal_min_above_cap":{"min_kcal":1800,"max_kcal":1500},
  "kcal_cap_low":{"max_kcal":700},
@@ -33,7 +33,7 @@ CASES={
  "breakfast_on":{"meals":["breakfast","lunch","dinner"],"cook_windows":[{"breakfast":10,"lunch":a,"dinner":b} for a,b in zip(L,D)],"cook_minutes":[10+a+b for a,b in zip(L,D)]},
  "no_leftovers":{"max_leftover_days":0},
  "no_waste_one_serving":{"max_wasted_servings":0,"max_servings_per_recipe":1},
- "pin_before_store":{"shop_days":[2],"max_trips":1,"pinned":[{"day":0,"meal":"dinner","recipe_id":"r06"}]},
+ "pin_before_store":{"shop_days":[2],"max_trips":1,"pinned":[{"day":0,"meal":"dinner","recipe_id":"r06"}],"have_ingredients":["milk"]},
  "pin_excluded":{"exclude_proteins":["tofu"],"pinned":[{"day":2,"meal":"dinner","recipe_id":"r06"}]},
  "pin_too_long":{"pinned":[{"day":1,"meal":"dinner","recipe_id":"r01"}],**win(10,10)},
  "pick_excluded":{"exclude_tags":["soup","noodles"],"must_include":["r43"]},

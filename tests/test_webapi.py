@@ -12,7 +12,8 @@ WEEK = {"name": "t", "start_day": "Mon", "days": 7, "meals": ["lunch", "dinner"]
         "cook_windows": [{"lunch": a, "dinner": b} for a, b in zip(L, D)],
         "shop_days": [2, 6], "max_trips": 2, "min_protein_g": 70, "min_kcal": 1000, "max_kcal": 1600,
         "exclude_tags": ["soup"], "must_include": ["r06"], "max_leftover_days": 3,
-        "max_wasted_servings": 1, "max_servings_per_recipe": 4}
+        "max_wasted_servings": 1, "max_servings_per_recipe": 4,
+        "have_ingredients": ["milk"]}  # something in the fridge: an empty fridge gets a first shop on day 1
 
 
 def _plan(**changes):
@@ -173,3 +174,11 @@ def test_ledger_lists_each_days_shopping_and_cooking():
     used = {u["item"] for d in led for u in d["use"]}
     assert "eggs" in used
     assert not any(u["item"] in ("salt", "soy sauce", "garlic") for d in led for u in d["use"])  # pantry and seasonings aren't tracked
+
+
+def test_an_empty_fridge_with_no_store_day_first_shops_on_day_one_and_says_so():
+    out = _plan(have_ingredients=[])
+    assert out["status"] == "ok"
+    assert "Mon" in out["first_shop"] and "empty" in out["first_shop"]
+    assert out["days"][0]["shop"], "the first shop is on Mon"
+    assert _plan()["status"] == "no_solution"  # with food in the fridge, the store days you ticked stand

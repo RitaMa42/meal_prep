@@ -386,6 +386,9 @@ details.buy>div{padding-top:4px}
 #bk .msg{font:400 14px Inter,sans-serif;color:var(--mute);min-height:1.4em;margin-top:8px}
 .bkh{font:400 34px/1.1 'Bodoni Moda',serif;margin:6px 0 4px}.bknotes{white-space:pre-wrap;font:400 15px/1.6 Inter,sans-serif;margin-top:14px}
 .bkhint{margin-top:96px}
+.guide{margin-top:34px;max-width:520px}.guide table{width:100%;border-collapse:collapse;font:400 14px/1.4 Inter,sans-serif;margin-top:6px}
+.guide th,.guide td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--hair);vertical-align:top}.guide thead th{font:500 10.5px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.guide tbody th{font-weight:400;color:var(--mute)}.guide td{font-variant-numeric:tabular-nums}.guide .hand.note{margin-top:14px}.guide .src{font:400 11.5px/1.5 Inter,sans-serif;color:var(--mute);margin-top:10px}.guide .src a{color:inherit}
 .pldays{list-style:none;margin:16px 0 0;padding:0}.pldays li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--hair);font:400 16px/1.5 'Bodoni Moda',serif}
 .pldays b{font:500 11px/2 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}.pldays i{font:500 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--mute);margin-right:6px}
 .bkacts button.warn{color:var(--acc);border-color:var(--acc)}
@@ -592,6 +595,7 @@ details.buy>div{padding-top:4px}
       <h2 class="ttl">What should a day <em>give</em> you?</h2>
       <p class="hand note">Daily minimums and limits.</p>
     </div>
+    <div>
     <div class="two">
       <div class="f">
         <p class="lbl" style="margin:14px 0 0">Nutrition, per day</p>
@@ -600,12 +604,11 @@ details.buy>div{padding-top:4px}
         <div class="fr"><span class="lbl">Calories at most</span><span><input id="kmax" type="number" min="0" step="50" aria-label="Calories at most"><span class="unit">kcal</span></span></div>
       </div>
       <div class="f">
-        <p class="lbl" style="margin:14px 0 0">Safety and variety</p>
+        <p class="lbl" style="margin:14px 0 0">Food safety</p>
         <div class="fr"><span class="lbl">Eat leftovers within</span><span><input id="lo" type="number" min="0" max="6" aria-label="Eat leftovers within days"><span class="unit">days</span></span></div>
-        <div class="fr"><span class="lbl">Servings I may waste</span><span><input id="waste" type="number" min="0" max="10" aria-label="Servings I may waste"></span></div>
-        <div class="fr"><span class="lbl">Most servings of one dish</span><span><input id="maxser" type="number" min="1" max="21" aria-label="Most servings of one dish"></span></div>
-        <div class="fr"><span class="lbl">Same dish per day, max</span><span><input id="perday" type="number" min="1" max="3" aria-label="Same dish per day"></span></div>
       </div>
+    </div>
+    <div class="guide" id="guide"></div>
     </div>
   </div>
 </section>
@@ -795,7 +798,34 @@ function norm(d){const st={...JSON.parse(JSON.stringify(DEF)),...(d||{})};
   if(!st.amounts||typeof st.amounts!=='object')st.amounts={};
   if(!Array.isArray(st.frozen)){st.frozen=st.have.filter(i=>/frozen/.test(i));st.have=st.have.filter(i=>!/frozen/.test(i));st.famounts={}}
   for(const i of st.frozen)if(st.amounts[i]&&!st.famounts[i]){st.famounts[i]=st.amounts[i];delete st.amounts[i]}
-  if(!st.famounts||typeof st.famounts!=='object')st.famounts={};return st}
+  if(!st.famounts||typeof st.famounts!=='object')st.famounts={};
+  // targets nobody changed follow the meals you plan (the old fixed 70 g asked too much of two meals)
+  if(st.tgt_auto===undefined)st.tgt_auto=st.min_protein_g===70&&st.min_kcal===1000&&st.max_kcal===1600;
+  autoTargets(st);return st}
+// Typical dish per meal on the site: breakfast ~16 g protein / 350 kcal, lunch and dinner ~34 g / 590 kcal.
+// Untouched targets ask for 75% of that protein, and 75% to 135% of those calories.
+function autoTargets(s){
+  if(!s.tgt_auto)return false;
+  const m=new Set(s.meals||[]),B=+m.has('breakfast'),L=+m.has('lunch'),D=+m.has('dinner');
+  const p=16*B+34*L+34*D,k=350*B+586*L+600*D,r=(x,u)=>Math.round(x/u)*u;
+  const v=[r(p*.75,5),r(k*.75,50),r(k*1.35,50)],ch=v[0]!==s.min_protein_g||v[1]!==s.min_kcal||v[2]!==s.max_kcal;
+  [s.min_protein_g,s.min_kcal,s.max_kcal]=v;return ch;
+}
+// a day's needs for adults, women and men, under the targets
+const SHARE={breakfast:25,lunch:35,dinner:40};
+function renderGuide(){
+  const el=$('guide');if(!el)return;
+  const ms=MEALS.filter(m=>st.meals.includes(m)),pc=ms.reduce((n,m)=>n+SHARE[m],0);
+  const and=a=>a.length>1?a.slice(0,-1).join(T(', ','、'))+T(' and ','和')+a[a.length-1]:a.join('');
+  el.innerHTML=`<p class="lbl">${T('A day, for adults 19–60','成年人（19–60 岁）一天')}</p>
+    <table><thead><tr><th></th><th>${T('Women','女性')}</th><th>${T('Men','男性')}</th></tr></thead><tbody>
+    <tr><th>${T('Calories, less active','热量，活动少')}</th><td>1,600–2,000</td><td>2,200–2,600</td></tr>
+    <tr><th>${T('Calories, active','热量，活动多')}</th><td>2,200–2,400</td><td>2,600–3,000</td></tr>
+    <tr><th>${T('Protein, per kg of body weight','蛋白质，每公斤体重')}</th><td colspan="2">1.2–1.6 ${T('g','克')}</td></tr>
+    <tr><th>${T('Protein, for example','蛋白质，举个例子')}</th><td>${T('72–96 g at 60 kg','60 公斤：72–96 克')}</td><td>${T('90–120 g at 75 kg','75 公斤：90–120 克')}</td></tr></tbody></table>
+    ${ms.length===3?`<p class="hand note">${T('You plan all three meals, so your targets are for the whole day.','你三餐都排了，所以这里的目标就是一整天的。')}</p>`:ms.length?`<p class="hand note">${T(`You plan ${and(ms.map(Wd))}, about ${pc}% of a day's food. Your targets count only those meals.`,`你排的是${and(ms.map(Wd))}，大约是一天食量的 ${pc}%。这里的目标只算这几餐。`)}</p>`:''}
+    <p class="src">${T('Sources: ','来源：')}<a href="https://www.merckmanuals.com/home/multimedia/table/estimated-number-of-calories-needed-based-on-age-sex-and-activity-level" target="_blank" rel="noopener">${T('calories, Merck Manual','热量：默沙东诊疗手册')}</a> · <a href="https://www.aafp.org/pubs/afp/issues/2026/0700/practice-guidelines-dietary-guidelines.html" target="_blank" rel="noopener">${T('protein, Dietary Guidelines for Americans 2025–2030','蛋白质：美国膳食指南 2025–2030')}</a></p>`;
+}
 let PS=null;try{PS=JSON.parse(localStorage.getItem(PROF)||'null')}catch(e){}
 if(!PS||!Array.isArray(PS.list)||!PS.list.length){let old={};try{old=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const id=uid();PS={active:id,list:[{id,name:'Me',avatar:{blank:1},data:old,updated_at:new Date(0).toISOString()}]}}
@@ -827,7 +857,7 @@ function swapStatic(){
   if(!ZH.ui)return;
   if(!STATIC){STATIC=[];const INL=new Set(['EM','BR','B','I','STRONG','A','SMALL']);
     for(const el of document.querySelectorAll('header *,main *,footer *')){
-      if(el.closest('svg,select,.toggles,#meals,#rv,#res,#hits,#picks,#inGrid,#inList,#profs,#bld,#sync,#weekdays,#steps,#bk,#pl,#poolSel,[data-kcard]')||DYN.has(el.id))continue;
+      if(el.closest('svg,select,.toggles,#meals,#rv,#res,#hits,#picks,#inGrid,#inList,#profs,#bld,#sync,#weekdays,#steps,#bk,#pl,#guide,#poolSel,[data-kcard]')||DYN.has(el.id))continue;
       if(el.placeholder&&ZH.ui[el.placeholder])STATIC.push([el,el.placeholder,1]);
       if([...el.children].some(k=>!INL.has(k.tagName)))continue;
       const h=el.innerHTML.trim();if(ZH.ui[h])STATIC.push([el,h,0])}}
@@ -889,8 +919,7 @@ function renderWeek(){
 function fill(){
   $('startday').value=st.start_day;$('ndays').value=st.days;$('trips').value=st.max_trips;
   $('prot').value=st.min_protein_g;$('kmin').value=st.min_kcal;$('kmax').value=st.max_kcal??'';
-  $('skipI').value=st.exclude_ingredients;$('lo').value=st.max_leftover_days;$('waste').value=st.max_wasted_servings;
-  $('maxser').value=st.max_servings_per_recipe??'';$('perday').value=st.max_same_recipe_per_day;
+  $('skipI').value=st.exclude_ingredients;$('lo').value=st.max_leftover_days;
   document.querySelectorAll('#meals input').forEach(c=>c.checked=st.meals.includes(c.value));
   document.querySelectorAll('.toggles button[data-k]').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k].includes(b.dataset.v)));
   renderWeek();
@@ -900,13 +929,16 @@ function save(){const p=prof();p.data=st;p.updated_at=new Date().toISOString();s
 const num=(v,d)=>v===''||isNaN(+v)?d:+v;
 function read(){
   st.start_day=$('startday').value;st.days=+$('ndays').value;st.max_trips=num($('trips').value,2);
-  st.min_protein_g=num($('prot').value,0);st.min_kcal=num($('kmin').value,0);st.max_kcal=num($('kmax').value,null);
-  st.exclude_ingredients=$('skipI').value;st.max_leftover_days=num($('lo').value,3);st.max_wasted_servings=num($('waste').value,2);
-  st.max_servings_per_recipe=num($('maxser').value,null);st.max_same_recipe_per_day=num($('perday').value,1);
+  const tg=[num($('prot').value,0),num($('kmin').value,0),num($('kmax').value,null)];
+  if(tg[0]!==st.min_protein_g||tg[1]!==st.min_kcal||tg[2]!==st.max_kcal)st.tgt_auto=false;  // you set your own targets
+  [st.min_protein_g,st.min_kcal,st.max_kcal]=tg;
+  st.exclude_ingredients=$('skipI').value;st.max_leftover_days=num($('lo').value,3);
   st.meals=[...document.querySelectorAll('#meals input:checked')].map(c=>c.value);
   document.querySelectorAll('[data-cw]').forEach(i=>st.cook_win[+i.dataset.cw][i.dataset.m]=num(i.value,0));
   st.cook_minutes=st.cook_win.map(w=>planned().reduce((n,m)=>n+(+w[m]||0),0));
   document.querySelectorAll('[data-sh]').forEach(i=>st.shop[+i.dataset.sh]=i.checked);
+  if(autoTargets(st)){$('prot').value=st.min_protein_g;$('kmin').value=st.min_kcal;$('kmax').value=st.max_kcal}
+  renderGuide();
   save();
 }
 function scenario(){
@@ -933,7 +965,7 @@ function review(){
     [T('Cooking','做饭'),cook+T(' min (',' 分钟（')+meals.join(' / ')+T(')','）'),WEEK],
     [T('Shopping','采购'),(st.max_trips?T(`${shopDays.length?list(shopDays):'any day'}; at most ${st.max_trips} trip${st.max_trips==1?'':'s'}`,`${shopDays.length?list(shopDays):'哪天都行'}；最多 ${st.max_trips} 次`):T('no shopping this week','这周不采购')),WEEK],
     [T('Each day','每天'),T(`${st.min_protein_g} g protein or more, ${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} kcal`,`蛋白质至少 ${st.min_protein_g} 克，${st.min_kcal}${st.max_kcal?'–'+st.max_kcal:'+'} 千卡`),TARGETS],
-    [T('Rules','规则'),T(`leftovers within ${st.max_leftover_days} days, waste ≤ ${st.max_wasted_servings}${st.max_servings_per_recipe?', one dish ≤ '+st.max_servings_per_recipe+' servings':''}`,`剩菜 ${st.max_leftover_days} 天内吃完，浪费 ≤ ${st.max_wasted_servings} 份${st.max_servings_per_recipe?'，一道菜 ≤ '+st.max_servings_per_recipe+' 份':''}`),TARGETS],
+    [T('Rules','规则'),T(`leftovers within ${st.max_leftover_days} days`,`剩菜 ${st.max_leftover_days} 天内吃完`),TARGETS],
     [T('Love','爱吃'),list([...st.prefer_proteins,...st.prefer_cuisines].map(Wd)),TASTE],
     [T('Skip','不吃'),list([...st.exclude_proteins,...st.exclude_tags].map(Wd).concat(st.exclude_ingredients.split(',').map(s=>s.trim()).filter(Boolean))),TASTE],
     [T('Dishes','菜'),list(st.picks.map(p=>recName(p.id)+(p.day!=null?T(` (${dayLbl(p.day)} ${p.meal})`,`（${dayLbl(p.day)}${Wd(p.meal)}）`):''))),DISHES],
@@ -949,6 +981,7 @@ function show(i,push){
   document.querySelectorAll('.page').forEach((p,j)=>{p.classList.toggle('on',j===i);p.classList.toggle('back',j===i&&back)});
   if(i===REVIEW)review();
   if(i===DISHES){renderHits();renderPicks()}
+  if(i===TARGETS)renderGuide();
   if(i===FRIDGE)renderFridgeArt();
   if(i===0||i===FRIDGE){renderSame();renderKitchen()}
   if(i===INSIDE){$('iq').value='';renderInside()}
@@ -1036,7 +1069,7 @@ function result(){
   o.innerHTML=`<div class="rh"><div>${v?`<span class="num">${T('Saved plan','保存的计划')} · ${esc(savedOn(v))}</span><h2 class="ttl">${esc(v.name)}</h2>`:`<span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${T('The week, <em>planned</em>.','这一周，<em>排好了</em>。')}</h2>`}</div>
     <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="vw">${T('Week','一周')}</button><button type="button" role="tab" aria-selected="false" data-v="vs">${T('Shopping','购物')}</button><button type="button" role="tab" aria-selected="false" data-v="vn">${T('Nutrition','营养')}</button></div></div>
     <div class="stats"><div><b>${ok?T('All rules met','全部规则都满足'):c.violations.length+T(' issues',' 个问题')}</b><span class="lbl">${T('checked by the validator','由验证器检查')}</span></div><div><b>${two(c.trips)}</b><span class="lbl">${T('grocery trips','次采购')}</span></div><div><b>${two(cooks)}</b><span class="lbl">${T('times cooking','次做饭')}</span></div><div><b>${two(c.wasted)}</b><span class="lbl">${T('wasted servings','份浪费')}</span></div></div>
-    <div class="view on" id="vw">${v?'':`<p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p>`}<div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}${r.variety?`<p class="hand note">${esc(r.variety)}</p>`:''}<div id="swap"></div></div>
+    <div class="view on" id="vw">${v?'':`<p class="hand swaphint">${T("Don't fancy a meal? Tap it for other dishes that fit.",'不想吃某一餐？点它看看其他合适的菜。')}</p>`}<div class="wkw"><div class="wk${r.days.length>=6?' dense':''}" style="--n:${r.days.length}">${wk}</div></div>${sticky(r.season)}${r.variety?`<p class="hand note">${esc(r.variety)}</p>`:''}${r.first_shop?`<p class="hand note">${esc(r.first_shop)}</p>`:''}<div id="swap"></div></div>
     <div class="view" id="vs"><div class="shop">${shop}</div></div>
     <div class="view" id="vn"><div class="nut"><div><p class="lbl">${T('Protein · line is your goal','蛋白质 · 竖线是你的目标')}</p>${bars('protein_g',pm,st.min_protein_g,T(' g',' 克'))}</div><div><p class="lbl">${T('Calories · line is your cap','热量 · 竖线是你的上限')}</p>${bars('kcal',km,st.max_kcal,'')}</div></div><p class="hand" style="margin-top:16px">${T('Nutrition per serving is a rough estimate.','每份的营养只是粗略估计。')}</p></div>
     ${v?`<div class="acts"><button type="button" data-pagain="${esc(v.id)}">${T('Cook it again','再做一遍')}</button><button type="button" data-pnew="${esc(v.id)}">${T('Same settings, new dishes','同样设置，换新菜')}</button><button type="button" data-go="${PLANS}">${T('All my plans','我的所有计划')}</button>${last?`<button type="button" data-pcur>${T('Back to my current plan','回到现在的计划')}</button>`:''}</div>`:`<div class="acts">${saveBtn(r)}<button type="button" id="again">${T('Another plan','换一个计划')}</button>${canReplan()?`<button type="button" id="fromToday" data-fromtoday>${T('Plan from today','从今天重新排')}</button>`:''}${(st.swaps||[]).length?`<button type="button" id="unswap">${T('Undo my swaps','撤销我换的菜')} (${st.swaps.length})</button>`:''}<button type="button" data-go="${WEEK}">${T('Edit my week','改我的一周')}</button><button type="button" data-go="7">${T('Edit my fridge','改我的冰箱')}</button>${r.fridge&&Object.keys(r.fridge.left||{}).length?`<button type="button" id="usefr"${r.fridge.applied?' disabled':''}>${r.fridge.applied?T('Fridge updated ✓','冰箱已更新 ✓'):T('Cooked it? Update my fridge','做完了？更新我的冰箱')}</button>`:''}</div>`}
@@ -1196,7 +1229,7 @@ function applyPatch(pt){
     else if(k==='cook_minutes')v.forEach((m,i)=>st.cook_minutes[i]=m);
     else if(k==='cook_windows'){v.forEach((w,i)=>Object.assign(st.cook_win[i],w));st.dayp=[]}
     else if(k==='cook_day'){st.dayp=Array.isArray(st.dayp)?st.dayp:[];st.dayp[v]='cook';st.cook_win[v]={...PRESETS.cook}}
-    else st[k]=v;
+    else{st[k]=v;if(['min_protein_g','min_kcal','max_kcal'].includes(k))st.tgt_auto=false}
   }
   save();fill();
 }

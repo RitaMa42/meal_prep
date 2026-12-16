@@ -524,6 +524,7 @@
   "<b>Tell it your week.</b>": "<b>告诉它你的一周。</b>",
   "<b>Cook, shop, eat well.</b>": "<b>买菜，做饭，吃好。</b>",
   "Every day is checked against your own protein and calorie targets.": "每一天都会对照你自己的蛋白质和热量目标检查。",
-  "Built from a university project on AI planning. It finds your week in milliseconds, or tells you why none fits.": "它来自一个人工智能规划的大学项目。几毫秒就能排好你的一周，排不出来也会告诉你原因。"
+  "Built from a university project on AI planning. It finds your week in milliseconds, or tells you why none fits.": "它来自一个人工智能规划的大学项目。几毫秒就能排好你的一周，排不出来也会告诉你原因。",
+  "Food safety": "食品安全"
  }
 }

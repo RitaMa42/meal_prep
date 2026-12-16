@@ -294,6 +294,16 @@ def _make_plan(raw: dict) -> str:
     sc = _scenario(raw)
     try:
         plan = plan_meals(sc, RECIPES, SHELF, time_limit=8.0, node_limit=200_000)
+        first_shop = None
+        if plan.status != "ok" and not sc.have_ingredients and sc.max_trips > 0 and sc.shop_days and 0 not in sc.shop_days:
+            # Nothing in the fridge and no store day before the week starts: nothing to cook on day 1.
+            # Most people simply haven't filled in their fridge, so try a first shop on day 1 and say so.
+            sc0 = replace(sc, shop_days=[0] + list(sc.shop_days))
+            p0 = plan_meals(sc0, RECIPES, SHELF, time_limit=8.0, node_limit=200_000)
+            if p0.status == "ok":
+                plan, sc = p0, sc0
+                first_shop = t("Your fridge is empty, so your first shop is {d}. Tell us what's in your fridge and we'll plan around it.",
+                               "你的冰箱是空的，所以第一次采购放在{d}。告诉我们冰箱里有什么，我们会照着它来排。", d=lang.day(sc, 0))
         if plan.status == "ok":
             plan, sc = _fridge_first(plan, sc)
     except ValueError as e:
@@ -350,7 +360,7 @@ def _make_plan(raw: dict) -> str:
     nutrition = [{"name": lang.day(sc, d), **{k: round(v) for k, v in tot.items()}} for d, tot in nut.items()]
     m = plan_metrics(plan, sc, RECIPES, SHELF)
     return json.dumps({
-        "variety": _variety_note(plan, sc),
+        "variety": _variety_note(plan, sc), "first_shop": first_shop,
         "status": "ok", "days": days, "shopping": shop, "nutrition": nutrition,
         "season": [{"item": lang.item(i), "qty": round(q, 1), "unit": u} for (i, u), q in sorted(sl.get("season", {}).items())],
         "fridge": {"left": {k: round(v, 2) for k, v in fridge_after(plan, sc, RECIPES, SHELF).items()}},
