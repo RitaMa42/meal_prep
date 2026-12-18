@@ -2000,6 +2000,9 @@ const TOUR=[
    h:['Last one: tap the face ↑','最后一个：点一下头像 ↑']},
   {el:()=>$('profs'),page:ME,dim:.5,t:['Profiles','用户'],
    p:['One per person, each with a face you draw and a taste of its own. Sign in to keep it on every device.','一人一个用户，每个人有自己画的头像和口味。登录后在每台设备上都能用。']},
+  {el:()=>{const h=document.querySelector('#bld .avos');if(!h)return null;return innerWidth<821?h.closest('.blk'):[document.querySelector('#bld .top'),h.closest('.blk')]},page:ME,tap:'face',dim:.5,t:['Choose your avatar','捏个脸'],
+   p:['Pick a look, hair, an expression and extras. Your face shows in the corner from now on.','选形象、发型、表情和配饰。以后右上角就是你的脸了。'],
+   h:['Tap a hairstyle ↓','点一个发型 ↓'],h2:['Looking good! Keep going, or tap Next','好看！继续捏，或者点下一步']},
   {el:()=>document.querySelector('#p0 .startbig'),page:0,tap:'pass',t:['Let\'s begin','开始吧'],
    p:['Six short steps and you have a week of meals: what to cook, when to cook it and what to buy.','六个小步骤，就能排好一周的饭：做什么、什么时候做、买什么。'],
    h:['Tap Start','点“开始”']},
@@ -2031,6 +2034,12 @@ const ART={hi:`<svg class="art" viewBox="0 0 160 120" aria-hidden="true"><ellips
   <path class="ink" pathLength="1" d="M30 70c3 20 22 30 50 30s47-10 50-30"/><path class="ink" pathLength="1" d="M28 69c32-6 72-6 104 0" style="animation-delay:.3s"/>
   <path class="ink" pathLength="1" d="M40 66c6-12 18-13 24-7 7-11 21-12 27-4 8-9 21-8 27 4" style="animation-delay:.55s"/>
   <path class="ink" pathLength="1" d="M84 60L132 22M90 64L140 30" style="animation-delay:.85s"/><circle class="clay" cx="124" cy="30" r="12"/></svg>`};
+const tourRect=el=>{if(!Array.isArray(el))return el.getBoundingClientRect();const rs=el.filter(Boolean).map(e=>e.getBoundingClientRect()),l=Math.min(...rs.map(r=>r.left)),t=Math.min(...rs.map(r=>r.top)),R=Math.max(...rs.map(r=>r.right)),B=Math.max(...rs.map(r=>r.bottom));return{left:l,top:t,width:R-l,height:B-t,bottom:B}};
+const tourHas=(el,n)=>Array.isArray(el)?el.some(e=>e&&e.contains(n)):el.contains(n);
+// bring the circled part into view; on a phone the avatar choices sit low so the card fits above them
+function tourScroll(s){const el=s.el&&s.el();if(!el)return;const e0=Array.isArray(el)?el[0]:el,r=tourRect(el),vh=innerHeight;
+  if(s.tap==='face'&&innerWidth<821){if(Math.abs(r.bottom-(vh-96))>4)scrollBy(0,r.bottom-(vh-96));return}
+  if(r.top<70||r.bottom>vh-80)e0.scrollIntoView({block:Array.isArray(el)?'start':'center'})}
 const tourSeen=()=>{try{return !!localStorage.getItem(TOURKEY)}catch(e){return true}};
 function tourStart(){
   if(tourI>=0)return;
@@ -2060,7 +2069,7 @@ function tourStep(){
     <div class="row">${pips}<span><button type="button" class="sk" data-t="skip">${T('Skip','跳过')}</button>&nbsp;&nbsp;&nbsp;<button type="button" class="nx" data-t="next">${tourI===TOUR.length-2?T('Done','完成'):T('Next&nbsp;&nbsp;→','下一步&nbsp;&nbsp;→')}</button></span></div>`;
   tourCard.classList.toggle('mid',!!s.mid);
   tourCard.classList.remove('in');void tourCard.offsetWidth;tourCard.classList.add('in');
-  const el=s.el&&s.el();if(el){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-80)el.scrollIntoView({block:'center'})}
+  tourScroll(s);
   setTimeout(()=>tourCard.focus({preventScroll:true}),60);
 }
 // every frame: the hole and the ring follow the button (pages slide in, phones scroll), the card sits beside it
@@ -2068,7 +2077,7 @@ function tourFrame(now){
   if(tourI<0)return;
   const s=TOUR[tourI],el=s.el&&s.el(),vw=innerWidth,vh=innerHeight;
   let g={x:vw/2,y:vh/2,w:0,h:0};
-  if(el){const r=el.getBoundingClientRect(),pad=s.page===1&&s.tap?12:8;if(r.width)g={x:r.left-pad,y:r.top-pad,w:r.width+pad*2,h:r.height+pad*2}}
+  if(el){const r=tourRect(el),pad=s.page===1&&s.tap?12:8;if(r.width)g={x:r.left-pad,y:r.top-pad,w:r.width+pad*2,h:r.height+pad*2}}
   const f=reduced()?1:.2;for(const k in g)tourHole[k]+=(g[k]-tourHole[k])*f;
   const H=tourHole;tourHoleR.setAttribute('x',H.x);tourHoleR.setAttribute('y',H.y);tourHoleR.setAttribute('width',Math.max(0,H.w));tourHoleR.setAttribute('height',Math.max(0,H.h));
   if(el){const settle=Math.abs(g.x-H.x)+Math.abs(g.y-H.y)+Math.abs(g.w-H.w)<3,key=tourI+'';
@@ -2079,7 +2088,8 @@ function tourFrame(now){
   const cw=tourCard.offsetWidth,ch=tourCard.offsetHeight;let L,Tp;
   if(!el){L=(vw-cw)/2;Tp=(vh-ch)/2}
   else{const below=g.y+g.h+18,above=g.y-18-ch;L=Math.min(Math.max(16,g.x+g.w/2-cw/2),vw-cw-16);
-    Tp=below+ch<vh-12?below:above>12?above:Math.max(12,vh-ch-12)}
+    Tp=below+ch<vh-12?below:above>12?above:null;
+    if(Tp==null){const lf=g.x-18-cw,rt=g.x+g.w+18;Tp=Math.min(Math.max(12,g.y+g.h/2-ch/2),vh-ch-12);if(lf>=16)L=lf;else if(rt+cw<=vw-16)L=rt;else Tp=Math.max(12,vh-ch-12)}}
   const pl=parseFloat(tourCard.style.left)||0,pt=parseFloat(tourCard.style.top)||0;
   if(Math.abs(pl-L)>1||Math.abs(pt-Tp)>1){tourCard.style.left=L+'px';tourCard.style.top=Tp+'px'}
   tourRAF=requestAnimationFrame(tourFrame);
@@ -2093,10 +2103,11 @@ addEventListener('click',e=>{
     if(a.dataset.tl){if((st.lang||'en')!==a.dataset.tl){st.lang=a.dataset.tl;save();applyLang();tourStep()}return}
     a.dataset.t==='skip'?tourEnd():tourGo(tourI+1);return}
   if(e.target.closest('#tour .card'))return;
-  const s=TOUR[tourI],el=s.el&&s.el(),on=el&&el.contains(e.target);
+  const s=TOUR[tourI],el=s.el&&s.el(),on=el&&tourHas(el,e.target);
   if(on&&!tourDone){
     if(s.tap==='block'){tourTick();tourDone=setTimeout(()=>{tourDone=null;tourGo(tourI+1)},650)}
     else if(s.tap==='pass'){tourDone=setTimeout(()=>{tourDone=null;tourGo(tourI+1)},s.page===0&&s.el()===$('frBtn')?900:450);return}
+    else if(s.tap==='face'&&e.target.closest('[data-av],#shuffle')){const h=tourCard.querySelector('.hint');if(h&&!h.dataset.ok){h.dataset.ok=1;h.textContent=T(...s.h2);tourTick()}setTimeout(()=>tourScroll(s),30);return}
     else if(s.tap==='food'&&e.target.closest('.toggles button')){tourTick();tourDone=setTimeout(()=>{tourDone=null;tourGo(tourI+1)},900);return}
   }
   e.preventDefault();e.stopImmediatePropagation();
