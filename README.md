@@ -3,8 +3,8 @@
 A two-stage planner that turns one person's constraints into a safe meal-prep plan,
 compared against a greedy baseline and against Claude writing the plan on its own.
 
-* **Stage 1, meal selection (CSP, Ch. 6).** Backtracking search over meal slots.
-* **Stage 2, shopping & action schedule (planning as CSP, Ch. 11).** Picks the fewest
+* **Stage 1, meal selection.** Backtracking search over meal slots.
+* **Stage 2, shopping & action schedule.** Picks the fewest
   grocery trips that keep every ingredient fresh, then lays out Shop / Cook / Eat actions by day.
 
 ## Quick start
