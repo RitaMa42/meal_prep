@@ -182,3 +182,16 @@ def test_an_empty_fridge_with_no_store_day_first_shops_on_day_one_and_says_so():
     assert "Mon" in out["first_shop"] and "empty" in out["first_shop"]
     assert out["days"][0]["shop"], "the first shop is on Mon"
     assert _plan()["status"] == "no_solution"  # with food in the fridge, the store days you ticked stand
+
+
+def test_small_fridge_amounts_with_no_shopping_say_so():
+    have = ["chicken thigh", "eggs", "rice", "broccoli", "carrot", "tofu", "spinach", "pasta", "beef", "potato"]
+    four = {"cook_minutes": WEEK["cook_minutes"][:4], "cook_windows": WEEK["cook_windows"][:4]}
+    out = _plan(**four, days=4, must_include=[], shop_days=[], max_trips=0, exclude_tags=[], min_protein_g=0, min_kcal=0, max_kcal=None,
+                have_ingredients=have, have_amounts={"chicken thigh": 300, "beef": 200, "tofu": 1})
+    assert out["status"] == "no_solution"
+    assert any("isn't enough food in your fridge for all 8 meals" in r for r in out["reason"]), out["reason"]
+    # plenty of everything: the same week plans
+    plenty = _plan(**four, days=4, must_include=[], shop_days=[], max_trips=0, exclude_tags=[], min_protein_g=0, min_kcal=0, max_kcal=None,
+                   have_ingredients=have)
+    assert plenty["status"] == "ok"

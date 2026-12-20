@@ -285,10 +285,10 @@
    "active_minutes": 25,
    "leftover_days": 3,
    "nutrition_per_serving": {
-    "kcal": 560,
-    "protein_g": 28,
-    "carbs_g": 64,
-    "fat_g": 20
+    "kcal": 535,
+    "protein_g": 31,
+    "carbs_g": 71,
+    "fat_g": 15
    },
    "ingredients": [
     {
@@ -296,12 +296,6 @@
      "qty_per_serving": 150,
      "unit": "g",
      "category": "tofu"
-    },
-    {
-     "item": "ground pork",
-     "qty_per_serving": 60,
-     "unit": "g",
-     "category": "ground_meat_raw"
     },
     {
      "item": "doubanjiang",
@@ -321,6 +315,9 @@
      "unit": "g",
      "category": "seasoning"
     }
+   ],
+   "optional": [
+    "ground pork"
    ]
   },
   {
