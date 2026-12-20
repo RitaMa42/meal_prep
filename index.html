@@ -841,6 +841,7 @@ const PROF='mealprep.profiles.v1';
 const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)});
 function norm(d){const st={...JSON.parse(JSON.stringify(DEF)),...(d||{})};
   if(!Array.isArray(st.cook_win)||st.cook_win.length<7)st.cook_win=st.cook_minutes.map(t=>({breakfast:10,lunch:Math.floor((t||0)/2),dinner:(t||0)-Math.floor((t||0)/2)}));
+  st.days=Math.max(2,Math.min(7,+st.days||DEF.days));  // the planner plans 2 to 7 days
   if(!st.amounts||typeof st.amounts!=='object')st.amounts={};
   if(!Array.isArray(st.frozen)){st.frozen=st.have.filter(i=>/frozen/.test(i));st.have=st.have.filter(i=>!/frozen/.test(i));st.famounts={}}
   for(const i of st.frozen)if(st.amounts[i]&&!st.famounts[i]){st.famounts[i]=st.amounts[i];delete st.amounts[i]}
@@ -916,7 +917,7 @@ const GOTXT=()=>T('Make my plan&nbsp;&nbsp;→','生成我的计划&nbsp;&nbsp;�
 /* build controls */
 function buildControls(){
 $('startday').innerHTML=DAYS.map(d=>`<option value="${d}">${Wd(FULL[d])}</option>`).join('');
-$('ndays').innerHTML=[1,2,3,4,5,6,7].map(n=>`<option value="${n}">${n}</option>`).join('');
+$('ndays').innerHTML=[2,3,4,5,6,7].map(n=>`<option value="${n}">${n}</option>`).join('');
 $('meals').innerHTML=MEALS.map(m=>`<label class="sq"><input type="checkbox" value="${m}">${Wd(m)}</label>`).join('');
 const tg=(el,list,key)=>{$(el).innerHTML=list.map(v=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="false">${Wd(v)}</button>`).join('')};
 tg('prefP',PROTS,'prefer_proteins');tg('prefC',CUIS,'prefer_cuisines');tg('skipP',PROTS,'exclude_proteins');tg('skipT',TAGS,'exclude_tags');
@@ -1098,7 +1099,7 @@ const fmtQ=(q,u)=>u=='pcs'?`${+q.toFixed(1)}${zh()?' 个':''}`:`${Math.round(q)}
 function result(){
   const v=viewing,r=v?{...v.plan,status:'ok'}:last,o=$('res');
   if(r.status!=='ok'){
-    const why=(r.reason||[]).filter(x=>x!='no plan satisfies all constraints').map(x=>`<li>${esc(x)}</li>`).join('');
+    const why=[].concat(r.reason||[]).filter(x=>x!='no plan satisfies all constraints').map(x=>`<li>${esc(x)}</li>`).join('');
     o.innerHTML=`<span class="num">${T('06 — Your plan','06 — 你的计划')}</span><h2 class="ttl">${r.status=='error'?T('Something needs <em>a fix</em>.','有地方<em>需要改</em>。'):r.status=='limit'?T('This week took <em>too long</em>.','这一周<em>算得太久</em>了。'):T('No week fits <em>every</em> rule.','没有一周能满足<em>所有</em>规则。')}</h2><div class="fail" style="margin-top:24px">${why?`<ul>${why}</ul>`:''}${(r.alternatives||[]).length?`<p class="lbl" style="margin-top:22px">${T('Closest weeks that work','最接近的可行方案')}</p><ul class="alts">${r.alternatives.map((a,k)=>`<li><span>${esc(a.label)}<small>${T(`${two(a.trips)} trip${a.trips==1?'':'s'} · ${two(a.batches)} times cooking`,`采购 ${two(a.trips)} 次 · 做饭 ${two(a.batches)} 次`)}</small></span><button type="button" data-alt="${k}">${T('Use this&nbsp;&nbsp;→','用这个&nbsp;&nbsp;→')}</button></li>`).join('')}</ul>`:`<p class="hand">${T('Try more minutes on a busy day, one more trip or store day, a lower target, fewer skips, or fewer dish picks.','试试给忙的那天多留点时间、多一次采购或多一个超市日、降低目标、少排除一些，或少选几道菜。')}</p>`}<div class="acts"><button type="button" data-go="${WEEK}">${T('Change my week','改我的一周')}</button><button type="button" data-go="${TARGETS}">${T('Change targets','改目标')}</button><button type="button" data-go="${DISHES}">${T('Change dishes','改菜')}</button></div></div>`;
     return;
   }

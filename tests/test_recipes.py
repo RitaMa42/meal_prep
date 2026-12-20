@@ -77,3 +77,15 @@ def test_every_fresh_ingredient_has_a_fridge_drawing():
     items = {i.item for r in RECIPES.values() for i in r.ingredients if SHELF.get(i.category) is not None}
     missing = sorted(x for x in items if f"'{x}':'" not in html and f"I['{x}']=" not in html)
     assert not missing, f"add a line drawing (or an alias) in index.html for: {missing}"
+
+
+MEAT = ("chicken", "beef", "pork", "lamb", "turkey", "bacon", "ham", "sausage", "chorizo", "mince",
+        "shrimp", "prawn", "salmon", "cod", "tuna", "fish", "anchov")
+
+
+@pytest.mark.parametrize("rid", sorted(r.id for r in RECIPES.values() if r.protein in ("tofu", "eggs", "vegetarian")))
+def test_meat_free_dishes_have_no_meat(rid):
+    # skipping pork or every meat must never bring meat back through a tofu, egg or veg dish (Mapo tofu once did)
+    meat = [i.item for i in RECIPES[rid].ingredients
+            if any(w in i.item.lower() for w in MEAT) and not any(x in i.item.lower() for x in ("stock", "broth", "sauce"))]
+    assert not meat, f"{rid} {RECIPES[rid].name} is a {RECIPES[rid].protein} dish but needs {meat}"

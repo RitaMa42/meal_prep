@@ -174,6 +174,13 @@ def why_not(sc: Scenario, plan) -> tuple[list, list]:
     csp = MealSelectionCSP(replace(sc, must_include=[]), RECIPES, SHELF)
     empty = [s for s in csp.empty_reasons if isinstance(s, tuple)]
     reasons, fixes = explain(sc, RECIPES, SHELF, empty)
+    no_shop = not sc.shop_days or sc.max_trips == 0
+    if no_shop and sc.have_amounts and _try(sc, {"have_amounts": {}}, 4_000) is not None:
+        # the right dishes are in the fridge, there just isn't enough of them: say so instead of listing dishes
+        start = t("You have no store days", "你没有能去超市的日子") if not sc.shop_days else t("You allowed 0 grocery trips", "你设置了 0 次采购")
+        reasons = [r for r in reasons if not r.startswith(start)]
+        reasons.insert(0, t("{s}, so the whole week has to come from your fridge and pantry, and there isn't enough food in your fridge for all {n} meals.",
+                            "{s}，所以这一周只能吃冰箱和家里存货，而冰箱里的食材不够 {n} 顿饭。", s=start, n=sc.days * len(sc.meals)))
     before = _before_first_trip(sc)
     if before:
         why, add = before
